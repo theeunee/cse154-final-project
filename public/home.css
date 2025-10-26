@@ -17,3 +17,38 @@ main section{
   align-items: center;
 } */
 
+main {
+  margin: 0;
+}
+
+main img, main section {
+  margin-top: 58px;
+}
+
+main img{
+  width: 50%;
+}
+
+main {
+  display: flex;
+
+}
+
+section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  list-style-type: none;
+  font-size: 30px;
+}
+
+section {
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+section a {
+  text-decoration: none;
+}
+
