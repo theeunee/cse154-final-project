@@ -5,11 +5,20 @@
   navigation bar
 */
 
-header {
+body {
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  margin-top: 0px;
   background-color: #0E7C7B;
   color: azure;
   font-size: 22px;
-  line-height: 2;
+  position: fixed;
+  width: 100%;
+  height: 65px;
+  margin-top: 0;
 }
 
 nav img {
