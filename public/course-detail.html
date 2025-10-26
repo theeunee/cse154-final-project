@@ -17,14 +17,68 @@
     <header>
       <nav id="navBar">
         <ul>
-          <li><a href="home.html">Home</a></li>
+          <li id="home"><a href="home.html">Home</a></li>
           <li>Account</li>
           <!-- Account will change to username when logged in -->
           <li><img src="images/logout.png" alt="logout" id="logout"></li>
         </ul>
       </nav>
     </header>
+    <hr>
     <main>
+      <h1>COURSE NAME</h1>
+      <!-- TODO: How to implement database? -->
+      <section id="overview">
+        <h2>Course Overview</h2>
+        <hr>
+        <article>
+          <h3>Course Description</h3>
+          <p>TODO</p>
+          <!-- TODO -->
+        </article>
+
+        <article>
+          <h3>Pre-requisite</h3>
+          <p><span class="prqs">COURSE1</span>, <span class="prqs">COURSE2</span></p>
+          <!-- TODO -->
+        </article>
+
+        <article>
+          <h3>Location & Time</h3>
+          <p><span id="course-time">00:00~00:00</span> <span id="course-date">MONDAY</span>
+          <span id="course-location"><a href="https://www.washington.edu/maps">BAG</a></span></p>
+          <!-- TODO -->
+        </article>
+      </section>
+
+      <section id="ratings-section">
+        <h2>Ratings</h2>
+
+        <article id="graph-view">
+          <!-- TODO: How are we gonna do graph?? -->
+          <p>Entertainment</p>
+          <p>Difficulty</p>
+          <p>Usefulness</p>
+          <p>Time Commitment</p>
+          <p><span id="overall-rate">3.1</span>/5.0</p>
+          <p><span id="wta-percentage">60</span>% of people would take this class again</p>
+        </article>
+
+        <article class="rating">
+          <!-- TODO -->
+          <p>Quality: <span class="quality">5.0</span></p>
+          <p>Difficulty: <span class="difficulty">3.0</span></p>
+          <p>COURSE NAME</p>
+          <p>
+            Major: <span class="major">Pre-sciences</span>
+            Would Take Again:<span class="wta-yes-no">Yes</span>
+            Grade: <span class="grade">4.0</span>
+          </p>
+          <p>Date: <span class="written-date">October 23rd, 2025</span></p>
+          <p class="review">REVIEW</p>
+        </article>
+      </section>
+
       <section id="cart">
         <img src="images/sidebar.png" alt="sidebar" id="sidbar">
         <p>Cart</p>

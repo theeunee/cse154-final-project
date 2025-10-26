@@ -16,14 +16,47 @@
     <header>
       <nav id="navBar">
         <ul>
-          <li><a href="home.html">Home</a></li>
+          <li id="home"><a href="home.html">Home</a></li>
           <li>Account</li>
           <!-- Account will change to username when logged in -->
           <li><img src="images/logout.png" alt="logout" id="logout"></li>
         </ul>
       </nav>
     </header>
+    <hr>
     <main>
+      <section id="search-bar">
+        <h1>Find Courses</h1>
+        <input type="search" id="search">
+        <button type="button" id="adv-search-btn">Advanced Search</button>
+        <img src="images/search.png" alt="search" id="search">
+        <article id="advanced-search">
+          <!-- TODO: How to implement database? -->
+        </article>
+      </section>
+
+      <section id="courses">
+        <article class="course-block">
+          <!-- TODO: How to implement database? -->
+          <h2>COURSE NAME</h2>
+          <hr>
+          <p>Pre-requisites: <span class="prqs">COURSE1</span></p>
+          <p>Time: <span class="time">00:00~00:00</span> (<span class="bld">BAG</span>)</p>
+          <p><span class="gened">A&H</span>, <span class="gened">DIV</span></p>
+
+          <!-- TODO: How do we do this lol -->
+          <article class="rating">
+            <img src="images/star-filled.png" alt="filled star" class="star-filled">
+            <img src="images/star-filled.png" alt="filled star" class="star-filled">
+            <img src="images/star-filled.png" alt="filled star" class="star-filled">
+            <img src="images/star-empty.png" alt="empty star" class="star-empty">
+            <img src="images/star-empty.png" alt="empty star" class="star-empty">
+            <p>4/5</p>
+          </article>
+          <button type="button" id="add-cart">Add to cart</button>
+        </article>
+      </section>
+
       <section id="cart">
         <img src="images/sidebar.png" alt="sidebar" id="sidbar">
         <p>Cart</p>
@@ -34,6 +67,7 @@
       <a href="https://www.flaticon.com/free-icons/sidebar" title="sidebar icons">Sidebar icons created by bqlqn - Flaticon</a>
       <a href="https://www.flaticon.com/free-icons/next" title="next icons">Next icons created by th studio - Flaticon</a>
       <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
+      <a href="https://www.flaticon.com/free-icons/search-bar" title="search bar icons">Search bar icons created by Tanah Basah - Flaticon</a>
     </footer>
   </body>
 </html>
