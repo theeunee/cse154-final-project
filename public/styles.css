@@ -8,31 +8,30 @@
 header {
   background-color: #0E7C7B;
   color: azure;
-  text-decoration: none;
   font-size: 20px;
-  padding: 1px;
 }
 
-header ul {
+nav img {
+  height: 30px;
+}
+
+nav ul {
+  list-style-type: none;
   display: flex;
-  justify-content: right;
   align-items: center;
 }
 
-header ul li {
+nav li {
   text-align: right;
-  list-style-type: none;
 }
 
-#home {
+nav a{
+  margin-right: auto;
+  text-decoration: none;
+  color: azure;
   text-align: left;
 }
 
-header a{
-  text-decoration: none;
-  color: azure;
-}
-
-header img {
-  height: 30px;
+#home {
+  margin-right: auto;
 }
