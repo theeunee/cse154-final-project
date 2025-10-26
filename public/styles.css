@@ -2,14 +2,37 @@
   Name: Lucy, Yorika
   Date: October 23rd, 2025
   Section: Lucy AB, Yorika AC
-  The CSS file that determine the basic style of the website.
-  It's linked to all html file
+  navigation bar
 */
 
-body {
+header {
   background-color: #0E7C7B;
+  color: azure;
+  text-decoration: none;
+  font-size: 20px;
+  padding: 1px;
 }
 
 header ul {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+}
+
+header ul li {
+  text-align: right;
   list-style-type: none;
+}
+
+#home {
+  text-align: left;
+}
+
+header a{
+  text-decoration: none;
+  color: azure;
+}
+
+header img {
+  height: 30px;
 }
