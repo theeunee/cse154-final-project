@@ -27,8 +27,8 @@ h1 {
 }
 
 #courses > article {
-  border: 3px solid rgb(111, 111, 144);
-  border-radius: 10%;
+  border: 1px solid rgb(166, 166, 166);
+  border-radius: 15%;
   padding: 15px;
   width: 250px;
   height: auto;
