@@ -11,6 +11,7 @@
     <meta charset="utf-8">
     <title>Home</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="course-detail.css">
     <script src="index.js"></script>
   </head>
   <body>
@@ -53,6 +54,7 @@
 
       <section id="ratings-section">
         <h2>Ratings</h2>
+        <hr>
 
         <article id="graph-view">
           <!-- TODO: How are we gonna do graph?? -->
@@ -60,22 +62,28 @@
           <p>Difficulty</p>
           <p>Usefulness</p>
           <p>Time Commitment</p>
-          <p><span id="overall-rate">3.1</span>/5.0</p>
-          <p><span id="wta-percentage">60</span>% of people would take this class again</p>
+          <div>
+            <p id="rate"><span id="overall-rate">3.1</span>/5.0</p>
+            <p><span id="wta-percentage">60</span>% of people would take this class again</p>
+          </div>
         </article>
 
         <article class="rating">
           <!-- TODO -->
-          <p>Quality: <span class="quality">5.0</span></p>
-          <p>Difficulty: <span class="difficulty">3.0</span></p>
-          <p>COURSE NAME</p>
-          <p>
-            Major: <span class="major">Pre-sciences</span>
-            Would Take Again:<span class="wta-yes-no">Yes</span>
-            Grade: <span class="grade">4.0</span>
-          </p>
-          <p>Date: <span class="written-date">October 23rd, 2025</span></p>
-          <p class="review">REVIEW</p>
+          <div>
+            <p>Quality: <span class="quality">5.0</span></p>
+            <p>Difficulty: <span class="difficulty">3.0</span></p>
+          </div>
+          <div>
+            <p>COURSE NAME</p>
+            <p>
+              Major: <span class="major">Pre-sciences</span>
+              Would Take Again:<span class="wta-yes-no">Yes</span>
+              Grade: <span class="grade">4.0</span>
+            </p>
+            <p>Date: <span class="written-date">October 23rd, 2025</span></p>
+            <p class="review">REVIEW</p>
+          </div>
         </article>
       </section>
 
