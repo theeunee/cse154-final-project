@@ -44,7 +44,23 @@ hr {
   font-size: 30px;
 }
 
-#rating div{
+.rating{
   display: flex;
+  gap: 60px;
+  background-color: rgb(235, 235, 235);
+  padding: 20px 40px 20px 40px;
+}
+
+.center {
+  text-align: center;
+}
+
+.center span{
+  display: block;
+  margin-top: 10px;
+  background-color: rgb(156, 239, 195);
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 20px;
 }
 
