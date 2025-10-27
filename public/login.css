@@ -1,0 +1,42 @@
+body {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 100px;
+  overflow: hidden;
+}
+
+input {
+  height: 30px;
+  width: 300px;
+  border: 1px solid rgb(85, 85, 85);
+  border-radius: 20px;
+}
+
+header {
+  font-size: 35px;
+  color: #4450ff;
+  font-weight: bold;
+}
+
+p {
+  margin-bottom: 0px;
+}
+
+button {
+  margin: 30px;
+  width: 250px;
+  height: 30px;
+  border: 2px solid #4450ff;
+  border-radius: 20px;
+  background-color: #4450ff;
+  color: aliceblue;
+}
+
+
+
