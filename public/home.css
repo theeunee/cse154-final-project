@@ -21,10 +21,6 @@ main {
   margin: 0;
 }
 
-main img, main section {
-  margin-top: 58px;
-}
-
 main img{
   width: 50%;
 }
