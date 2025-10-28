@@ -2,6 +2,34 @@
 
 #search-bar img {
   height: 30px;
+  margin-left: 10px;
+}
+
+#search-bar-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+#search-bar button {
+  height: 35px;
+  width: 150px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  border: 1px solid black;
+  color: azure;
+  background-color: black;
+  font-size: medium;
+}
+
+#search-bar button:hover {
+  background-color: #4450ff;
+  border-color: #4450ff;
+}
+
+input::placeholder {
+  color: rgb(183, 183, 183);
+  padding-left: 10px;
 }
 
 main {
@@ -10,9 +38,11 @@ main {
 }
 
 input {
-  height: 30px;
+  height: 35px;
   width: 400px;
-
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border: 1px solid black;
 }
 
 h1 {
@@ -26,8 +56,8 @@ h1 {
   margin-top: 30px;
 }
 
-#courses > article {
-  border: 1px solid rgb(166, 166, 166);
+.course-block {
+  border: 1px solid rgb(104, 104, 104);
   border-radius: 15%;
   padding: 15px;
   width: 250px;
@@ -35,18 +65,26 @@ h1 {
   margin: 10px;
 }
 
-#courses button {
+.course-block button {
   float: right;
   margin-right: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  background-color: #dedede95;
+  color: black;
 }
 
-#courses img {
+.course-block img {
   height: 15px;
 }
 
-#courses h2 {
+.course-block h2 {
   text-align: center;
   margin: 15px;
+}
+
+.course-block:hover {
+  box-shadow: 0 4px 15px gray;
 }
 
 #cart img{

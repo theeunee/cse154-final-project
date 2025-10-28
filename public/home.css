@@ -19,15 +19,19 @@ main section{
 
 main {
   margin: 0;
+  padding: 80px;
 }
 
 main img{
-  width: 50%;
+  margin-top: 60px;
+  width: 60%;
 }
 
 main {
   display: flex;
-
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
 }
 
 section ul {
@@ -36,6 +40,9 @@ section ul {
   gap: 40px;
   list-style-type: none;
   font-size: 30px;
+  padding: 30px;
+  width: 350px;
+  height: auto;
 }
 
 section {
@@ -46,5 +53,15 @@ section {
 
 section a {
   text-decoration: none;
+}
+
+main li a {
+  color: black;
+  font-weight: 550;
+}
+
+main li a:hover {
+  color: #4450ff;
+  font-weight: 600;
 }
 
