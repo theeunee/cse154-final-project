@@ -1,0 +1,19 @@
+#cart img{
+  height: 30px;
+}
+
+#cart {
+  background-color: rgb(255, 244, 214);
+  position: fixed;
+  top: 57px;
+  right: 0;
+  height: calc(100vh - 96px);
+  width: 250px;
+  padding: 20px;
+}
+
+#cart-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
