@@ -5,10 +5,8 @@
  * The index.js for the homepage that allows existing users to sign in
  * and access their personal course enrollment account.
  */
-
 "use strict";
 (function (){
-
   window.addEventListener('load', init);
 
   function init() {
@@ -19,9 +17,8 @@
     id('cart').classList.toggle('open');
   }
 
+  /*------------------------- Helper function -------------------------*/
 
-
-/*------------------------- Helper function -------------------------*/
   /**
    * id helper function
    * @param {String} idName name of id
@@ -57,9 +54,4 @@
   function gen(tagName) {
     return document.createElement(tagName);
   }
-
-
-
-
-
 })();

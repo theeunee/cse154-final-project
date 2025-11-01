@@ -6,6 +6,8 @@
   It designs the input fields, buttons, and the 'login' logo.
 */
 
+/* TODO: Combine with home.css (same html page) */
+
 body {
   margin: auto;
   display: flex;

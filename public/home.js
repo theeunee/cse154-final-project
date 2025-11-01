@@ -7,8 +7,6 @@
  */
 'use strict';
 (function() {
-  // const API_URL = "TODO";
-
   window.addEventListener('load', init);
 
   /**

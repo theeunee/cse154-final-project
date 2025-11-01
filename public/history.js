@@ -4,16 +4,6 @@
  * Section: AB, AC
  * History.js for the history page, allowing the user to view their past enrolled courses.
  */
-
-/**
- * TODO_DATABASE:
- * Bring the "classes taken" database in based on the user information
- * Filter by: academic year and quarters
- * Also display their rating
- *
- * QUESTION: How to change the year for quarters?
- */
-
 'use strict';
 (function() {
   window.addEventListener('load', init);

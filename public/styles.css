@@ -4,6 +4,7 @@
   Section: Lucy AB, Yorika AC
   This file is linked to every HTML page except login.html.
   It designs a navigation bar with a blue theme.
+  TODO: Decide general font sizes and margin for headings and body
 */
 
 body, nav ul {
