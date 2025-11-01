@@ -1,21 +1,11 @@
 /*
-・Add img
-
-
-
+  Name: Lucy, Yorika
+  Date: November 1, 2025
+  Section: AB, AC
+  This CSS file is linked to home.html.
+  It provides a visual cue when we can click the button.
+  When we hover over it, the element turns blue.
 */
-/* main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-main section{
-  display: flex;
-  justify-content: right;
-  margin-right: 30px;
-  align-items: center;
-} */
 
 main {
   margin: 0;

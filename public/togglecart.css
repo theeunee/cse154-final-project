@@ -1,3 +1,12 @@
+/*
+  Name: Lucy, Yorika
+  Date: November 1, 2025
+  Section: AB, AC
+  This CSS file is linked to find-courses.html and course-detail.html.
+  It displays a sidebar on the right showing the classes that are in the cart.
+  It has a beige theme.
+*/
+
 #cart img{
   height: 30px;
   display: inline-block;
