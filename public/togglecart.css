@@ -25,14 +25,35 @@
   background-color: rgb(255, 244, 214);
   position: fixed;
   top: 57px;
-  right: 0;
+  right: -300px;
+
   height: calc(100vh - 96px);
   width: 250px;
   padding: 20px;
+  transition: right 0.5s ease-in-out;
 }
+
+#cart.open {
+  right: 0;
+}
+/*
+#cart.shifted {
+  transform: translateX(-250px);
+} */
 
 #cart-arrow {
   position: absolute;
   right: 20px;
   bottom: 20px;
+}
+
+#sidebar {
+  height: 40px;
+  position: fixed;
+  right: 10px;
+  top: 68px;
+}
+
+.hidden {
+  display: none;
 }
