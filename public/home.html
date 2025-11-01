@@ -3,8 +3,8 @@
   Name: Lucy, Yorika
   Date: October 23rd, 2025
   Section: AB, AC
-  The main landing page of the course enrollment site. Introduces users to the platform
-  and provides navigation to key pages.
+  The main landing page of the course enrollment site. It allows the user to login
+  to access to the platform that provides navigation to key pages.
 -->
 <html lang="en">
   <head>
@@ -13,11 +13,11 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="home.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <script src="index.js"></script>
+    <script src="home.js"></script>
   </head>
   <body>
     <header>
-      <nav id="navBar">
+      <nav id="nav-bar" class="hidden">
         <ul>
           <li id="home"><a href="home.html">Home</a></li>
           <li>Account</li>
@@ -27,8 +27,17 @@
       </nav>
     </header>
     <main>
-      <img src="images/education.avif" alt="education">
-      <section id="navigation">
+      <section id="login-page">
+        <h1>Login</h1>
+        <form>
+          <label>Username: <input type="email" name="email" required></label>
+          <label>Password: <input type="password" name="password" required></label>
+          <button id="login">Login</button>
+        </form>
+        <img src="images/education.avif" alt="education">
+      </section>
+      <p id='error' class="hidden">An error occurred- please try again!</p>
+      <section id="navigation" class="hidden">
         <ul>
           <li><a href="find-courses.html">Find Courses</a></li>
           <li><a href="schedule-builder.html">Schedule Builder</a></li>
