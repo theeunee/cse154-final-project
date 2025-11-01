@@ -19,11 +19,14 @@ body {
   overflow: hidden;
 }
 
-input {
+input, button {
   height: 30px;
+  border-radius: 20px;
+}
+
+input {
   width: 300px;
   border: 1px solid rgb(85, 85, 85);
-  border-radius: 20px;
 }
 
 header {
@@ -39,12 +42,7 @@ p {
 button {
   margin: 30px;
   width: 250px;
-  height: 30px;
   border: 2px solid #4450ff;
-  border-radius: 20px;
   background-color: #4450ff;
   color: aliceblue;
 }
-
-
-

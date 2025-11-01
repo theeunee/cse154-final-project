@@ -6,8 +6,11 @@
   It designs a navigation bar with a blue theme.
 */
 
-body {
+body, nav ul {
   margin: 0;
+}
+
+body {
   padding: 0;
 }
 
@@ -18,13 +21,16 @@ main {
 nav {
   margin-top: 0px;
   background-color: #4450ff;
-  color: azure;
   font-size: 24px;
   position: fixed;
   width: 100%;
   padding-top: 2px;
   padding-bottom: 2px;
   font-family: "Poppins", sans-serif;
+}
+
+nav, nav a {
+  color: azure;
 }
 
 nav img {
@@ -35,7 +41,6 @@ nav ul {
   list-style-type: none;
   display: flex;
   align-items: center;
-  margin: 0;
 }
 
 nav li {
@@ -43,15 +48,16 @@ nav li {
   margin-right: 20px;
 }
 
-nav a{
+nav a, #home {
   margin-right: auto;
+}
+
+nav a {
   text-decoration: none;
-  color: azure;
   text-align: left;
 }
 
 #home {
-  margin-right: auto;
   font-weight: bold;
   font-size: 35px;
 }

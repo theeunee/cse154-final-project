@@ -17,15 +17,21 @@
   gap: 0;
 }
 
-#search-bar button {
+input, #search-bar button {
   height: 35px;
+}
+
+#search-bar button {
   width: 150px;
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;
-  border: 1px solid black;
   color: azure;
   background-color: black;
   font-size: medium;
+}
+
+#search-bar button, input, .course-block button {
+  border: 1px solid black;
 }
 
 #search-bar button:hover {
@@ -38,22 +44,22 @@ input::placeholder {
   padding-left: 10px;
 }
 
-main {
+main, h1 {
   margin-right: 30px;
+}
+
+main {
   margin-left: 30px;
 }
 
 input {
-  height: 35px;
   width: 400px;
   border-top-left-radius: 10px;
   border-bottom-left-radius: 10px;
-  border: 1px solid black;
 }
 
 h1 {
   display: inline-block;
-  margin-right: 30px;
 }
 
 #courses {
@@ -74,7 +80,6 @@ h1 {
 .course-block button {
   float: right;
   margin-right: 10px;
-  border: 1px solid black;
   border-radius: 5px;
   background-color: #dedede95;
   color: black;

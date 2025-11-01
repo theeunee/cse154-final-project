@@ -7,13 +7,15 @@
   It has a beige theme.
 */
 
-#cart img{
-  height: 30px;
+#cart img, #cart > p {
   display: inline-block;
 }
 
+#cart img {
+  height: 30px;
+}
+
 #cart > p {
-  display: inline-block;
   margin-left: 20px;
   font-size: 20px;
   margin-top: 0px;
