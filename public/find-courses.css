@@ -98,8 +98,10 @@ h1 {
   box-shadow: 0 4px 15px gray;
 }
 
-#advanced-search {
-
+#advanced-search > section > article > section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 
