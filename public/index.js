@@ -17,7 +17,6 @@
 
   function toggleCart() {
     id('cart').classList.toggle('open');
-    id('cart').classList.toggle('shifted');
   }
 
 
