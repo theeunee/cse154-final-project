@@ -5,3 +5,67 @@
   This CSS file is linked to history.html.
   It enables us to display the courses we have taken in a block style.
 */
+
+.arrow {
+  border: solid black;
+  border-width: 0 6px 6px 0;
+  display: inline-block;
+  padding: 3px;
+  position: absolute;
+}
+
+.right {
+  transform: rotate(-45deg);
+  right: 50px;
+}
+
+.left {
+  transform: rotate(135deg);
+  right: 80px;
+}
+
+#year-overview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 30px;
+}
+
+.quarter {
+  width: 21%;
+  margin-top: 10px;
+  border: solid 3px black;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.classes {
+  display: flex;
+  flex-flow: column wrap;
+}
+
+.classes article {
+  display: flex;
+  flex-flow: column wrap;
+  margin-top: 15px;
+  border: solid 2px black;
+  border-radius: 10px;
+  padding: 5px 20px 5px 15px;
+}
+
+.classes .course {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0px;
+}
+
+.classes img {
+  height: 15px;
+  width: 15px;
+}
+
+#credit-display {
+  margin-top: 20px;
+  margin-right: 5px;
+  align-self: flex-end;
+}
