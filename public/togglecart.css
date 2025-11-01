@@ -77,3 +77,8 @@
   background-color: rgb(211, 200, 176);
   border-radius: 5px;
 }
+
+#cart img:hover {
+  background-color: rgb(211, 200, 176);
+  border-radius: 100px;
+}
