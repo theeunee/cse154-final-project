@@ -7,17 +7,21 @@
  */
 "use strict";
 (function (){
+
   window.addEventListener('load', init);
 
+  /** Acticate the sidebar button and adv-search-btn */
   function init() {
     id('sidebar').addEventListener('click', toggleCart);
     id('adv-search-btn').addEventListener('click', toggleSearch);
   }
-
+  /** Toggle cart when sidebar are clicked */
   function toggleCart() {
     id('cart').classList.toggle('open');
+    qs('main').classList.toggle('shifted');
   }
 
+  /** display more info when advanced search button are clicked */
   function toggleSearch() {
     id('advanced-search').classList.toggle('adv-search-hidden');
   }
