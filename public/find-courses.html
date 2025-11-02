@@ -19,7 +19,7 @@
     <header>
       <nav id="nav-bar">
         <a id="home" href="home.html">Home</a>
-        <span id="username">Account<span>
+        <span id="username">Account</span>
         <!-- TODO: Account will change to username when logged in -->
         <img src="images/logout.png" alt="logout" id="logout">
       </nav>
@@ -33,12 +33,12 @@
           <button type="button" id="adv-search-btn">Advanced Search</button>
           <img src="images/search.png" alt="search" id="searchimg">
         </section>
-          <article id="advanced-search">
+          <article id="advanced-search" class="adv-search-hidden">
             <!-- TODO: Working on it -->
-            <section>
+            <section >
               <article>
                 <h2>Days</h2>
-                <section>
+                <section id="days">
                   <div>Mon</div>
                   <div>Tue</div>
                   <div>Wed</div>
@@ -47,13 +47,13 @@
                   <div>Sat</div>
                 </section>
                 <section id="time-slider-container">
-                  <input type="range" id="timeSlider" min="0" max="720" step="15" value="360">
+                  <input type="range" id="timeSlider" min="0" max="720" step="15" value="360"><br>
                   <div class="time-display">
                     <span id="startTime">00:00</span> - <span id="endTime">12:00</span>
                   </div>
                 </section>
               </article>
-              <article>
+              <article id="general-education">
                 <h2>General Education</h2>
                 <section>
                   <div>C</div>
@@ -65,16 +65,12 @@
                   <div>W</div>
                 </section>
               </article>
-
-          </section>
-          <section>
-            <h2>Department</h2>
-          </section>
-
-
-
-        </article>
-      </section>
+            </section>
+            <section id="department">
+              <h2>Department</h2>
+            </section>
+          </article>
+        </section>
 
       <section id="courses">
         <article class="course-block">

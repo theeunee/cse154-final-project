@@ -27,7 +27,7 @@
   position: fixed;
   top: 57px;
   width: 250px;
-  height: calc(100vh - 96px);
+  height: calc(100vh - 57px);
   padding: 0px;
   right: -300px;
   transition: right 0.5s ease-out;
