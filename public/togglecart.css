@@ -78,3 +78,11 @@
   background-color: rgb(211, 200, 176);
   border-radius: 100px;
 }
+
+main {
+  /* transition: width 0.5s ease-out; */
+}
+
+main.shifted {
+  width: calc(100vw - 300px);
+}
