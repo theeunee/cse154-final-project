@@ -10,9 +10,10 @@
 main {
   margin: 0;
   padding: 80px;
+  align-items: center;
 }
 
-main img{
+main img {
   margin-top: 60px;
   width: 60%;
 }
@@ -23,10 +24,6 @@ main, section ul, section {
 
 main, section {
   justify-content: center;
-}
-
-main {
-  align-items: center;
 }
 
 main, section ul {

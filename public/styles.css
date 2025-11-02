@@ -28,6 +28,8 @@ nav {
   padding-top: 2px;
   padding-bottom: 2px;
   font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
 }
 
 nav, nav a {
@@ -40,22 +42,14 @@ nav img {
   margin-right: 30px;
 }
 
-nav {
-  display: flex;
-  align-items: center;
-}
-
 #home {
   margin-right: auto;
+  font-weight: bold;
+  font-size: 35px;
+  margin-left: 20px;
 }
 
 nav a {
   text-decoration: none;
   text-align: left;
-}
-
-#home {
-  font-weight: bold;
-  font-size: 35px;
-  margin-left: 20px;
 }
