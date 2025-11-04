@@ -34,7 +34,7 @@ input, #search-bar button {
   border: 1px solid black;
 }
 
-#search-bar button:hover {
+#adv-search-btn:hover {
   background-color: #4450ff;
   border-color: #4450ff;
 }
@@ -97,7 +97,7 @@ input {
 
 #advanced-search {
   position: fixed;
-  background-color: #ececec;
+  background-color: #f0f0f0;
   width: 100vw;
   height: 250px;
   margin: 0px;
@@ -112,9 +112,9 @@ input {
   margin: 10px;
 }
 
-#advanced-search > section > article > section {
+#advanced-search > section > article > div {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: start;
   align-items: center;
   width: 300px;
 }
@@ -123,13 +123,16 @@ input {
   width: 300px;
 }
 
-#days div, #general-education div {
-  padding: 5px;
-  padding-left: 10px;
-  padding-right: 10px;
+#days button, #general-education button {
+  background-color: aliceblue;
+  height: 28px;
+  width: 40px;
+  padding: 3px;
   border: 1px solid #b4b4ba;
   border-radius: 5px;
   font-size: 10px;
+  margin: 2px;
+  color: black;
 }
 
 #days, #general-education, #time-slider-container {
@@ -142,9 +145,14 @@ input {
 }
 
 #advanced-search h2 {
+  margin-bottom: 2px;
   font-size: 18px;
 }
 
 #advanced-search.adv-search-hidden {
   display: none;
+}
+
+#advanced-search button:hover {
+  background-color: antiquewhite;
 }
