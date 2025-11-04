@@ -3,16 +3,17 @@
   Name: Lucy, Yorika
   Date: October 23rd, 2025
   Section: AB, AC
-  The cart page where users can review selected courses and confirm their enrollment,
-  as well as view the built-in schedule builder.
+  The cart page where users can review selected courses and confirm their enrollment.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Home</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cart.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="index.js"></script>
+    <script src="cart.js"></script>
   </head>
   <body>
     <header>
@@ -24,7 +25,65 @@
       </nav>
     </header>
     <main>
-      <!-- BLANK: Have not started yet. -->
+      <section id="success" class="hidden">
+        <h1>Congrats! You have successfully registered!</h1>
+      </section>
+      <!-- TODO_DATABASE -->
+      <table>
+        <tbody>
+          <tr>
+            <th scope="col">Course Name</th>
+            <th scope="col">Location</th>
+            <th scope="col">Professor</th>
+            <th scope="col">Credit</th>
+          </tr>
+          <tr>
+            <td scope="row">Class 1</td>
+            <td>LOW 115</td>
+            <td>Albert Einstein</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td scope="row">Class 2</td>
+            <td>BAG 218</td>
+            <td>Tal Wolman</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td scope="row">Class 3</td>
+            <td>MEB 321</td>
+            <td>TBA</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td scope="row">Class 4</td>
+            <td>HSI I331</td>
+            <td>Rasmus Makiniemi</td>
+            <td>1</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Total Credits</th>
+            <td>13</td>
+          </tr>
+          <tr>
+            <td colspan="4"><button id="register-btn">Register</button></td>
+          </tr>
+        </tfoot>
+      </table>
+      <section id="warning" class="hidden">
+        <h1>WARNING</h1>
+        <p>Are you sure to register the following courses?</p>
+        <li>
+          <ul>Class 1</ul>
+          <ul>Class 2</ul>
+          <ul>Class 3</ul>
+          <ul>Class 4</ul>
+        </li>
+        <button id="decline">Decline</button>
+        <button id="confirm">Confirm</button>
+      </section>
     </main>
     <footer>
       <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
