@@ -1,5 +1,5 @@
 # University of Lurika API Documentation
-*TODO*
+This API provides access to user (student) information, class details, and class ratings for the University of Lurika. All endpoints return data in JSON format and use GET requests. If you submit an invalid request, the server will return an HTTP error code of 400.
 
 ## Endpoint 1: Get user information
 **Request Format:** /userInfo?username={username}
@@ -167,4 +167,3 @@ with the following message:
 ```
 No such class exists.
 ```
-
