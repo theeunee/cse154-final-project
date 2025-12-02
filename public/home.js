@@ -25,7 +25,7 @@
 
     fetch(API_URL, {method: "POST", body: info})
       .then(statusCheck)
-      .then(res => res.text())
+      .then(res => res.json())
       .then(display)
       .catch(function() {
         id("error").classList.remove("hidden");
@@ -33,6 +33,7 @@
   }
 
   function display() {
+    //TODO account → username
     id("nav-bar").classList.remove("hidden");
     id("navigation").classList.remove("hidden");
     id("login-page").classList.add("hidden");
