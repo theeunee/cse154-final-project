@@ -24,9 +24,39 @@
     let courseBlock = gen('article');
     courseBlock.classList.add('course-block');
     let courseName = gen('h2');
-    let prerequisites = gen('p');
+    let stick = gen('hr');
+    let prerequisites = generatePrerequisites(Info);
     let timeLocation= gen('p');
     let genEdu = gen('p');
+    let rating = generateRatings(Info);
+
+    courseBlock.appendChild(courseName);
+    courseBlock.appendChild(stick);
+    courseBlock.appendChild(prerequisites);
+    courseBlock.appendChild(timeLocation);
+    courseBlock.appendChild(genEdu);
+    courseBlock.appendChild(rating);
+  }
+
+  function generatePrerequisites(Info) {
+    let prqsPar = gen('p');
+    let prqsSpan = gen('span');
+    prqsSpan.classList.add('prqs');
+    prqsPar.textContent = 'Pre-requisites: ';
+    prqsPar.appendChild(prqsSpan);
+    let prerequisites = Info.prerequisite;
+    prqsSpan.textContent = '';
+    for (let i = 0; i < prerequisites.length; i++) {
+      prqsSpan.textContent += prerequisites[i]
+      if (prerequisites.length - 1 !== i) {
+        prqsSpan.textContent += ', ';
+      }
+    }
+    return prqsPar;
+  }
+
+  function generateTimeLocation(Info) {
+    let par = gen('p');
   }
 
   function generateRatings(Info) {
@@ -37,15 +67,25 @@
     let star4 = gen('img');
     let star5 = gen('img');
     let totalRate = gen('span');
-
     rating.appendChild(star1);
     rating.appendChild(star2);
     rating.appendChild(star3);
     rating.appendChild(star4);
     rating.appendChild(star5);
     rating.appendChild(totalRate);
-
-
+    //TODO if sth sth
+    star1.src = 'images/star-filled.png';
+    star2.src = 'images/star-filled.png';
+    star3.src = 'images/star-filled.png';
+    star4.src = 'images/star-empty.png';
+    star5.src = 'images/star-empty.png';
+    star1.alt = 'filled star';
+    star2.alt = 'filled star';
+    star1.alt = 'filled star';
+    star4.src = 'filled star';
+    star5.src = 'filled star';
+    totalRate.textContent = Info.rating;
+    return rating;
   }
 
 
