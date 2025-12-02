@@ -8,8 +8,16 @@
 
 table {
   border-collapse: collapse;
-  border: 2px solid rgb(65, 65, 65);
-  margin: 50px auto 10px auto;
+  /* border: 2px solid rgb(65, 65, 65); */
+}
+
+table, h1 {
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: 25px;
 }
 
 th, td {
@@ -76,3 +84,94 @@ button {
   display: none;
 }
 
+.content-wrapper {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px;
+  justify-content: center;
+}
+
+#cart, #registered-courses {
+  font-size: 15px;
+}
+
+#cart img {
+  width: 13px;
+  padding: 2px;
+}
+
+#cart img:hover {
+  width: 15px;
+  padding: 0px;
+}
+
+
+#cart td:nth-of-type(5) {
+  background-color: rgb(255, 252, 248);
+  border: 0px;
+}
+
+#cart table {
+  border-right: 0px;
+}
+
+#to-schedule-builder {
+  position: fixed;
+  top: 50%;
+  right: 10px;
+  width: 80px;
+}
+
+.left-column {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 80px;
+}
+
+#register-btn {
+  background-color: #556B2F;
+  color: rgb(255, 252, 248);
+  border: 1px solid #556B2F;
+  border-radius: 5px;
+  padding: 5px;
+  font-size: 17px;
+  width: 150px;
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#register-btn:hover {
+  outline: 1px solid #556B2F;
+}
+
+#cart td:nth-of-type(5) {
+  background-color: rgb(255, 252, 248);
+  border: 0px;
+}
+
+#registered-courses img {
+  width: 13px;
+  padding: 5px;
+  border-radius: 3px;
+}
+
+#registered-courses img:hover {
+  background-color: #c8d0b8;
+}
+
+#registered-courses td:nth-of-type(5) {
+  background-color: rgb(255, 252, 248);
+  border: 0px;
+}
+
+#registered-courses table {
+  border-right: 0px;
+}
+
+.clicked {
+  background-color: #c8d0b8;
+}
