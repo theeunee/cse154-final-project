@@ -17,6 +17,40 @@
     id("decline").addEventListener("click", () => {
       id("warning").classList.add("hidden");
     });
+    id('to-schedule-builder').addEventListener("click", moveToScheduleBiulder);
+    id('to-cart').addEventListener("click", moveToCart);
+    let trashcan = qsa('.delete');
+    for (let i = 0; i < trashcan.length; i++) {
+      trashcan[i].addEventListener('click', removeCart)
+    }
+    let drop = qsa('.drop');
+    for (let i = 0; i < drop.length; i++) {
+      drop[i].addEventListener('click', dropCourse)
+    }
+  }
+
+  function moveToCart() {
+    qs('.content-wrapper').classList.remove('pressed');
+    id('to-cart').classList.add('hidden');
+    id('register-btn').classList.remove('hidden');
+    id('to-schedule-builder').classList.remove('hidden');
+  }
+
+  function moveToScheduleBiulder() {
+    qs('.content-wrapper').classList.add('pressed');
+    id('to-schedule-builder').classList.add('hidden');
+    id('to-cart').classList.remove('hidden');
+    id('register-btn').classList.add('hidden');
+  }
+
+  //localStorage
+  function removeCart() {
+    localStorage.removeItem()
+  }
+
+  //TODO need a post API
+  function dropCourse(evt) {
+    evt.currentTarget.classList.toggle('clicked');
   }
 
   function warn() {
@@ -31,6 +65,7 @@
   function resetCart() {
     // TODO
     id("warning").classList.add("hidden");
+    //TODO for 2 sec
     id("success").classList.remove("hidden");
   }
 
@@ -53,4 +88,16 @@
   function qs(selector) {
     return document.querySelector(selector);
   }
+
+  /**
+   * Returns all elements matching the given selector.
+   * @param {string} selector - CSS query selector.
+   * @returns {object} - NodeList of DOM objects matching selector.
+   */
+  function qsa(selector) {
+    return document.querySelectorAll(selector);
+  }
 })();
+
+//TODO '' and ""
+//TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses

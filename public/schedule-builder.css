@@ -6,3 +6,66 @@
   We are thinking about a weekly schedule style.
   BLANK: Have not started yet.
 */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+li span {
+  width: 60px;
+  color: #555;
+  font-size: 14px;
+  text-align: right;
+  padding-right: 10px;
+}
+
+li::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background-color: #ddd;
+  display: block;
+}
+
+#schedule-builder {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+#schedule-header {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: start;
+  color: #555;
+}
+
+#schedule-header li {
+  display: block;
+}
+
+#to-cart {
+  position: fixed;
+  top: 50%;
+  left: 10px;
+  width: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 5px;
+  padding-right: 5px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+#to-cart:hover {
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+}
