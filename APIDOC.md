@@ -81,7 +81,7 @@ average-rating field json includes:
     "credit": 5,
     "professor": "Tal Wolman",
     "course-description": "This is a fun class for web programming.",
-    "prerequisite": "CSE 123",
+    "prerequisite": ["CSE 123"],
     "location": "GWN 201",
     "time": "15:00~16:50",
     "weekday": "MON,WED",
