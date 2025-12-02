@@ -44,12 +44,6 @@ CREATE TABLE Weekday (
   PRIMARY KEY (course_num)
 );
 
-CREATE TABLE PastCourses (
-  past_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username VARCHAR(50) REFERENCES Users(username),
-  course_num VARCHAR(255)
-);
-
 CREATE TABLE Cart (
   cart_id INTEGER PRIMARY KEY AUTOINCREMENT,
   username VARCHAR(50) REFERENCES Users(username),
@@ -60,4 +54,17 @@ CREATE TABLE GeneralEducation (
   gen_id INTEGER PRIMARY KEY AUTOINCREMENT,
   course_num VARCHAR(20) REFERENCES Courses(course_num),
   gen_edu VARCHAR(20)
+);
+
+CREATE TABLE PastCourses (
+  past_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username VARCHAR(50) REFERENCES Users(username),
+  course_num VARCHAR(255),
+  quarter VARCHAR(10)
+);
+
+CREATE TABLE RegisteredCourses (
+  register-id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username VARCHAR(50) REFERENCES Users(username),
+  course_num VARCHAR(20)
 );
