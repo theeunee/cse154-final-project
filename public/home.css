@@ -128,7 +128,7 @@ main li a {
   width: 300px;
   border: 2px solid #556B2F;
   background-color: #556B2F;
-  color: aliceblue;
+  color: rgb(255, 252, 248);
 }
 
 #login-page.hidden {

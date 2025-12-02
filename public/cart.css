@@ -8,12 +8,12 @@
 
 table {
   border-collapse: collapse;
-  border: 2px solid black;
+  border: 2px solid rgb(65, 65, 65);
   margin: 50px auto 10px auto;
 }
 
 th, td {
-  border: 1px solid black;
+  border: 1.3px solid rgb(108, 108, 98);
   padding: 8px 10px;
 }
 
@@ -75,3 +75,4 @@ button {
 .hidden {
   display: none;
 }
+
