@@ -32,8 +32,9 @@
     })
   }
 
-  function display() {
+  function display(res) {
     //TODO account → username
+    qs('title').textContent = 'Home';
     id("nav-bar").classList.remove("hidden");
     id("navigation").classList.remove("hidden");
     id("login-page").classList.add("hidden");
