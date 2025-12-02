@@ -6,6 +6,9 @@
   It designs a navigation bar with a blue theme.
   TODO: Decide general font sizes and margin for headings and body
 */
+#nav-bar {
+  z-index: 1000;
+}
 
 body, nav ul {
   margin: 0;
@@ -13,6 +16,8 @@ body, nav ul {
 
 body {
   padding: 0;
+  background-color: rgb(255, 252, 248);
+  font-family: "Poppins", sans-serif;
 }
 
 main {
@@ -21,7 +26,7 @@ main {
 
 nav {
   margin-top: 0px;
-  background-color: #4450ff;
+  background-color: #556B2F;
   font-size: 24px;
   position: fixed;
   width: 100%;
