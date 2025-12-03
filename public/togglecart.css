@@ -79,9 +79,9 @@
   border-radius: 100px;
 }
 
-main {
+/* main {
   /* transition: width 0.5s ease-out; */
-}
+
 
 main.shifted {
   width: calc(100vw - 300px);
