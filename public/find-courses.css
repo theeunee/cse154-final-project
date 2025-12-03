@@ -130,7 +130,7 @@ h1 {
   background-color: #cfe6c1;
 }
 
-#time-slider {
+#time-slider1 {
   width: 350px;
   height: 8px;
 }
@@ -160,4 +160,15 @@ h1 {
 
 } */
 
+#cart-but {
+  position: fixed;
+  right: -60px;
+  top: 40%;
+  background-color: #b5c4ab;
+  height: 80px;
+  width: 140px;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+  transform: rotate(-90deg);
+  border: none;
+}
 

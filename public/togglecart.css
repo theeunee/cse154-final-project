@@ -50,11 +50,6 @@
   right: 0;
 }
 
-/*
-#cart.shifted {
-  transform: translateX(-250px);
-} */
-
 #cart-arrow {
   position: absolute;
   right: 20px;
@@ -78,9 +73,6 @@
   background-color: rgb(211, 200, 176);
   border-radius: 100px;
 }
-
-/* main {
-  /* transition: width 0.5s ease-out; */
 
 
 main.shifted {
