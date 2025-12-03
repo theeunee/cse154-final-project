@@ -93,7 +93,7 @@ with the following message: `No such class exists.`
 
 
 
-## Endpoint 2: Search for Classes
+## Endpoint 2: Course Detail
 **Request Format:** `/lurika/detail/:course`
 
 **Body Parameters:** none
