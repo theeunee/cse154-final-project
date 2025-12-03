@@ -38,13 +38,14 @@ nav {
 }
 
 nav, nav a {
-  color: azure;
+  color: rgb(255, 254, 252);
 }
 
 nav img {
   height: 30px;
   margin-left: 20px;
   margin-right: 30px;
+  cursor: pointer;
 }
 
 #home {
