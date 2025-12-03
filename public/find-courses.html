@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="togglecart.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="index.js"></script>
+    <script src="find-courses-details.js"></script>
   </head>
   <body>
     <header>
@@ -30,46 +31,42 @@
         <h1>Find Courses</h1>
         <section id="search-bar-set">
           <input type="search" id="search" placeholder="Search with course name, instructor's name">
-          <button type="button" id="adv-search-btn">Advanced Search</button>
           <img src="images/search.png" alt="search" id="searchimg">
         </section>
-          <article id="advanced-search" class="adv-search-hidden">
+          <article id="advanced-search">
             <!-- TODO: Working on it -->
-            <section >
-              <article>
-                <h2>Days</h2>
-                <div id="days">
-                  <button>Mon</button>
-                  <button>Tue</button>
-                  <button>Wed</button>
-                  <button>Thr</button>
-                  <button>Fri</button>
-                  <button>Sat</button>
-                </div>
-                <div id="time-slider-container">
-                  <input type="range" id="time-slider" min="0" max="720" step="15" value="360">
-                  <input type="range" id="time-slider" min="0" max="720" step="15" value="360"><br>
-                  <div class="time-display">
-                    <span id="start-time">00:00</span> - <span id="end-time">12:00</span>
-                  </div>
-                </div>
-              </article>
-              <article id="general-education">
-                <h2>General Education</h2>
-                <div>
-                  <button>C</button>
-                  <button>DIV</button>
-                  <button>SSc</button>
-                  <button>NSc</button>
-                  <button>RSN</button>
-                  <button>A&H</button>
-                  <button>W</button>
-                </div>
-              </article>
-            </section>
-            <section id="department">
-              <h2>Department</h2>
-            </section>
+            <article id="general-education">
+              <h2>General Education:</h2>
+              <div>
+                <button>C</button>
+                <button>DIV</button>
+                <button>SSc</button>
+                <button>NSc</button>
+                <button>RSN</button>
+                <button>A&H</button>
+                <button>W</button>
+              </div>
+            </article>
+            <article id="weekday">
+              <h2>Days:</h2>
+              <div>
+                <button>Mon</button>
+                <button>Tue</button>
+                <button>Wed</button>
+                <button>Thr</button>
+                <button>Fri</button>
+                <button>Sat</button>
+              </div>
+            </article>
+            <article id="time-slider-container">
+              <p>
+                <span id="start-time">00:00</span> - <span id="end-time">12:00</span><br>
+              </p>
+              <input type="range" id="time-slider" min="0" max="720" step="15" value="360">
+              <div class="time-display">
+              </div>
+            </article>
+            </article>
           </article>
         </section>
 
@@ -79,8 +76,7 @@
           <h2>COURSE NAME</h2>
           <hr>
           <p>Pre-requisites: <span class="prqs">COURSE1</span></p>
-          <p>Pre-requisites: <span class="prqs">COURSE1</span></p>
-          <p>Time: <span class="time">00:00~00:00</span> <span class="weekday">Mon, Fri</span><span class="bld">BAG</span></p>
+          <p>Time: <span class="time">00:00~00:00</span> <span class="weekday">Mon, Fri</span> <span class="bld">(BAG)</span></p>
           <p></p>
           <p><span class="gened">A&H</span>, <span class="gened">DIV</span></p>
 
