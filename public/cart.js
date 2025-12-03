@@ -63,12 +63,21 @@
   }
 
   function resetCart() {
-    // TODO
-    id("warning").classList.add("hidden");
-    //TODO for 2 sec
-    id("success").classList.remove("hidden");
+  let inCart = qsa('#cart table tbody tr');
+
+  for (let i = 0; i < inCart.length; i++) {
+    if(!inCart[i].classList.contains('column')) {
+      inCart[i].remove();
+    }
   }
 
+  id("warning").classList.add("hidden");
+  id("success").classList.remove("hidden");
+
+  setTimeout(() => {
+    id("success").classList.add("hidden");
+  }, 2000);
+}
   /* ------------------------------ Helper Functions  ------------------------------ */
 
   /**

@@ -39,11 +39,12 @@
             <h1>Cart</h1>
             <table>
               <tbody>
-                <tr>
+                <tr class="column">
                   <th scope="col">Course</th>
                   <th scope="col">Location</th>
                   <th scope="col">Professor</th>
                   <th scope="col">Credit</th>
+                  <th scope="col"></th>
                 </tr>
                 <tr id="cse154">
                   <td scope="row">CSE 154 </td>
@@ -80,12 +81,12 @@
             <h1>Registered Courses</h1>
             <table>
               <tbody>
-                <tr>
+                <tr class="column">
                   <th scope="col">Course</th>
                   <th scope="col">Location</th>
                   <th scope="col">Professor</th>
                   <th scope="col">Credit</th>
-
+                  <th scope="col"></th>
                 </tr>
                 <tr>
                   <td scope="row">CSE 154 </td>
@@ -126,42 +127,69 @@
           </section>
         </div>
         <div class="right-column">
-          <section id="schedule-builder">
-            <h1>Schedule Builder</h1>
-            <div id="schedule-header">
-              <div class="time-spacer"></div>
-              <div class="day">M</div>
-              <div class="day">Tu</div>
-              <div class="day">W</div>
-              <div class="day">Th</div>
-              <div class="day">F</div>
-            </div>
-            <div class="cd-schedule__timeline">
-              <ul>
-                <li><span>08:00</span></li>
-                <li><span></span></li>
-                <li><span>09:00</span></li>
-                <li><span></span></li>
-                <li><span>10:00</span></li>
-                <li><span></span></li>
-                <li><span>11:00</span></li>
-                <li><span></span></li>
-                <li><span>12:00</span></li>
-                <li><span></span></li>
-                <li><span>13:00</span></li>
-                <li><span></span></li>
-                <li><span>14:00</span></li>
-                <li><span></span></li>
-                <li><span>15:00</span></li>
-                <li><span></span></li>
-                <li><span>16:00</span></li>
-                <li><span></span></li>
-                <li><span>17:00</span></li>
-                <li><span></span></li>
-                <li><span>18:00</span></li>
-              </ul>
-            </div>
-          </section>
+          <h1>Schedule Builder</h1>
+          <div class="devide">
+            <section id="schedule-builder">
+              <div id="schedule-timeline">
+                <ul>
+                  <li><span>08:00</span></li>
+                  <li><span></span></li>
+                  <li><span>09:00</span></li>
+                  <li><span></span></li>
+                  <li><span>10:00</span></li>
+                  <li><span></span></li>
+                  <li><span>11:00</span></li>
+                  <li><span></span></li>
+                  <li><span>12:00</span></li>
+                  <li><span></span></li>
+                  <li><span>13:00</span></li>
+                  <li><span></span></li>
+                  <li><span>14:00</span></li>
+                  <li><span></span></li>
+                  <li><span>15:00</span></li>
+                  <li><span></span></li>
+                  <li><span>16:00</span></li>
+                  <li><span></span></li>
+                  <li><span>17:00</span></li>
+                  <li><span></span></li>
+                  <li><span>18:00</span></li>
+                </ul>
+              </div>
+            </section>
+            <section id="courses">
+              <section id="inCart">
+                <h2>Cart</h2>
+                <ul>
+                  <li>
+                    <input type="checkbox" id="cse-154">
+                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
+                  </li>
+                  <li>
+                    <input type="checkbox" id="cse-154">
+                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
+                  </li>
+                  <li>
+                    <input type="checkbox" id="cse-154">
+                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
+                  </li>
+                </ul>
+              </section>
+              <section id="inRegister">
+                <h2>Registered Courses</h2>
+                <ul>
+                  <li>
+                    <input type="checkbox" id="cse-154">
+                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
+                  </li>
+                  <li>
+                    <input type="checkbox" id="cse-154">
+                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
+                  </li>
+                </ul>
+              </section>
+            </section>
+          </div>
+
         </div>
       </div>
 
@@ -174,15 +202,23 @@
           <ul>Class 3</ul>
           <ul>Class 4</ul>
         </li>
+        <p>Are you sure to drop following courses?</p>
+        <li>
+          <ul>Class 1</ul>
+          <ul>Class 2</ul>
+        </li>
         <button id="decline">Decline</button>
         <button id="confirm">Confirm</button>
       </section>
     </main>
-    <footer>
+    <!-- <footer>
       <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
-    </footer>
+    </footer> -->
   </body>
 </html>
 
-<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213 -->
+<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213. arrow right and left-->
 <!--TODO https://www.freepik.com/icon/arrow-pointing-down_66783 -->
+<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   logouticon-->
+<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   trashcanicon-->
+
