@@ -17,9 +17,9 @@ the plain text message: `An error occurred on the server. Try again later.`
 
 **Descrition 1:** If the `search` parameter is not included in the request, returns all the courses
 in ascending order of `course_num`. Each course contains the following information:
-- `course_num`, `course_name`, credit, `prerequisite`,
-`time` and `location` from the `Courses` table
+- `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
+- `prerequisite` from the `Prerequisite` table
 - `gen_edu` from the `GeneralEducation` table
 - `average_rating` calculated from the Ratings table
 
@@ -33,10 +33,10 @@ in ascending order of `course_num`. Each course contains the following informati
       "course_num": "BIOL 220",
       "course_name": "Introductory Biology",
       "credit": 5,
-      "prerequisite": ["BIOL 200"],
-      "time": "11:30~12:20",
       "location": "GUG 220",
+      "time": "11:30~12:20",
       "weekday": ["MON","TUE","WED","THU","FRI"],
+      "prerequisite": ["BIOL 200"],
       "gen_edu": ["Nsc"],
       "average_rating": 3.2
     },
@@ -44,10 +44,10 @@ in ascending order of `course_num`. Each course contains the following informati
       "course_num": "CSE 154",
       "course_name": "Web Programming",
       "credit": 5,
-      "prerequisite": ["CSE 123"],
-      "time": "15:30~16:50",
       "location": "GWN 201",
+      "time": "15:30~16:50",
       "weekday": ["MON","WED"],
+      "prerequisite": ["CSE 123"],
       "gen_edu": null,
       "average_rating": 4.6
     }
@@ -70,10 +70,10 @@ be any course that has the search term in any position of either `course_num` or
       "course_num": "BIOL 220",
       "course_name": "Introductory Biology",
       "credit": 5,
-      "prerequisite": ["BIOL 200"],
-      "time": "11:30~12:20",
       "location": "GUG 220",
+      "time": "11:30~12:20",
       "weekday": ["MON","TUE","WED","THU","FRI"],
+      "prerequisite": ["BIOL 200"],
       "gen_edu": ["Nsc"],
       "average_rating": 3.2
     },
@@ -81,10 +81,10 @@ be any course that has the search term in any position of either `course_num` or
       "course_num": "CSE 416",
       "course_name": "Introduction to Machine Learning",
       "credit": 4,
-      "prerequisite": ["CSE 123", "STAT 390"],
-      "time": "15:30~16:20",
       "location": "CSE2 G20",
+      "time": "15:30~16:20",
       "weekday": ["WED"],
+      "prerequisite": ["CSE 123", "STAT 390"],
       "gen_edu": ["Nsc"],
       "average_rating": 4.1
     },
@@ -111,9 +111,9 @@ with the following message: `No such class exists.`
 
 **Description:** Returns specific class information based on the class name. There are two fields:
 `general_information`, and `rating`. `general_information` field includes:
-- `course_num` `course_name`, credit, `professor`, `description`, `prerequisite`,
-`time` and `location` from the `Courses` table
+- `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
+- `prerequisite` from the `Prerequisite` table
 - `gen_edu` from the `GeneralEducation` table
 
 `rating` field json includes data calculated from the Ratings table:
@@ -133,10 +133,10 @@ with the following message: `No such class exists.`
     "credit": 5,
     "professor": "Tal Wolman",
     "description": "This is a fun class for web programming.",
-    "prerequisite": ["CSE 123"],
-    "time": "15:30~16:50",
     "location": "GWN 201",
+    "time": "15:30~16:50",
     "weekday": ["MON","WED"],
+    "prerequisite": ["CSE 123"],
     "gen_edu": null,
     "average_rating": 4.6
   },
@@ -278,7 +278,7 @@ with the following message: `No such username exists.`
 **Returned Data Formate:** JSON
 
 **Description:** Add new course to the `RegisterdCourses` database and send back and output the
-new list of registered courses `course_num` in JSON.
+new JSON list of registered courses `course_num` in ascending order.
 
 **Example Request:** /lurika/register
 
@@ -286,8 +286,8 @@ new list of registered courses `course_num` in JSON.
 ```json
 {
   "registered": [
-    "CSE 154",
     "AMATH 352",
+    "CSE 154",
     "NEUSCI 450"
     "SPEC 101"
   ],
