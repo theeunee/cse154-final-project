@@ -268,21 +268,25 @@ The `username` and the `password` from the body parameter should match the data 
 ```
 
 **Error Handling:**
-If the username does not exist in the data, the server responds with 400 error code
-with the following message: `No such username exists.`
+If the username does not exist in the data, the server responds with 400 error code with the
+following message: `No such username exists.` If any of the body parameters are missing, the server
+ also responds with 400 error code with the following message: `Missing username or password`.
 
 
 ## Endpoint 5: Class Registration
 **Request Format:** `/lurika/register`
 
-**Query Parameter:** `username` and `courses`
+**Body Parameter:** `register`, and `drop`
 
 **Request Type:** `POST`
 
 **Returned Data Formate:** JSON
 
 **Description:** Add new course to the `RegisterdCourses` database and send back and output the
-new JSON list of registered courses `course_num` in ascending order.
+new JSON list of registered courses `course_num` in ascending order. All the courses passed in
+the `register` parameter will be registered, and all the courses passed in the `drop` parameter
+will be dropped. If the user tries to register for a course that has been registered already, or
+drop for a course that does not exist, no changes happen and no error occurs.
 
 **Example Request:** /lurika/register
 
@@ -299,5 +303,6 @@ new JSON list of registered courses `course_num` in ascending order.
 ```
 
 **Error Handling:**
-If the username does not exist, the server responds with 400 error code
-with the following message: `No such username exists.`
+If the username does not exist, the server responds with 400 error code with the following message:
+`No such username exists.` If any of the body parameters are missing, the server also responds
+with 400 error code with the following message: `Missing username or course`.
