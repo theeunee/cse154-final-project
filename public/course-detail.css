@@ -8,76 +8,120 @@
   TODO: compare with styles.css
 */
 
-h1 {
-  margin: 30px;
-  font-size: 35px;
-}
-
 main {
   margin: 40px;
-}
-
-.rating div p, main, hr {
   margin-top: 0px;
 }
 
-h2 {
-  font-size: 25px;
+h3, h2 {
+  margin-bottom: 1px;
 }
 
 #overview article {
   margin-left: 50px;
 }
 
-#overview h3, h2 {
-  margin-bottom: 1px;
-}
-
 #overview p {
   margin-top: 1px;
 }
 
-#chart-view, .rating, .rating > div > section {
-  display: flex;
-}
-
-#chart-view, .rating > div > section {
-  gap: 30px;
-}
-
 #chart-view {
+  display: flex;
   flex-flow: row wrap;
   justify-content: center;
   align-items: center;
-}
-
-#chart-view div, .center {
+  gap: 30px;
   text-align: center;
 }
 
-#rate {
+#average-rating {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  width: 200px;
+  background-color: rgb(156, 239, 195);
+  padding: 10px;
+  border-radius: 50px;
+}
+
+#star-outer {
+  position: relative;
+  display: inline-block;
   font-size: 30px;
 }
 
-.rating {
-  gap: 60px;
-  background-color: rgb(235, 235, 235);
+#star-outer::before {
+  content: "★★★★★";
+  color: #d3d3d3;
+}
+
+#star-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 50%;
+}
+
+#star-inner::before {
+  content: "★★★★★";
+  color: #ffc107;
+}
+
+
+#student-reviews {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-around;
+  margin-top: 50px;
+  width: 100%;
+}
+
+.review-block {
+  display: flex;
+  flex-flow: column wrap;
+  border-radius: 30px;
+  align-items: center;
   padding: 20px 40px 20px 40px;
+  background-color: rgb(235, 235, 235);
+  font-weight: bold;
 }
 
-.rating > div > section {
-  justify-content: start;
+.rating, .student-info {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
 }
 
-.center span {
+.rating p {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.student-info::after {
+  content: "";
+  flex-basis: 100%;
+  height: 3px;
+  margin-bottom: 10px;
+  background-color:#ffc107
+}
+
+.rate {
+  text-align: center;
   display: block;
   margin-top: 10px;
-  background-color: rgb(156, 239, 195);
   padding: 10px;
+  border-radius: 25px;
   font-size: 20px;
+  background-color: rgb(156, 239, 195);
 }
 
-/* Reference of Donut Chart: https://codesandbox.io/p/sandbox/donut-chart-pure-css-6nud4 */
+.review {
+  font-weight: normal;
+  text-align: center;
+}
 
 .donut {
   position: relative;
@@ -86,21 +130,21 @@ h2 {
   margin: 20px 0 30px 0;
 }
 
-  .donut-ring {
-    --percent: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-color: rgb(235, 235, 235);
-    background-image: conic-gradient(
-      rgb(156, 239, 195) calc(var(--percent) * 1%),
-      transparent 0
-    );
-    transition: background-image 0.4s ease-out;
-  }
+.donut-ring {
+  --percent: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgb(235, 235, 235);
+  background-image: conic-gradient(
+    rgb(156, 239, 195) calc(var(--percent) * 1%),
+    transparent 0
+  );
+  transition: background-image 0.4s ease-out;
+}
 
 .donut-text {
   position: absolute;
