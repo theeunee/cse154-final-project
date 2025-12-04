@@ -98,22 +98,27 @@ main li a {
   justify-content: center;
 }
 
-#login-page label {
+#login-page .info {
   display: flex;
   flex-direction: column;
   align-items: left;
   gap: 0px;
 }
 
-#login-page input, #login-page button {
+#login-page .info, #login-page button {
   height: 30px;
   border-radius: 20px;
   padding-left: 10px
 }
 
-#login-page input {
+#login-page .info {
   width: 300px;
   border: 1px solid #556B2F;
+}
+
+#login-page #save {
+  margin-left: 10px;
+  cursor: pointer;
 }
 
 #login-page h1 {

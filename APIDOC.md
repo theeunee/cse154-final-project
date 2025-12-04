@@ -227,7 +227,7 @@ with the following message: `No such class exists.`
 ## Endpoint 4: Get user information
 **Request Format:** `/lurika/user`
 
-**Body Parameters:** `username` and `password`
+**Body Parameters:** `username`, `password`, and `save`
 
 **Request Type:** `POST`
 
@@ -238,8 +238,8 @@ with the following message: `No such class exists.`
 - `cart` from the `Carts` table
 - `registered` from the `RegisteredCourses` table
 - `past_courses` from the `PastCourses` table
-The `username` and the `password` from the body parameter should match the data
-from the `Users` table
+The `username` and the `password` from the body parameter should match the data from the
+`Users` table. If the `save` body parameter is true, the login information is saved as a cookie.
 
 **Example Request:** /lurika/user/lucy623
 
