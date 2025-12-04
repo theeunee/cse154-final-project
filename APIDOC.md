@@ -138,13 +138,13 @@ with the following message: `No such class exists.`
     "weekday": ["MON","WED"],
     "prerequisite": ["CSE 123"],
     "gen_edu": null,
-    "average_rating": 4.6
   },
   "rating": {
     "average_rating": 4.6,
     "average_entertainment": 4.8,
     "average_usefulness": 3.3,
     "average_time_commitment": 4.6,
+    "average_would_take_again": 0.6
   }
 }
 ```
@@ -174,6 +174,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
 - `diffulty`: a rating for difficulty out of 5.
 - `usefulness`: a rating for usefulness out of 5.
 - `time_commitment`: a rating for time-commitment out of 5.
+- `would_take_again`: a rating for time-commitment out of 5.
 
 **Example Request:** /classInfo/name=CSE154
 
@@ -190,6 +191,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "difficulty": 4,
       "usefulness": 5,
       "time_commitment": 5,
+      "would_take_again": true
     },
     {
       "anonymous_name": "Anonymous Turtle",
@@ -200,6 +202,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "difficulty": 5,
       "usefulness": 3,
       "time_commitment": 5,
+      "would_take_again": false
     },
     {
       "anonymous_name": "Not Rasmus",
@@ -210,6 +213,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "difficulty": 2,
       "usefulness": 4,
       "time_commitment": 3,
+      "would_take_again": true
     },
   ]
 }

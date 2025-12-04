@@ -4,7 +4,7 @@
   Section: AB, AC
   This CSS file is linked to course-detail.html.
   It designs the layout and style of the course detail page,
-  including the overview, rating section, and graph view.
+  including the overview, rating section, and chart view.
   TODO: compare with styles.css
 */
 
@@ -37,20 +37,21 @@ h2 {
   margin-top: 1px;
 }
 
-#graph-view, .rating, .rating > div > section {
+#chart-view, .rating, .rating > div > section {
   display: flex;
 }
 
-#graph-view, .rating > div > section {
+#chart-view, .rating > div > section {
   gap: 30px;
 }
 
-#graph-view {
+#chart-view {
+  flex-flow: row wrap;
   justify-content: center;
   align-items: center;
 }
 
-.center, #graph-view div {
+#chart-view div, .center {
   text-align: center;
 }
 
@@ -75,3 +76,50 @@ h2 {
   padding: 10px;
   font-size: 20px;
 }
+
+/* Reference of Donut Chart: https://codesandbox.io/p/sandbox/donut-chart-pure-css-6nud4 */
+
+.donut {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 20px 0 30px 0;
+}
+
+  .donut-ring {
+    --percent: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: rgb(235, 235, 235);
+    background-image: conic-gradient(
+      rgb(156, 239, 195) calc(var(--percent) * 1%),
+      transparent 0
+    );
+    transition: background-image 0.4s ease-out;
+  }
+
+.donut-text {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: #fff;
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.donut-text p {
+  font-weight: bold;
+  margin: 3px;
+}
+
