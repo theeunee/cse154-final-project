@@ -232,7 +232,7 @@ with the following message: `No such class exists.`
 **Description:** Returns the following user information:
 - `username`, `perferred_name` from the `Users` table
 - `cart` from the `Carts` table
-- `registered` from the `Registered` table
+- `registered` from the `RegisteredCourses` table
 - `past_courses` from the `PastCourses` table
 The `username` and the `password` from the body parameter should match the data
 from the `Users` table
