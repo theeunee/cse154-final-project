@@ -16,7 +16,7 @@ the plain text message: `An error occurred on the server. Try again later.`
 **Returned Data Formate:** JSON
 
 **Descrition 1:** If the `search` parameter is not included in the request, returns all the courses
-in the order of `course_num` in descending order. Each course contains the following information:
+in ascending order of `course_num`. Each course contains the following information:
 - `course_num`, `course_name`, credit, `prerequisite`,
 `time` and `location` from the `Courses` table
 - `weekday` from the `Weekday` table
@@ -30,17 +30,6 @@ in the order of `course_num` in descending order. Each course contains the follo
 {
   "courses": [
     {
-      "course_num": "CSE 154",
-      "course_name": "Web Programming",
-      "credit": 5,
-      "prerequisite": ["CSE 123"],
-      "time": "15:30~16:50",
-      "location": "GWN 201",
-      "weekday": ["MON","WED"],
-      "gen_edu": null,
-      "average_rating": 4.6
-    },
-    {
       "course_num": "BIOL 220",
       "course_name": "Introductory Biology",
       "credit": 5,
@@ -50,6 +39,17 @@ in the order of `course_num` in descending order. Each course contains the follo
       "weekday": ["MON","TUE","WED","THU","FRI"],
       "gen_edu": ["Nsc"],
       "average_rating": 3.2
+    },
+    {
+      "course_num": "CSE 154",
+      "course_name": "Web Programming",
+      "credit": 5,
+      "prerequisite": ["CSE 123"],
+      "time": "15:30~16:50",
+      "location": "GWN 201",
+      "weekday": ["MON","WED"],
+      "gen_edu": null,
+      "average_rating": 4.6
     }
   ]
   ...
@@ -60,30 +60,37 @@ in the order of `course_num` in descending order. Each course contains the follo
 matching the term passed in the `search` query parameter in the same format above. A "match" would
 be any course that has the search term in any position of either `course_num` or `course_name`
 
-**Example Request 2:** /lurika/courses?search=
+**Example Request 2:** /lurika/courses?search=intro
 
 **Example Response:**
 ```json
 {
-  "general-information": {
-    "course_num": "CSE 154",
-    "course_name": "Web Programming",
-    "credit": 5,
-    "professor": "Tal Wolman",
-    "description": "This is a fun class for web programming.",
-    "prerequisite": ["CSE 123"],
-    "time": "15:30~16:50",
-    "location": "GWN 201",
-    "weekday": ["MON","WED"],
-    "gen_edu": null,
-    "average_rating": 4.6
-  },
-  "rating": {
-    "average_rating": 4.6,
-    "average_entertainment": 4.8,
-    "average_usefulness": 3.3,
-    "average_time_commitment": 4.6,
-  }
+  "courses": [
+    {
+      "course_num": "BIOL 220",
+      "course_name": "Introductory Biology",
+      "credit": 5,
+      "prerequisite": ["BIOL 200"],
+      "time": "11:30~12:20",
+      "location": "GUG 220",
+      "weekday": ["MON","TUE","WED","THU","FRI"],
+      "gen_edu": ["Nsc"],
+      "average_rating": 3.2
+    },
+    {
+      "course_num": "CSE 416",
+      "course_name": "Introduction to Machine Learning",
+      "credit": 4,
+      "prerequisite": ["CSE 123", "STAT 390"],
+      "time": "15:30~16:20",
+      "location": "CSE2 G20",
+      "weekday": ["WED"],
+      "gen_edu": ["Nsc"],
+      "average_rating": 4.1
+    },
+
+  ]
+  ...
 }
 ```
 
@@ -157,8 +164,8 @@ with the following message: `No such class exists.`
 
 **Returned Data Formate:** JSON
 
-**Description:** Returns all course ratings from the `Ratings` table where the
-`course`parameter matches the `course_num`. Each rating includes:
+**Description:** Returns all course ratings from the `Ratings` table where the `course` parameter
+matches the `course_num` in ascending order of `date`. Each rating includes:
 - `anonymous_name`: any name the student chose for themselves (anonymous).
 - `review`: a short sentence written by the student.
 - `date`: a date the student wrote this review.
@@ -175,6 +182,16 @@ with the following message: `No such class exists.`
 {
   "ratings": [
     {
+      "anonymous_name": "I love Lurika",
+      "review": "A lot of time commitment, but definitely useful and engaging classwork",
+      "date": "2025-11-15",
+      "rating": 5,
+      "entertainment": 5,
+      "difficulty": 4,
+      "usefulness": 5,
+      "time_commitment": 5,
+    },
+    {
       "anonymous_name": "Anonymous Turtle",
       "review": "I did not very much like this class",
       "date": "2025-01-04",
@@ -186,23 +203,13 @@ with the following message: `No such class exists.`
     },
     {
       "anonymous_name": "Not Rasmus",
-      "review": "I want to TA for this class! It was fun!",
+      "review": "I want to TA for this class! It was so fun!",
       "date": "2023-06-13",
       "rating": 5,
       "entertainment": 5,
       "difficulty": 2,
       "usefulness": 4,
       "time_commitment": 3,
-    },
-    {
-      "anonymous_name": "I love Lurika",
-      "review": "A lot of time commitment, but definitely useful and engaging classwork",
-      "date": "2025-11-15",
-      "rating": 5,
-      "entertainment": 5,
-      "difficulty": 4,
-      "usefulness": 5,
-      "time_commitment": 5,
     },
   ]
 }
