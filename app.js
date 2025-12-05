@@ -14,15 +14,14 @@ app.use(cookie());
 
 app.get("/lurika/courses", async function(req,res) {
 	let search = req.query.search || "";
-	let weekday = req.query.weekday || "MON-TUE-WED-THU-FRI";
+	let weekday = req.query.weekday || "Mon-Tue-Wed-Thu-Fri";
   let generalEducation = req.query["general-education"] || "A&H-C-DIV-I&S-NSc-RSN-SSc-W";
   let start = req.query.start || 480;
 	let end = req.query.end || 1080;
 	let courses;
 	let variables = [];
 	// learned json_array from google AI overview
-	let baseQuery =
-		`
+	let baseQuery =`
 			SELECT
 				C.course_num AS number,
 				C.course_name AS name,
@@ -38,19 +37,16 @@ app.get("/lurika/courses", async function(req,res) {
 				LEFT JOIN Prerequisite P ON C.course_num = P.course_num
 				LEFT JOIN GeneralEducation G ON C.course_num = G.course_num
 				LEFT JOIN Ratings R ON C.course_num = R.course_num
-				WHERE true
-		`;
+				WHERE true`;
 		//TODO add endpoint query param for weekday and time and general education
 		//TODO databse add start time and endtime foreach course
 		//TODO searbar placholder example change client side
 		//TODO seperate it into helperfunction
-		// endpoint example /lurika/courses?course-code=CSE&credit=CSE&weekday=MON-FRI&general-education=Nsc-RSn&?start=900&end=1020
-		// GROUP BY C.course_num
-		// ORDER BY C.course_num;
+		// endpoint example /lurika/courses?course-code=CSE&credit=CSE&weekday=Mon-Fri&general-education=Nsc-RSn&?start=900&end=1020
 	if (search) {
-			baseQuery += "AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
-			variables.push("${search}");
-			variables.push("${search}");
+			baseQuery += " AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
+			variables.push(`${search}`);
+			variables.push(`%${search}%`);
 		}
 	if (weekday) {
 		let weekdays = weekday.split("-");
@@ -62,7 +58,7 @@ app.get("/lurika/courses", async function(req,res) {
 				placeholders += ",";
 			}
 		}
-		baseQuery += "AND W.weekday IN (${placeholders})";
+		baseQuery += ` AND W.weekday IN (${placeholders})`;
 	}
 	if (generalEducation) {
 		let generalEducations = generalEducation.split("-");
@@ -74,19 +70,23 @@ app.get("/lurika/courses", async function(req,res) {
 				placeholders += ",";
 			}
 		}
-		baseQuery += "AND G.gen_edu IN IN (${placeholders})";
+		baseQuery += ` AND G.gen_edu IN (${placeholders})`;
 	}
 	if (start) {
-
+		baseQuery += " AND C.start_time >= ?";
+		variables.push(start);
 	}
 	if (end) {
-
+		baseQuery += " AND C.end_time <= ?";
+		variables.push(end);
 	}
+	baseQuery += " GROUP BY C.course_num ORDER BY C.course_num;"
 	try {
 		let db = await getDBConnection();
-
-		courses = await db.all(allCoursesQuery);
-		if (courses.length === 0) {
+		courses = await db.all(baseQuery, variables);
+		let parsedCourses = parseCourses(courses);
+		await db.close();
+		if (parsedCourses.length === 0) {
 			res.type("text").send("No Course Found!");
 		} else {
 			res.type("json").send({ "courses": courses });
@@ -98,8 +98,7 @@ app.get("/lurika/courses", async function(req,res) {
 
 app.get("/lurika/detail/:course", async function(req,res) {
 	let course = req.params.course;
-	let getInfo =
-	`
+	let getInfo =`
 		SELECT
 			C.course_num AS number,
 			C.course_name AS name,
@@ -118,7 +117,6 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			LEFT JOIN Ratings R ON C.course_num = R.course_num
 		WHERE C.course_num = ?
 		GROUP BY C.course_num;`;
-
 	let getRating =`
 		SELECT
 			ROUND(AVG(rating), 1) AS overall,
@@ -129,7 +127,6 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			ROUND(AVG(would_take_again), 1) * 100 AS again
 		FROM Ratings
 		GROUP BY ?;`;
-
 	try {
 		let db = await getDBConnection();
 		let info = await db.get(getInfo, [course]);
@@ -153,8 +150,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 app.get("/lurika/rating/:course", async function(req,res) {
 	let course = req.params.course;
 	let courseExistQuery = "SELECT * FROM Courses WHERE course_num = ?"
-	let getRating =
-			`
+	let getRating =`
 				SELECT
 					anonymous_name AS name,
 					review,
@@ -167,8 +163,7 @@ app.get("/lurika/rating/:course", async function(req,res) {
 					would_take_again AS again
 				FROM Ratings
 				WHERE course_num = ?
-				ORDER BY date DESC;
-			`;
+				ORDER BY date DESC;`;
 	try {
 		let db = await getDBConnection();
 		let courseValid = await db.get(courseExistQuery, [course])
@@ -239,7 +234,11 @@ app.post("/lurika/register", async function(req,res) {
 	let register = req.body.register;
 	let drop = req.body.drop;
 	// TODO check if the user can register or not
-	// 1) the params of register and drop exit →
+	// 1) check if user is login
+	// 2) check if user fulfill all prerequisites
+	// 3) check if time conflicts
+	// 4) make a
+
 	try {
 		let db = await getDBConnection();
 		let previouslyRegistered = await db("SQL STUFF");
@@ -266,6 +265,15 @@ app.post("/lurika/register", async function(req,res) {
 	}
 
 })
+
+function parseCourses(courses) {
+	for (let course of courses) {
+		course.weekday = JSON.parse(course.weekday);
+		course.prerequisite = JSON.parse(course.prerequisite);
+		course.general = JSON.parse(course.general);
+	}
+	return courses
+}
 
 /**
  * Establishes a database connection to the database and returns the database object.

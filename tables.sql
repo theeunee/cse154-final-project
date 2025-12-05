@@ -11,7 +11,9 @@ CREATE TABLE Courses (
   professor VARCHAR(100) NOT NULL,
   description VARCHAR(2000) NOT NULL,
   location VARCHAR(10) NOT NULL,
-  time VARCHAR(100) NOT NULL
+  time VARCHAR(100) NOT NULL,
+  start_time INT(2000) NOT NULL,
+  end_time INT(2000) NOT NULL
 );
 
 CREATE TABLE Ratings (
