@@ -13,9 +13,15 @@ app.use(multer().none());
 app.use(cookie());
 
 app.get("/lurika/courses", async function(req,res) {
-	let search = req.query.search;
+	let search = req.query.search || "";
+	let weekday = req.query.weekday || "MON-TUE-WED-THU-FRI";
+  let generalEducation = req.query["general-education"] || "A&H-C-DIV-I&S-NSc-RSN-SSc-W";
+  let start = req.query.start || 480;
+	let end = req.query.end || 1080;
+	let courses;
+	let variables = [];
 	// learned json_array from google AI overview
-	let allCoursesQuery =
+	let baseQuery =
 		`
 			SELECT
 				C.course_num AS number,
@@ -32,27 +38,54 @@ app.get("/lurika/courses", async function(req,res) {
 				LEFT JOIN Prerequisite P ON C.course_num = P.course_num
 				LEFT JOIN GeneralEducation G ON C.course_num = G.course_num
 				LEFT JOIN Ratings R ON C.course_num = R.course_num
-			GROUP BY C.course_num
-			ORDER BY C.course_num;
+				WHERE true
 		`;
+		//TODO add endpoint query param for weekday and time and general education
+		//TODO databse add start time and endtime foreach course
+		//TODO searbar placholder example change client side
+		//TODO seperate it into helperfunction
+		// endpoint example /lurika/courses?course-code=CSE&credit=CSE&weekday=MON-FRI&general-education=Nsc-RSn&?start=900&end=1020
+		// GROUP BY C.course_num
+		// ORDER BY C.course_num;
+	if (search) {
+			baseQuery += "AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
+			variables.push("${search}");
+			variables.push("${search}");
+		}
+	if (weekday) {
+		let weekdays = weekday.split("-");
+		let placeholders = "";
+		for (let i = 0; i < weekdays.length; i++) {
+			variables.push(weekdays[i]);
+			placeholders += "?";
+			if (i < weekdays.length - 1) {
+				placeholders += ",";
+			}
+		}
+		baseQuery += "AND W.weekday IN (${placeholders})";
+	}
+	if (generalEducation) {
+		let generalEducations = generalEducation.split("-");
+		let placeholders = "";
+		for (let i = 0; i < generalEducations.length; i++) {
+			variables.push(generalEducations[i]);
+			placeholders += "?";
+			if (i < generalEducations.length - 1) {
+				placeholders += ",";
+			}
+		}
+		baseQuery += "AND G.gen_edu IN IN (${placeholders})";
+	}
+	if (start) {
+
+	}
+	if (end) {
+
+	}
 	try {
 		let db = await getDBConnection();
-		if (!search) {
-			let courses = await db.all(allCoursesQuery);
-		} else {
-			let courses = await db.all("allCoursesQuery");
-			// - course_num
-			// - course_name
-			// - credit
-			// - location
-			// - time
-			// - weekday from the Weekday table
-			// - prerequisite from the Prerequisite table
-			// - gen_edu from the GeneralEducation table
-			// - average_rating calculated from the Ratings table
 
-		}
-		await db.close();
+		courses = await db.all(allCoursesQuery);
 		if (courses.length === 0) {
 			res.type("text").send("No Course Found!");
 		} else {
@@ -205,7 +238,8 @@ app.post("/lurika/user", async function(req,res) {
 app.post("/lurika/register", async function(req,res) {
 	let register = req.body.register;
 	let drop = req.body.drop;
-
+	// TODO check if the user can register or not
+	// 1) the params of register and drop exit →
 	try {
 		let db = await getDBConnection();
 		let previouslyRegistered = await db("SQL STUFF");
