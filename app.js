@@ -200,8 +200,6 @@ app.post("/lurika/user", async function(req,res) {
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
-
-
 })
 
 app.post("/lurika/register", async function(req,res) {
