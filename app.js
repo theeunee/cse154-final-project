@@ -38,21 +38,7 @@ app.get("/lurika/courses", async function(req,res) {
 	try {
 		let db = await getDBConnection();
 		if (!search) {
-<<<<<<< HEAD
-			let courses = await db.all("SELECT course_num, course_name, credit, location, time FROM Courses");
-			let weeday = await db.get("SELECT weekday FROM Weekday"); // {}
-			// - course_num
-			// - course_name
-			// - credit
-			// - location
-			// - time
-			// - weekday from the Weekday table
-			// - prerequisite from the Prerequisite table
-			// - gen_edu from the GeneralEducation table
-			// - average_rating calculated from the Ratings table
-=======
 			let courses = await db.all(allCoursesQuery);
->>>>>>> 3e13183 (finished except search a endpoint5)
 		} else {
 			let courses = await db.all("allCoursesQuery");
 			// - course_num
