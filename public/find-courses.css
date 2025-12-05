@@ -216,13 +216,6 @@ input[type="range"]::-webkit-slider-thumb {
   z-index: 3;
 }
 
-/* #cart img {
-  height: 30px;
-  background-color: rgb(255, 244, 214);
-  position: fixed;
-
-} */
-
 #cart-btn {
   position: fixed;
   right: -10px;
