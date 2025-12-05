@@ -274,3 +274,27 @@ main.shifted {
   margin-left: 20px;
   margin-right: 0;
 }
+
+#star-outer {
+  position: relative;
+  display: inline-block;
+  font-size: 30px;
+}
+
+#star-outer::before {
+  content: "★★★★★";
+  color: #d3d3d3;
+}
+
+#star-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 50%;
+}
+
+#star-inner::before {
+  content: "★★★★★";
+  color: #ffc107;
+}
