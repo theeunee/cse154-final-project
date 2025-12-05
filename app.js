@@ -14,10 +14,31 @@ app.use(cookie());
 
 app.get("/lurika/courses", async function(req,res) {
 	let search = req.query.search;
-
+	// learned json_array from google AI overview
+	let allCoursesQuery =
+		`
+			SELECT
+				C.course_num AS number,
+				C.course_name AS name,
+				C.credit AS credit,
+				C.location AS location,
+				C.time AS time,
+				json_group_array(DISTINCT W.weekday) AS weekday,
+				json_group_array(DISTINCT P.pre_course_num) AS prerequisite,
+				json_group_array(DISTINCT G.gen_edu) AS general,
+				ROUND(AVG(R.rating), 1) AS rating
+			FROM Courses C
+				LEFT JOIN Weekday W ON C.course_num = W.course_num
+				LEFT JOIN Prerequisite P ON C.course_num = P.course_num
+				LEFT JOIN GeneralEducation G ON C.course_num = G.course_num
+				LEFT JOIN Ratings R ON C.course_num = R.course_num
+			GROUP BY C.course_num
+			ORDER BY C.course_num;
+		`;
 	try {
 		let db = await getDBConnection();
 		if (!search) {
+<<<<<<< HEAD
 			let courses = await db.all("SELECT course_num, course_name, credit, location, time FROM Courses");
 			let weeday = await db.get("SELECT weekday FROM Weekday"); // {}
 			// - course_num
@@ -29,8 +50,11 @@ app.get("/lurika/courses", async function(req,res) {
 			// - prerequisite from the Prerequisite table
 			// - gen_edu from the GeneralEducation table
 			// - average_rating calculated from the Ratings table
+=======
+			let courses = await db.all(allCoursesQuery);
+>>>>>>> 3e13183 (finished except search a endpoint5)
 		} else {
-			let courses = await db.all("SQL STUFF");
+			let courses = await db.all("allCoursesQuery");
 			// - course_num
 			// - course_name
 			// - credit
@@ -40,12 +64,13 @@ app.get("/lurika/courses", async function(req,res) {
 			// - prerequisite from the Prerequisite table
 			// - gen_edu from the GeneralEducation table
 			// - average_rating calculated from the Ratings table
+
 		}
 		await db.close();
 		if (courses.length === 0) {
 			res.type("text").send("No Course Found!");
 		} else {
-			res.json({ "courses": courses });
+			res.type("json").send({ "courses": courses });
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
@@ -54,35 +79,53 @@ app.get("/lurika/courses", async function(req,res) {
 
 app.get("/lurika/detail/:course", async function(req,res) {
 	let course = req.params.course;
+	let getInfo =
+	`
+		SELECT
+			C.course_num AS number,
+			C.course_name AS name,
+			C.credit AS credit,
+			C.professor AS professor,
+			C.description AS description,
+			C.location AS location,
+			C.time AS time,
+			json_group_array(DISTINCT W.weekday) AS weekday,
+			json_group_array(DISTINCT P.pre_course_num) AS prerequisite,
+			json_group_array(DISTINCT G.gen_edu) AS general,
+		FROM Courses C
+			LEFT JOIN Weekday W ON C.course_num = W.course_num
+			LEFT JOIN Prerequisite P ON C.course_num = P.course_num
+			LEFT JOIN GeneralEducation G ON C.course_num = G.course_num
+			LEFT JOIN Ratings R ON C.course_num = R.course_num
+		WHERE C.course_num = ?
+		GROUP BY C.course_num;`;
 
-	if (course !== course) { // SQL Stuff
-		res.status(400).type("text").send("No Course Found!");
-	}
+	let getRating =`
+		SELECT
+			ROUND(AVG(rating), 1) AS overall,
+			ROUND(AVG(entertainment), 1) AS entertainment,
+			ROUND(AVG(difficulty), 1) AS difficulty,
+			ROUND(AVG(usefulness), 1) AS usefulness,
+			ROUND(AVG(time_commitment), 1) AS time,
+			ROUND(AVG(would_take_again), 1) * 100 AS again
+		FROM Ratings
+		GROUP BY ?;`;
 
 	try {
 		let db = await getDBConnection();
-		let courses = await db("SQL STUFF");
-		let info = {
-		// 	- course_num
-		// 	- course_name
-		// 	- credit
-		// 	- professor
-		// 	- description
-		// 	- location
-		// 	- time
-		// 	- weekday from the Weekday table
-		// 	- prerequisite from the Prerequisite table
-		// 	- gen_edu from the GeneralEducation table
+		let info = await db.get(getInfo, [course]);
+		if (!info || !course) {
+			await db.close();
+			res.status(400).type("text").send("No Course detail Found!");
+		} else {
+			let ratings = await db.get(getRating, [course]);
+			await db.close();
+			if (!ratings) {
+				res.status(400).type("text").send("No Rating Found!");
+			} else {
+				res.type("json")({ "general-information": info, "rating": ratings });
+			}
 		}
-		let ratings = {
-			// - average_rating calculated from the Ratings table
-			// - average_entertainment calculated from the Ratings table
-			// - average_usefulness calculated from the Ratings table
-			// - average_time_commitment calculated from the Ratings table
-			// - average_would_take_again calculated from the Ratings table
-		}
-		await db.close();
-		res.json({ "general_information": info, "rating": ratings });
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
@@ -90,69 +133,101 @@ app.get("/lurika/detail/:course", async function(req,res) {
 
 app.get("/lurika/rating/:course", async function(req,res) {
 	let course = req.params.course;
-
-	if (course !== course) {
-		res.status(400).type("text").send("No Course Found!");
-	}
-
+	let courseExistQuery = "SELECT * FROM Courses WHERE course_num = ?"
+	let getRating =
+			`
+				SELECT
+					anonymous_name AS name,
+					review,
+					date,
+					rating,
+					entertainment,
+					difficulty,
+					usefulness,
+					time_commitment AS time,
+					would_take_again AS again
+				FROM Ratings
+				WHERE course_num = ?
+				ORDER BY date DESC;
+			`;
 	try {
 		let db = await getDBConnection();
-		let ratings = await db("SQL STUFF");
-			// - anonymous_name
-			// - review
-			// - date
-			// - rating
-			// - entertainment
-			// - difficulty
-			// - usefulness
-			// - time_commitment
-			// - would_take_again
-			// - do we want to add major and grade?
-		await db.close();
-		if (ratings.length === 0) {
-			res.type("text").send("No Rating Found!");
+		let courseValid = await db.get(courseExistQuery, [course])
+		if (!courseValid || !course) {
+			await db.close();
+			res.status(400).type("text").send("No Course Found!");
 		} else {
-			res.json({ "ratings": ratings });
+			let ratings = await db.all(getRating, [course]);
+			await db.close();
+			if (ratings.length === 0) {
+				res.type("text").send("No Rating Found!");
+			} else {
+				res.type("json").send({ "ratings": ratings });
+			}
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
 
-app.post("/lurika/user", function(req,res) {
+app.post("/lurika/user", async function(req,res) {
 	let username = req.body.username;
 	let password = req.body.password;
 	let save = req.body.save;
 
-  	if (!username || !password) {
-		  res.status(400).type("text").send("Missing username or password.");
-  	}
+	let getUserInfo = `
+		SELECT
+			U.username AS username,
+			U.preferred_name AS prefername,
+			json_group_array(DISTINCT R.course_num) AS registered,
+			json_group_array(
+				DISTINCT json_object('course', P.course_num, 'quarter', P.quarter)
+			) AS past
+		FROM Users U
+			LEFT JOIN RegisteredCourses R ON U.username = R.username
+			LEFT JOIN PastCourses P ON U.username = P.username
+		WHERE U.username = ?;
+	`;
+	let checkLogin = "SELECT * FROM Users WHERE username = ? AND password = ?;";
+	try {
 
-	if (username !== username) {
-		res.status(400).type("text").send("No such username exists");
-	} else if (password !== password) {
-		res.status(400).type("text").send("Incorrect password");
-  }
+		let db = await getDBConnection();
+		let matches = await db.get(checkLogin, [username, password]);
+		let userInfo = await db.get(checkLogin, [getUserInfo]);
+		await db.close();
+		if (!username || !password) {
+			res.status(400).type("text").send("Missing username or password.");
+		} else if (!userInfo) {
+			res.status(400).type("text").send("No such username exists");
+		} else if (!matches) {
+			res.status(400).type("text").send("Incorrect password");
+		} else {
+			res.type("json").send({ userInfo });
+		}
 
-	if (save) {
-		res.cookie("username", username, {expires: new Date("December 31, 9999")});
-	} else {
-		res.cookie("username", username);
+		// TODO idk what this is help
+		if (save) {
+			res.cookie("username", username, {expires: new Date("December 31, 9999")});
+		} else {
+			res.cookie("username", username);
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
+
+
 })
 
 app.post("/lurika/register", async function(req,res) {
 	let register = req.body.register;
 	let drop = req.body.drop;
 
-  	if (!register || !drop) {
-		res.status(400).type("text").send("No changes are made.");
-  	}
-
 	try {
 		let db = await getDBConnection();
 		let previouslyRegistered = await db("SQL STUFF");
-
+		if (!register || !drop) {
+			res.status(400).type("text").send("No changes are made.");
+		}
 		if(register & !existing) {
       // insert into the table
     }
@@ -181,7 +256,7 @@ app.post("/lurika/register", async function(req,res) {
  */
 async function getDBConnection() {
     const db = await sqlite.open({
-        filename: 'cse154roster.db', // replace this with your db file name NOT table name
+        filename: 'course.db', // replace this with your db file name NOT table name
         driver: sqlite3.Database
     });
 

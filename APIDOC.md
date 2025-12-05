@@ -30,26 +30,26 @@ in ascending order of `course_num`. Each course contains the following informati
 {
   "courses": [
     {
-      "course_num": "BIOL 220",
-      "course_name": "Introductory Biology",
+      "number": "BIOL 220",
+      "name": "Introductory Biology",
       "credit": 5,
       "location": "GUG 220",
       "time": "11:30~12:20",
       "weekday": ["MON","TUE","WED","THU","FRI"],
       "prerequisite": ["BIOL 200"],
-      "gen_edu": ["Nsc"],
-      "average_rating": 3.2
+      "general": ["Nsc"],
+      "rating": 3.2
     },
     {
-      "course_num": "CSE 154",
-      "course_name": "Web Programming",
+      "number": "CSE 154",
+      "name": "Web Programming",
       "credit": 5,
       "location": "GWN 201",
       "time": "15:30~16:50",
       "weekday": ["MON","WED"],
       "prerequisite": ["CSE 123"],
-      "gen_edu": null,
-      "average_rating": 4.6
+      "general": null,
+      "rating": 4.6
     }
   ]
   ...
@@ -67,28 +67,27 @@ be any course that has the search term in any position of either `course_num` or
 {
   "courses": [
     {
-      "course_num": "BIOL 220",
-      "course_name": "Introductory Biology",
+      "number": "BIOL 220",
+      "name": "Introductory Biology",
       "credit": 5,
       "location": "GUG 220",
       "time": "11:30~12:20",
       "weekday": ["MON","TUE","WED","THU","FRI"],
       "prerequisite": ["BIOL 200"],
-      "gen_edu": ["Nsc"],
-      "average_rating": 3.2
+      "general": ["Nsc"],
+      "rating": 3.2
     },
     {
-      "course_num": "CSE 416",
-      "course_name": "Introduction to Machine Learning",
+      "number": "CSE 416",
+      "name": "Introduction to Machine Learning",
       "credit": 4,
       "location": "CSE2 G20",
       "time": "15:30~16:20",
       "weekday": ["WED"],
       "prerequisite": ["CSE 123", "STAT 390"],
-      "gen_edu": ["Nsc"],
-      "average_rating": 4.1
+      "general": ["Nsc"],
+      "rating": 4.1
     },
-
   ]
   ...
 }
@@ -128,8 +127,8 @@ with the following message: `No such class exists.`
 ```json
 {
   "general-information": {
-    "course_num": "CSE 154",
-    "course_name": "Web Programming",
+    "number": "CSE 154",
+    "name": "Web Programming",
     "credit": 5,
     "professor": "Tal Wolman",
     "description": "This is a fun class for web programming.",
@@ -137,14 +136,15 @@ with the following message: `No such class exists.`
     "time": "15:30~16:50",
     "weekday": ["MON","WED"],
     "prerequisite": ["CSE 123"],
-    "gen_edu": null,
+    "general": null,
   },
-  "rating": {
-    "average_rating": 4.6,
-    "average_entertainment": 4.8,
-    "average_usefulness": 3.3,
-    "average_time_commitment": 4.6,
-    "average_would_take_again": 0.6
+  "average-rating": {
+    "overall": 4.6,
+    "entertainment": 4.8,
+    "difficulty": 4.8,
+    "usefulness": 3.3,
+    "time": 4.6,
+    "again": 68.4
   }
 }
 ```
@@ -176,22 +176,22 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
 - `time_commitment`: a rating for time-commitment out of 5.
 - `would_take_again`: a rating for time-commitment out of 5.
 
-**Example Request:** /classInfo/name=CSE154
+**Example Request:** /classInfo/CSE154
 
 **Example Response:**
 ```json
 {
   "ratings": [
     {
-      "anonymous_name": "I love Lurika",
+      "name": "I love Lurika",
       "review": "A lot of time commitment, but definitely useful and engaging classwork",
       "date": "2025-11-15",
       "rating": 5,
       "entertainment": 5,
       "difficulty": 4,
       "usefulness": 5,
-      "time_commitment": 5,
-      "would_take_again": true
+      "time": 5,
+      "again": true
     },
     {
       "anonymous_name": "Anonymous Turtle",
@@ -247,21 +247,15 @@ The `username` and the `password` from the body parameter should match the data 
 ```json
 {
   "username": "lucy623",
-  "preferred_name": "Lucy",
-  "cart": [
-    "CSE 373",
-    "CSE 311",
-    "SPC 101"
-  ],
+  "prefername": "Lucy",
   "registered": [
     "CSE 154",
     "AMATH 352",
     "NEUSCI 450"
   ],
-  "past_courses": [
-    "CSE 121",
-    "CSE 122",
-    "CSE 123",
+  "past": [
+    { "course": "MATH 120",  "quarter": "SU 24" },
+    { "course": "CSE 121", "quarter": "SU 25" },
     ...
   ]
 }
