@@ -167,3 +167,12 @@ h3, h2 {
   margin: 3px;
 }
 
+#cart-btn {
+  position: fixed;
+  right: -10px;
+  top: 210px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2;
+}
+
