@@ -10,13 +10,28 @@
   window.addEventListener('load', init);
 
   function init() {
-    showAllCourses();
+    showCourses();
+    id("search").addEventListener("click", showCourses);
+    id("search").addEventListener("keydown", showCourses);
   }
 
-  function showAllCourses() {
-    let courses = getClassInfo("").courses
-    for (let i = 0; i < courses.length; i++) {
-      createCourseBlock(courses[i]);
+  function showCourses() {
+    id("courses-container").innerHTML = "";
+    let search = id("search").value;
+    let courses;
+    if (!search) {
+      courses = getClassInfo("").courses;
+    } else {
+      courses = getClassInfo(search).courses;
+    }
+
+    if (!courses || courses.length === 0) {
+      handleError(); // TODO: no courses found
+    } else {
+      for (let i = 0; i < courses.length; i++) {
+        let course = createCourseBlock(courses[i]);
+        id("courses-container").appendChild(course);
+      }
     }
   }
 
@@ -99,7 +114,6 @@
       handleError(error);
     }
   }
-
 
   /* ------------------------------ Helper Functions  ------------------------------ */
 
