@@ -6,6 +6,10 @@
   as blocks and also designs the search bar. The overall theme is blue.
 */
 
+h1 {
+  margin-bottom: 0;
+}
+
 #search-bar img {
   padding: 5px;
   width: 30px;
@@ -14,9 +18,7 @@
 }
 
 #search-bar img:hover {
-  padding: 3px;
-  height: 32px;
-  width: 32px;
+  transform: scale(1.1);
   cursor: pointer;
 }
 
@@ -59,7 +61,7 @@ h1 {
 #courses {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 210px;
+  margin-top: 150px;
   margin-left: 30px;
   margin-right: 30px;
 }
@@ -70,6 +72,7 @@ h1 {
   padding: 15px;
   width: 280px;
   margin: 10px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .course-block button {
@@ -92,27 +95,36 @@ h1 {
 
 .course-block:hover {
   box-shadow: 0 4px 15px gray;
+  transform: scale(1.01);
+}
+
+#add-cart {
+
 }
 
 #advanced-search {
   display: flex;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
   margin-left: 30px;
   margin-right: 30px;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
 }
 
 #advanced-search h2 {
   display: inline-block;
   margin-right: 20px;
-  margin-left: 40px;
-  font-size: 20px;
+  margin-left: 0px;
+  font-size: 18px;
+  flex-wrap: nowrap;
 }
 
 #general-education, #weekday{
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
 #advanced-search button {
@@ -124,31 +136,89 @@ h1 {
   border: 1.5px solid #556B2F;
   border-radius: 5px;
   cursor: pointer;
+  font-size: 12px;
 }
 
 #advanced-search button.clicked {
   background-color: #cfe6c1;
 }
 
-#time-slider1 {
-  width: 350px;
+#weekday, h2 {
+  margin-left: 20px;
+}
+/*
+#time-slider {
+  display: inline-block;
+} */
+
+#time-slider {
+  position: relative;
+  width: 200px;
   height: 8px;
+  background-color: rgb(230, 230, 230);
+  border-radius: 5px;
+  margin: 20px auto;
 }
 
-#time-slider-container p {
-  text-align: center;
-  margin-bottom: 0;
+#slider-track {
+  position: absolute;
+  height: 100%;
+  background-color: rgb(230, 230, 230);
+  border-radius: 5px;
+  top: 50%;
+  z-index: 1;
+}
+
+#slider-range {
+  position: absolute;
+  background-color: #556B2F;
+  height: 8px;
+  left: 0;
+  width: 0;
+  z-index: 2;
+  border-radius: 5px;
+}
+
+#time-slider1, #time-slider2 {
+  position: absolute;
+  width: 100%;
+  height: 0px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0px;
+  left: 0;
+  padding: 0;
+  pointer-events: none;
+  background: none;
+  -webkit-appearance: none;
+  z-index: 10;
+  border: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #556B2F;
+  position: relative;
+  z-index: 3;
 }
 
 #time-slider-container {
-  margin-left: 50px;
+  display: flex;
+  text-align: center;
+  gap: 20px;
+  margin-left: 0;
 }
 
 #search-bar {
   position: fixed;
   top: 56px;
   background-color: #fff8e0;
-  padding-bottom: 30px;
+  padding-bottom: 5px;
   box-shadow: 0px 0px 5px rgb(82, 82, 82);
   width: 100%;
 }
@@ -160,15 +230,99 @@ h1 {
 
 } */
 
-#cart-but {
+#cart-btn {
   position: fixed;
-  right: -60px;
-  top: 40%;
-  background-color: #b5c4ab;
-  height: 80px;
-  width: 140px;
-  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
-  transform: rotate(-90deg);
-  border: none;
+  right: -10px;
+  top: 210px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2;
 }
 
+#cart-btn:hover {
+  transform: scale(1.1);
+}
+
+
+
+
+
+
+
+
+
+#cart img, #cart > p {
+  display: inline-block;
+}
+
+#cart img {
+  height: 30px;
+}
+
+#cart > p {
+  margin-left: 20px;
+  font-size: 20px;
+  margin-top: 0px;
+}
+
+#cart {
+  background-color: rgb(255, 244, 214);
+  position: fixed;
+  top: 57px;
+  width: 250px;
+  height: calc(100vh - 57px);
+  padding: 0px;
+  right: -300px;
+  transition: right 0.5s ease-out;
+  box-shadow: -5px 0px 5px rgba(192, 192, 192, 0.2);
+}
+
+#cart p {
+  margin-top: 20px;
+  font-size: 25px;
+  margin-bottom: 0px;
+  font-weight: bold;
+}
+
+#cart hr {
+  color: black;
+  margin: 0;
+}
+
+#cart.open {
+  right: 0;
+}
+
+#cart-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+
+#sidebar {
+  height: 40px;
+  position: fixed;
+  z-index: 999;
+  right: 10px;
+  top: 68px;
+}
+
+#sidebar:hover {
+  background-color: rgb(211, 200, 176);
+  border-radius: 5px;
+}
+
+#cart img:hover {
+  background-color: rgb(211, 200, 176);
+  border-radius: 100px;
+}
+
+
+main.shifted {
+  width: calc(100vw - 300px);
+}
+
+#time-slider-container h2{
+  margin-left: 20px;
+  margin-right: 0;
+}

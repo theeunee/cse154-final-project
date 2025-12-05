@@ -12,7 +12,7 @@
 
   /** Acticate the sidebar button and adv-search-btn */
   function init() {
-    id('sidebar').addEventListener('click', toggleCart);
+    id('cart-btn').addEventListener('click', toggleCart);
   }
   /** Toggle cart when sidebar are clicked */
   function toggleCart() {
