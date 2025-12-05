@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="togglecart.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="index.js"></script>
-    <script src="courses.js"></script>
+    <script src="courses-detail.js"></script>
   </head>
   <body>
     <header>
@@ -29,11 +29,14 @@
     </header>
     <main>
       <img src="images/sidebar.png" alt="sidebar" id="sidebar">
-      <!-- TODO_DATABASE -->
       <h1 id="course-name">COURSE NAME</h1>
       <section id="overview">
         <h2>Course Overview</h2>
         <hr>
+        <article>
+          <h3>Professor</h3>
+          <p id="professor">Prof. Prof</p>
+        </article>
         <article>
           <h3>Course Description</h3>
           <p id="description">TODO</p>
@@ -46,13 +49,12 @@
           <h3>Location & Time</h3>
           <p>
             <span id="time">00:00~00:00 MONDAY</span>
-            <a href="https://www.washington.edu/maps" id="location">BAG</a>
-            <!-- TODO: Link based on the course location -->
+            <a href="https://www.washington.edu/maps/#!/" id="location">BAG</a>
           </p>
         </article>
       </section>
 
-      <section>
+      <section id="ratings-overview">
         <h2>Ratings</h2>
         <hr>
         <article id="chart-view">

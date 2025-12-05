@@ -116,17 +116,19 @@ with the following message: `No such class exists.`
 - `gen_edu` from the `GeneralEducation` table
 
 `rating` field json includes data calculated from the Ratings table:
-- `average_rating`: AVG(rating)
-- `average_entertainment`: AVG(entertainment)
-- `average_usefulness`: AVG(usefulness)
-- `average_time_commitment`: AVG(time_commitment)
+- `overall`: ROUND(AVG(rating), 1)
+- `entertainment`: ROUND(AVG(entertainment), 1)
+- `difficulty`: ROUND(AVG(difficulty), 1)
+- `usefulness`: ROUND(AVG(usefulness), 1)
+- `time`: ROUND(AVG(time_commitment), 1)
+- `again`: ROUND(AVG(would_take_again), 1) * 100
 
 **Example Request:** /lurika/detail/CSE154
 
 **Example Response:**
 ```json
 {
-  "general-information": {
+  "general_information": {
     "number": "CSE 154",
     "name": "Web Programming",
     "credit": 5,
@@ -138,7 +140,7 @@ with the following message: `No such class exists.`
     "prerequisite": ["CSE 123"],
     "general": null,
   },
-  "average-rating": {
+  "rating": {
     "overall": 4.6,
     "entertainment": 4.8,
     "difficulty": 4.8,

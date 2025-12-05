@@ -298,3 +298,9 @@ main.shifted {
   content: "★★★★★";
   color: #ffc107;
 }
+
+#no-courses {
+  margin-top: 50px;
+  font-size: 20px;
+  color: rgb(150, 150, 150);
+}

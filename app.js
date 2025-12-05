@@ -109,7 +109,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			if (!ratings) {
 				res.status(400).type("text").send("No Rating Found!");
 			} else {
-				res.type("json")({ "general-information": info, "rating": ratings });
+				res.type("json")({ "general_information": info, "rating": ratings });
 			}
 		}
 	} catch(err) {

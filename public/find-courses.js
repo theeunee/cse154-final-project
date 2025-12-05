@@ -6,13 +6,117 @@
  */
 'use strict';
 (function() {
+  const CLASS_INFO_URL = "/lurika/courses";
+
   window.addEventListener('load', init);
 
   function init() {
-    // get courses
-    // makeRequestCourseDetail();
+    showCourses();
+    id("search").addEventListener("click", showCourses);
+    id("search").addEventListener("keydown", showCourses);
+    activateAdvancedSearch();
+  }
 
-    //activate advance search button
+  async function showCourses() {
+    id("courses-container").innerHTML = "";
+    let search = id("search").value;
+    let courses = !search ? await getClassInfo("").courses : await getClassInfo(search).courses;
+
+    if (!courses || courses.length === 0) {
+      let noCourse = gen("h");
+      noCourse.id = "no-courses";
+      noCourse.textContent = "No courses found.";
+      id("courses-container").appendChild(noCourse);
+    } else {
+      for (let i = 0; i < courses.length; i++) {
+        let course = createCourseBlock(courses[i]);
+        course.addEventListener("click", openCourseDetail);
+        id("courses-container").appendChild(course);
+      }
+    }
+  }
+
+  function createCourseBlock(courseData) {
+    let block = gen("article");
+    let title = gen("h2");
+    title.textContent = courseData.name + " (" + courseData.credit + ")";
+
+    let prerequisite = gen("p");
+    prerequisite.textContent = "Prerequisites: ";
+    prerequisite.textContent += courseData.prerequisite ? courseData.prerequisite.join(", ") : "None";
+
+    let timeLocation = gen("p");
+    timeLocation.textContent = "Time & Location: " + courseData.time + " "
+                              + courseData.Weekday.join(", ") + " " + courseData.location;
+
+    let genEdu = gen("p");
+    genEdu.textContent = "General Education: ";
+    prerequisite.textContent += courseData.gen_edu ? courseData.gen_edu.join(", ") : "None"
+
+    let stars = createStar(courseData.average_rating);
+    let button = createButton();
+    block.appendChild(title);
+    block.appendChild(gen("hr"));
+    block.appendChild(prerequisite);
+    block.appendChild(timeLocation);
+    block.appendChild(genEdu);
+    block.appendChild(stars);
+    block.appendChild(button);
+    block.classList.add("course-block");
+    block.id = courseData.name;
+    return block;
+  }
+
+  function openCourseDetail() {
+    window.open("public/course-detail.html", "_blank");
+    let courseName = this.id;
+    localStorage.setItem("courseName", courseName);
+  }
+
+  function createButton() {
+    let button = gen("button");
+    button.textContent = "Add to Cart";
+    button.type = "button";
+    button.id = "add-cart";
+    button.addEventListener("click", addToCart);
+  }
+
+  function createStar(rating) {
+    let block = gen("article");
+    let ratingRounded = gen("span");
+    ratingRounded.textContent = Math.round(rating) + "/5";
+
+    let outerStar = gen("div");
+    outerStar.id = "star-outer";
+    let innerStar = gen("div");
+    innerStar.id = "star-inner";
+    innerStar.style.width = (rating / 5) * 100 + "%";
+    outerStar.appendChild(innerStar);
+
+    block.appendChild(outerStar);
+    block.appendChild(ratingRounded)
+    return block;
+  }
+
+  async function getClassInfo(search) {
+    try {
+      let result;
+      if (search === "") {
+        result = await fetch(CLASS_INFO_URL);
+      } else {
+        result = await fetch(CLASS_INFO_URL+"?search="+search);
+      }
+      await statusCheck(result);
+      let data = await result.json();
+      return data;
+    } catch (error) {
+      handleError(error);
+    }
+  }
+
+  /* ------------------------------ Initialize  ------------------------------ */
+
+  function activateAdvancedSearch() {
     let days = qsa('#weekday button');
     let genEdu = qsa('#general-education button');
     for (let i = 0; i < days.length; i++) {
@@ -83,88 +187,6 @@
   function toggleColor(evt) {
     evt.currentTarget.classList.toggle('clicked')
   }
-
-  //TODO make request for all courses data
-  function makeRequestCourseDetail() {
-    fetch('???')
-      .then(statusCheck)
-      .then(res => res.json())
-      .then(showCourseBlock)
-      .catch()
-  }
-
-
-
-
-
-  // function showCourseBlock(Info) {
-  //   let courseBlock = gen('article');
-  //   courseBlock.classList.add('course-block');
-  //   let courseName = gen('h2');
-  //   let stick = gen('hr');
-  //   let prerequisites = generatePrerequisites(Info);
-  //   let timeLocation= gen('p');
-  //   let genEdu = gen('p');
-  //   let rating = generateRatings(Info);
-
-  //   courseBlock.appendChild(courseName);
-  //   courseBlock.appendChild(stick);
-  //   courseBlock.appendChild(prerequisites);
-  //   courseBlock.appendChild(timeLocation);
-  //   courseBlock.appendChild(genEdu);
-  //   courseBlock.appendChild(rating);
-  // }
-
-  // function generatePrerequisites(Info) {
-  //   let prqsPar = gen('p');
-  //   let prqsSpan = gen('span');
-  //   prqsSpan.classList.add('prqs');
-  //   prqsPar.textContent = 'Pre-requisites: ';
-  //   prqsPar.appendChild(prqsSpan);
-  //   let prerequisites = Info.prerequisite;
-  //   prqsSpan.textContent = '';
-  //   for (let i = 0; i < prerequisites.length; i++) {
-  //     prqsSpan.textContent += prerequisites[i]
-  //     if (prerequisites.length - 1 !== i) {
-  //       prqsSpan.textContent += ', ';
-  //     }
-  //   }
-  //   return prqsPar;
-  // }
-
-  // function generateTimeLocation(Info) {
-  //   let par = gen('p');
-  // }
-
-  // function generateRatings(Info) {
-  //   let rating = gen('article');
-  //   let star1 = gen('img');
-  //   let star2 = gen('img');
-  //   let star3 = gen('img');
-  //   let star4 = gen('img');
-  //   let star5 = gen('img');
-  //   let totalRate = gen('span');
-  //   rating.appendChild(star1);
-  //   rating.appendChild(star2);
-  //   rating.appendChild(star3);
-  //   rating.appendChild(star4);
-  //   rating.appendChild(star5);
-  //   rating.appendChild(totalRate);
-  //   //TODO if sth sth
-  //   star1.src = 'images/star-filled.png';
-  //   star2.src = 'images/star-filled.png';
-  //   star3.src = 'images/star-filled.png';
-  //   star4.src = 'images/star-empty.png';
-  //   star5.src = 'images/star-empty.png';
-  //   star1.alt = 'filled star';
-  //   star2.alt = 'filled star';
-  //   star1.alt = 'filled star';
-  //   star4.src = 'filled star';
-  //   star5.src = 'filled star';
-  //   totalRate.textContent = Info.rating;
-  //   return rating;
-  // }
-
 
   /* ------------------------------ Helper Functions  ------------------------------ */
 
