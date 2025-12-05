@@ -178,6 +178,20 @@ app.post("/lurika/register", async function(req,res) {
 
 })
 
+/**
+ * Establishes a database connection to the database and returns the database object.
+ * Any errors that occur should be caught in the function that calls this one.
+ * @returns {sqlite3.Database} - The database object for the connection.
+ */
+async function getDBConnection() {
+    const db = await sqlite.open({
+        filename: 'cse154roster.db', // replace this with your db file name NOT table name
+        driver: sqlite3.Database
+    });
+
+    return db;
+}
+
 
 app.use(express.static("public"));
 const PORT = process.env.PORT || 8000;
