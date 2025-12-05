@@ -1,10 +1,5 @@
 "use strict";
 
-let guessedTruth = new Set();
-let guessedLie = new Set();
-let totalRounds = 0;
-let totalCorrect = 0;
-
 const express = require("express");
 const app = express();
 const multer = require("multer");
@@ -23,7 +18,8 @@ app.get("/lurika/courses", async function(req,res) {
 	try {
 		let db = await getDBConnection();
 		if (!search) {
-			let courses = await db("SQL STUFF");
+			let courses = await db.all("SELECT course_num, course_name, credit, location, time FROM Courses");
+			let weeday = await db.get("SELECT weekday FROM Weekday"); // {}
 			// - course_num
 			// - course_name
 			// - credit
