@@ -1,70 +1,66 @@
 CREATE TABLE Users (
   username VARCHAR(50) PRIMARY KEY,
   password VARCHAR(255) NOT NULL,
-  preferred_name VARCHAR(100)
+  preferred_name VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Courses (
   course_num VARCHAR(20) PRIMARY KEY,
-  course_name VARCHAR(255),
-  credit INT,
-  professor VARCHAR(100),
-  description VARCHAR(2000),
-  location VARCHAR(10),
-  time VARCHAR(100)
+  course_name VARCHAR(255) NOT NULL,
+  credit INT(1)NOT NULL,
+  professor VARCHAR(100) NOT NULL,
+  description VARCHAR(2000) NOT NULL,
+  location VARCHAR(10) NOT NULL,
+  time VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Ratings (
   review_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  course_num VARCHAR(20) REFERENCES Courses(course_num),
-  anonymous_name VARCHAR(100),
-  review VARCHAR(2000),
-  date DATETIME,
-  rating INT(1),
-  entertainment INT(1),
-  difficulty INT(1),
-  usefulness INT(1),
-  time_commitment INT(1),
-  would_take_again BOOLEAN
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  anonymous_name VARCHAR(100) NOT NULL,
+  review VARCHAR(2000) NOT NULL,
+  date DATETIME NOT NULL,
+  rating INT NOT NULL,
+  entertainment INT NOT NULL,
+  difficulty INT NOT NULL,
+  usefulness INT NOT NULL,
+  time_commitment INT NOT NULL,
+  would_take_again BOOLEAN NOT NULL
 );
 
 CREATE TABLE Prerequisite (
   prerequisite_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  course_num VARCHAR(20) REFERENCES Courses(course_num),
-  pre_course_num VARCHAR(20) REFERENCES Courses(course_num)
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  pre_course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num)
 );
 
 CREATE TABLE Weekday (
-  course_num VARCHAR(20) REFERENCES Courses(course_num),
-  M BOOLEAN,
-  Tu BOOLEAN,
-  W BOOLEAN,
-  Th BOOLEAN,
-  F BOOLEAN,
-  PRIMARY KEY (course_num)
+  weekday_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  weekday VARCHAR(3) NOT NULL
 );
 
 CREATE TABLE Cart (
   cart_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username VARCHAR(50) REFERENCES Users(username),
-  course_num VARCHAR(20)
+  username VARCHAR(50) NOT NULL REFERENCES Users(username),
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num)
 );
 
 CREATE TABLE GeneralEducation (
   gen_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  course_num VARCHAR(20) REFERENCES Courses(course_num),
-  gen_edu VARCHAR(20)
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  gen_edu VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE PastCourses (
   past_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username VARCHAR(50) REFERENCES Users(username),
-  course_num VARCHAR(255),
-  quarter VARCHAR(10)
+  username VARCHAR(50) NOT NULL REFERENCES Users(username),
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  quarter VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE RegisteredCourses (
-  register_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username VARCHAR(50) REFERENCES Users(username),
-  course_num VARCHAR(20)
+  reg_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username VARCHAR(50) NOT NULL REFERENCES Users(username),
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num)
 );
