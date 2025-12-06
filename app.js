@@ -147,6 +147,8 @@ app.get("/lurika/detail/:course", async function(req,res) {
 	}
 })
 
+//TODOexample endpoint: localhost:8000/lurika/rating/CSE%20154
+//%20 is space
 app.get("/lurika/rating/:course", async function(req,res) {
 	let course = req.params.course;
 	let courseExistQuery = "SELECT * FROM Courses WHERE course_num = ?"
