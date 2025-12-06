@@ -84,7 +84,9 @@ app.get("/lurika/courses", async function(req,res) {
 	try {
 		let db = await getDBConnection();
 		courses = await db.all(baseQuery, variables);
-		let parsedCourses = parseCourses(courses);
+		for (let course in courses) {
+			course = parseCourses(courses);
+		}
 		await db.close();
 		if (parsedCourses.length === 0) {
 			res.type("text").send("No Course Found!");
@@ -98,6 +100,7 @@ app.get("/lurika/courses", async function(req,res) {
 
 app.get("/lurika/detail/:course", async function(req,res) {
 	let course = req.params.course;
+	let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
 	let getInfo =`
 		SELECT
 			C.course_num AS number,
@@ -109,12 +112,11 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			C.time AS time,
 			json_group_array(DISTINCT W.weekday) AS weekday,
 			json_group_array(DISTINCT P.pre_course_num) AS prerequisite,
-			json_group_array(DISTINCT G.gen_edu) AS general,
+			json_group_array(DISTINCT G.gen_edu) AS general
 		FROM Courses C
 			LEFT JOIN Weekday W ON C.course_num = W.course_num
 			LEFT JOIN Prerequisite P ON C.course_num = P.course_num
 			LEFT JOIN GeneralEducation G ON C.course_num = G.course_num
-			LEFT JOIN Ratings R ON C.course_num = R.course_num
 		WHERE C.course_num = ?
 		GROUP BY C.course_num;`;
 	let getRating =`
@@ -126,20 +128,22 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			ROUND(AVG(time_commitment), 1) AS time,
 			ROUND(AVG(would_take_again), 1) * 100 AS again
 		FROM Ratings
-		GROUP BY ?;`;
+		WHERE course_num = ?
+		GROUP BY course_num;`;
 	try {
 		let db = await getDBConnection();
-		let info = await db.get(getInfo, [course]);
+		let info = await db.get(getInfo, [courseWithSpace]);
+		let parsedInfo = parseCourses(info);
 		if (!info || !course) {
 			await db.close();
 			res.status(400).type("text").send("No Course detail Found!");
 		} else {
-			let ratings = await db.get(getRating, [course]);
+			let ratings = await db.get(getRating, [courseWithSpace]);
 			await db.close();
 			if (!ratings) {
 				res.status(400).type("text").send("No Rating Found!");
 			} else {
-				res.type("json")({ "general_information": info, "rating": ratings });
+				res.type("json").send({ "general_information": parsedInfo, "rating": ratings });
 			}
 		}
 	} catch(err) {
@@ -167,7 +171,7 @@ app.get("/lurika/rating/:course", async function(req,res) {
 				ORDER BY date DESC;`;
 	try {
 		let db = await getDBConnection();
-		let courseWithSpace = course.replace(/([A-Za-z])([0-9])/g, "$1 $2");
+		let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
 		let courseValid = await db.get(courseExistQuery, [courseWithSpace])
 		if (!courseValid || !course) {
 			await db.close();
@@ -269,13 +273,11 @@ app.post("/lurika/register", async function(req,res) {
 
 })
 
-function parseCourses(courses) {
-	for (let course of courses) {
-		course.weekday = JSON.parse(course.weekday);
-		course.prerequisite = JSON.parse(course.prerequisite);
-		course.general = JSON.parse(course.general);
-	}
-	return courses
+function parseCourses(course) {
+	course.weekday = JSON.parse(course.weekday);
+	course.prerequisite = JSON.parse(course.prerequisite);
+	course.general = JSON.parse(course.general);
+	return course;
 }
 
 function parseUserInfo(userInfo) {
