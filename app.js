@@ -15,7 +15,7 @@ app.use(cookie());
 app.get("/lurika/courses", async function(req,res) {
 	let search = req.query.search || "";
 	let weekday = req.query.weekday || "Mon-Tue-Wed-Thu-Fri";
-  let generalEducation = req.query["general-education"] || "A&H-C-DIV-I&S-NSc-RSN-SSc-W";
+  let generalEducation = req.query.general || "A&H-C-DIV-I&S-NSc-RSN-SSc-W";
   let start = req.query.start || 480;
 	let end = req.query.end || 1080;
 	let courses;
@@ -42,10 +42,10 @@ app.get("/lurika/courses", async function(req,res) {
 		//TODO databse add start time and endtime foreach course
 		//TODO searbar placholder example change client side
 		//TODO seperate it into helperfunction
-		// endpoint example /lurika/courses?course-code=CSE&credit=CSE&weekday=Mon-Fri&general-education=Nsc-RSn&?start=900&end=1020
+		// endpoint example /lurika/courses?course-code=CSE&credit=CSE&weekday=Mon-Fri&general=Nsc-RSn&?start=900&end=1020
 	if (search) {
 			baseQuery += " AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
-			variables.push(`${search}`);
+			variables.push(`${search}%`);
 			variables.push(`%${search}%`);
 		}
 	if (weekday) {
@@ -193,6 +193,7 @@ app.post("/lurika/user", async function(req,res) {
 		SELECT
 			U.username AS username,
 			U.preferred_name AS prefername,
+			U.password AS password,
 			json_group_array(DISTINCT R.course_num) AS registered,
 			json_group_array(
 				DISTINCT json_object('course', P.course_num, 'quarter', P.quarter)
@@ -202,28 +203,28 @@ app.post("/lurika/user", async function(req,res) {
 			LEFT JOIN PastCourses P ON U.username = P.username
 		WHERE U.username = ?;
 	`;
-	let checkLogin = "SELECT * FROM Users WHERE username = ? AND password = ?;";
 	try {
-
-		let db = await getDBConnection();
-		let matches = await db.get(checkLogin, [username, password]);
-		let userInfo = await db.get(checkLogin, [getUserInfo]);
-		await db.close();
 		if (!username || !password) {
 			res.status(400).type("text").send("Missing username or password.");
-		} else if (!userInfo) {
-			res.status(400).type("text").send("No such username exists");
-		} else if (!matches) {
-			res.status(400).type("text").send("Incorrect password");
 		} else {
-			res.type("json").send({ userInfo });
-		}
-
-		// TODO idk what this is help
-		if (save) {
-			res.cookie("username", username, {expires: new Date("December 31, 9999")});
-		} else {
-			res.cookie("username", username);
+			let db = await getDBConnection();
+			let userInfo = await db.get(getUserInfo, [username]);
+			await db.close();
+			if (!userInfo.username) {
+				res.status(400).type("text").send("No such username exists");
+			} else if (userInfo.password !== password) {
+					res.status(400).type("text").send("Incorrect password");
+			} else {
+				delete userInfo.password;
+				let parsedUserInfo = parseUserInfo(userInfo);
+				res.type("json").send({ parsedUserInfo });
+				// TODO idk what this is help
+				if (save) {
+					res.cookie("username", username, {expires: new Date("December 31, 9999")});
+				} else {
+					res.cookie("username", username);
+				}
+			}
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
@@ -273,6 +274,12 @@ function parseCourses(courses) {
 		course.general = JSON.parse(course.general);
 	}
 	return courses
+}
+
+function parseUserInfo(userInfo) {
+	userInfo.registered = JSON.parse(userInfo.registered);
+	userInfo.past = JSON.parse(userInfo.past);
+	return userInfo
 }
 
 /**
