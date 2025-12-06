@@ -12,6 +12,7 @@ app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
 
+//TODO change APIDOC based on this app.js
 app.get("/lurika/courses", async function(req,res) {
 	let search = req.query.search || "";
 	let weekday = req.query.weekday || "Mon-Tue-Wed-Thu-Fri";
@@ -238,40 +239,124 @@ app.post("/lurika/user", async function(req,res) {
 	}
 })
 
-app.post("/lurika/register", async function(req,res) {
-	let register = req.body.register;
-	let drop = req.body.drop;
+//TODO cart should be an array of course_num in cart that you want to register
+//TODO drop should be an array of course_num that we want to drop from registered courses
+//TODO client side we can't put things in cart if we already have it in cart or alreadyregistered
 	// TODO check if the user can register or not
-	// 1) check if user is login
+	// 1) check if user is login オッケー
 	// 2) check if user fulfill all prerequisites
 	// 3) check if time conflicts
 	// 4) make a
+app.post("/lurika/register", async function(req,res) {
+	let cart = req.body.register;
+	let drop = req.body.drop;
+	let username = req.cookies.username;
+	let results = [];
 
 	try {
-		let db = await getDBConnection();
-		let previouslyRegistered = await db("SQL STUFF");
-		if (!register || !drop) {
-			res.status(400).type("text").send("No changes are made.");
-		}
-		if(register & !existing) {
-      // insert into the table
-    }
-
-		if(drop & existing) {
-      // delete from the table
-    }
-
-		let registered = await db("SQL STUFF");
-		await db.close();
-		if (registered.length === 0) {
-			res.type("text").send("No Changes Done!");
+		if (!username) {
+   		res.status(400).type("text").send("You must be logged in to register.");
+  	} else if (cart.length === 0 && drop.length === 0) {
+			res.status(400).type("text").send("No changes made.");
 		} else {
-			res.json({ "registered": registered });
+			let db = await getDBConnection();
+			if (drop.length !== 0) {
+				for (let dropCourse of drop) {
+					let deleteQuery = "DELETE FROM RegisteredCourses WHERE username = ? AND course_num = ?";
+					await db.run(deleteQuery, [username, dropCourse]);
+					results.push({ "course": dropCourse, status: "Success", action: "Dropped" });
+				}
+			}
+			if (cart.length !== 0) {
+				// get Past courses
+				let getPastCourses = "SELECT course_num AS pastCourse FROM PastCourses WHERE username = ?";
+				let pastCourses = await db.all(getPastCourses, [username]);
+				let pastList = pastCourses.map(p => p.pastCourse);
+
+				// get the schedule of registered courses
+				let myScheduleQuery = `
+						SELECT
+							R.course_num,
+							C.start_time,
+							C.end_time,
+							json_group_array(W.weekday) as weekdays
+						FROM RegisteredCourses R
+						JOIN Courses C ON R.course_num = C.course_num
+						JOIN Weekday W ON C.course_num = W.course_num
+						WHERE R.username = ?
+						GROUP BY R.course_num`;
+				let mySchedule = await db.all(myScheduleQuery, [username]);
+				// check things in cart one at a time
+				let failReason = null
+				for (let course of cart) {
+					let canProceed = true;
+
+					// 1) check if already registered
+					let checkReg = "SELECT * FROM RegisteredCourses WHERE username = ? AND course_num = ?";
+					let isRegistered = await db.get(checkReg, [username, course]);
+					if (isRegistered) {
+						canProceed = false;
+						failReason = `Already registered ${course}`;
+          }
+
+					// 2) check prerequisite
+					if (canProceed) {
+						let getPrqs = "SELECT pre_course_num FROM Prerequisite WHERE course_num = ?";
+						let prqss = await db.all(getPrqs, [course]);
+						let missing = prqss.find(prqs => !pastList.includes(prqs.pre_course_num));
+						if (missing) {
+              canProceed = false;
+              failReason = `Missing prerequisite: ${missing.pre_course_num} for ${course}`;
+            }
+					}
+
+					// 3) check time conflict
+					if (canProceed) {
+						let getCourseInCartTime = `
+							SELECT C.start_time, C.end_time, json_group_array(W.weekday) as weekdays
+							FROM Courses C
+							JOIN Weekday W ON C.course_num = W.course_num
+							WHERE C.course_num = ?
+							GROUP BY C.course_num
+							`;
+						let courseInCart = await db.get(getCourseInCartTime, [course]);
+
+						let courseInCartDays = JSON.parse(courseInCart.weekdays);
+						//check with your own schedule
+						let conflict = null;
+						for (let registeredCourse of mySchedule) {
+							if (conflict === null) {
+								let myScheduleWeekdays = JSON.parse(registeredCourse.weekdays);
+								let isDayOverlap = courseInCartDays.some(day => myScheduleWeekdays.includes(day));
+								if (isDayOverlap) {
+									if (courseInCart.start_time < registeredCourse.end_time && courseInCart.end_time > registeredCourse.start_time) {
+										conflict = registeredCourse;
+									}
+								}
+							}
+						}
+						if (conflict) {
+							canProceed = false;
+							failReason = `Time conflict with ${conflict.course_num}`;
+						}
+					}
+
+					// All requirments fullfilled → register
+					if (canProceed) {
+						let register = "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)";
+						await db.run(register, [username, course])
+						results.push({ course: course, status: "Success", action: "Registered" });
+					} else {
+						results.push({ "course": course, status: "Failed", "reason": failReason });
+					}
+				}
+			}
+			await db.close();
+			res.type("json").send({ "results": results });
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
-
 })
 
 function parseCourses(course) {
