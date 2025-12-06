@@ -48,6 +48,7 @@ app.get("/lurika/courses", async function(req,res) {
 			variables.push(`${search}%`);
 			variables.push(`%${search}%`);
 		}
+
 	if (weekday) {
 		let weekdays = weekday.split("-");
 		let placeholders = "";
@@ -60,6 +61,7 @@ app.get("/lurika/courses", async function(req,res) {
 		}
 		baseQuery += ` AND W.weekday IN (${placeholders})`;
 	}
+
 	if (generalEducation) {
 		let generalEducations = generalEducation.split("-");
 		let placeholders = "";
@@ -72,6 +74,7 @@ app.get("/lurika/courses", async function(req,res) {
 		}
 		baseQuery += ` AND G.gen_edu IN (${placeholders})`;
 	}
+
 	if (start) {
 		baseQuery += " AND C.start_time >= ?";
 		variables.push(start);
@@ -84,14 +87,12 @@ app.get("/lurika/courses", async function(req,res) {
 	try {
 		let db = await getDBConnection();
 		courses = await db.all(baseQuery, variables);
-		for (let course in courses) {
-			course = parseCourses(courses);
-		}
+		let parsedCourses = courses.map(c => parseCourses(c));
 		await db.close();
 		if (parsedCourses.length === 0) {
 			res.type("text").send("No Course Found!");
 		} else {
-			res.type("json").send({ "courses": courses });
+			res.type("json").send({ "courses": parsedCourses });
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
@@ -283,7 +284,7 @@ function parseCourses(course) {
 function parseUserInfo(userInfo) {
 	userInfo.registered = JSON.parse(userInfo.registered);
 	userInfo.past = JSON.parse(userInfo.past);
-	return userInfo
+	return userInfo;
 }
 
 /**
