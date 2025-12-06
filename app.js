@@ -112,7 +112,34 @@ app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
 
-function buildSearchQuery(search, weekday, generalEducation, start, end) {
+app.get("/lurika/courses", async function(req,res) {
+	let search = req.query.search || "";
+	let weekday = req.query.weekday || "Mon-Tue-Wed-Thu-Fri";
+  let generalEducation = req.query.general || "A&H-C-DIV-I&S-NSc-RSN-SSc-W";
+  let start = req.query.start || 480;
+	let end = req.query.end || 1080;
+	let courses;
+	let baseQueryAndParams = buildSearchQuery(search, weekday, generalEducation, start, end);
+	let baseQuery = baseQueryAndParams[0];
+	let params = baseQueryAndParams[1];
+
+	try {
+		let db = await getDBConnection();
+		courses = await db.all(baseQuery, params);
+		let parsedCourses = courses.map(course => parseCourses(course));
+		await db.close();
+		if (parsedCourses.length === 0) {
+			res.status(400).type("text").send("No Course Found!");
+		} else {
+			res.type("json").send({ "courses": parsedCourses });
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
+	}
+})
+
+app.get("/lurika/courses/:search", async function(req,res) {
+	let search = req.params.search;
 	let baseQuery = SQL.SEARCH_COURSES_BASE;
 	let variables = [];
 	if (search) {
@@ -120,49 +147,47 @@ function buildSearchQuery(search, weekday, generalEducation, start, end) {
 		variables.push(`${search}%`);
 		variables.push(`%${search}%`);
 	}
-	if (weekday) {
-		let weekdays = weekday.split("-");
-		let placeholders = "";
-		for (let i = 0; i < weekdays.length; i++) {
-			variables.push(weekdays[i]);
-			placeholders += "?";
-			if (i < weekdays.length - 1) {
-				placeholders += ",";
-			}
-		}
-		baseQuery += ` AND EXISTS (
-      SELECT 1 FROM Weekday W2
-      WHERE W2.course_num = C.course_num
-      AND W2.weekday IN (${placeholders})
-    )`;
-	}
-	if (generalEducation) {
-		let generalEducations = generalEducation.split("-");
-		let placeholders = "";
-		for (let i = 0; i < generalEducations.length; i++) {
-			variables.push(generalEducations[i]);
-			placeholders += "?";
-			if (i < generalEducations.length - 1) {
-				placeholders += ",";
-			}
-		}
-		baseQuery += ` AND EXISTS (
-      SELECT * FROM GeneralEducation G2
-      WHERE G2.course_num = C.course_num
-      AND G2.gen_edu IN (${placeholders})
-    )`;
-	}
-	if (start) {
-		baseQuery += " AND C.start_time >= ?";
-		variables.push(start);
-	}
-	if (end) {
-		baseQuery += " AND C.end_time <= ?";
-		variables.push(end);
-	}
 	baseQuery += " GROUP BY C.course_num ORDER BY C.course_num;";
-	return [baseQuery, variables];
-}
+	try {
+		let db = await getDBConnection();
+		let courses = await db.all(baseQuery, variables);
+		let parsedCourses = courses.map(course => parseCourses(course));
+		await db.close();
+		if (parsedCourses.length === 0) {
+			res.status(400).type("text").send("No Course Found!");
+		} else {
+			res.type("json").send({ "courses": parsedCourses });
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
+	}
+})
+
+app.get("/lurika/detail/:course", async function(req,res) {
+	let course = req.params.course;
+	let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
+	try {
+		let db = await getDBConnection();
+		let info = await db.get(SQL.GET_COURSE_DETAIL, [courseWithSpace]);
+		let parsedInfo = parseCourses(info);
+		if (!info || !course) {
+			await db.close();
+			res.status(404).type("text").send("No Course detail Found!");
+		} else {
+			let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
+			await db.close();
+			if (!ratings) {
+				res.type("json").send({ "general_information": parsedInfo, "average_rating": null });
+			} else {
+				res.type("json").send({ "general_information": parsedInfo, "average_rating": ratings });;
+			}
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
+	}
+})
+
+
 
 //TODO change APIDOC based on this app.js
 //TODO searbar placholder example change client side
@@ -381,6 +406,58 @@ async function getTimeConflicts(db, course, mySchedule) {
     }
   }
   return conflicts;
+}
+
+function buildSearchQuery(search, weekday, generalEducation, start, end) {
+	let baseQuery = SQL.SEARCH_COURSES_BASE;
+	let variables = [];
+	if (search) {
+		baseQuery += " AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
+		variables.push(`${search}%`);
+		variables.push(`%${search}%`);
+	}
+	if (weekday) {
+		let weekdays = weekday.split("-");
+		let placeholders = "";
+		for (let i = 0; i < weekdays.length; i++) {
+			variables.push(weekdays[i]);
+			placeholders += "?";
+			if (i < weekdays.length - 1) {
+				placeholders += ",";
+			}
+		}
+		baseQuery += ` AND EXISTS (
+      SELECT 1 FROM Weekday W2
+      WHERE W2.course_num = C.course_num
+      AND W2.weekday IN (${placeholders})
+    )`;
+	}
+	if (generalEducation) {
+		let generalEducations = generalEducation.split("-");
+		let placeholders = "";
+		for (let i = 0; i < generalEducations.length; i++) {
+			variables.push(generalEducations[i]);
+			placeholders += "?";
+			if (i < generalEducations.length - 1) {
+				placeholders += ",";
+			}
+		}
+		baseQuery += ` AND EXISTS (
+      SELECT * FROM GeneralEducation G2
+      WHERE G2.course_num = C.course_num
+      AND G2.gen_edu IN (${placeholders})
+    )`;
+	}
+	if (start) {
+		baseQuery += " AND C.start_time >= ?";
+		variables.push(start);
+	}
+	if (end) {
+		baseQuery += " AND C.end_time <= ?";
+		variables.push(end);
+	}
+	baseQuery += " GROUP BY C.course_num ORDER BY C.course_num;";
+	return [baseQuery, variables];
 }
 
 function parseCourses(course) {
