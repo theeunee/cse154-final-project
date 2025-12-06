@@ -127,7 +127,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			ROUND(AVG(entertainment), 1) AS entertainment,
 			ROUND(AVG(difficulty), 1) AS difficulty,
 			ROUND(AVG(usefulness), 1) AS usefulness,
-			ROUND(AVG(time_commitment), 1) AS time,
+			ROUND(AVG(workload), 1) AS time,
 			ROUND(AVG(would_take_again), 1) * 100 AS again
 		FROM Ratings
 		WHERE course_num = ?
@@ -149,6 +149,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			}
 		}
 	} catch(err) {
+		console.error(err);
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
@@ -166,7 +167,7 @@ app.get("/lurika/rating/:course", async function(req,res) {
 					entertainment,
 					difficulty,
 					usefulness,
-					time_commitment AS time,
+					workload AS time,
 					would_take_again AS again
 				FROM Ratings
 				WHERE course_num = ?
@@ -218,20 +219,19 @@ app.post("/lurika/user", async function(req,res) {
 			let db = await getDBConnection();
 			let userInfo = await db.get(getUserInfo, [username]);
 			await db.close();
-			if (!userInfo.username) {
+			if (!userInfo.username || !userInfo) {
 				res.status(400).type("text").send("No such username exists");
 			} else if (userInfo.password !== password) {
-					res.status(400).type("text").send("Incorrect password");
+				res.status(400).type("text").send("Incorrect password");
 			} else {
 				delete userInfo.password;
 				let parsedUserInfo = parseUserInfo(userInfo);
-				res.type("json").send({ parsedUserInfo });
-				// TODO idk what this is help
 				if (save) {
-					res.cookie("username", username, {expires: new Date("December 31, 9999")});
+					res.cookie("username", username, { expires: new Date("December 31, 9999") });
 				} else {
 					res.cookie("username", username);
 				}
+				res.type("json").send({ parsedUserInfo });
 			}
 		}
 	} catch(err) {

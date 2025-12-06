@@ -76,10 +76,6 @@ main li a {
   outline: 2px solid #586a3a
 }
 
-.hidden {
-  display: none;
-}
-
 #login-page {
   display: flex;
   flex-direction: column;

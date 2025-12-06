@@ -20,8 +20,8 @@ in ascending order of `course_num`. Each course contains the following informati
 - `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
 - `prerequisite` from the `Prerequisite` table
-- `gen_edu` from the `GeneralEducation` table
-- `average_rating` calculated from the Ratings table
+- `general` from the `GeneralEducation` table
+- `rating` calculated from the Ratings table
 
 **Example Request 1:** `/lurika/courses`
 
@@ -113,9 +113,9 @@ with the following message: `No such class exists.`
 - `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
 - `prerequisite` from the `Prerequisite` table
-- `gen_edu` from the `GeneralEducation` table
+- `general` from the `GeneralEducation` table
 
-`average-rating` field json includes data calculated from the Ratings table:
+`average_rating` field json includes data calculated from the Ratings table:
 - `overall`: ROUND(AVG(rating), 1)
 - `entertainment`: ROUND(AVG(entertainment), 1)
 - `difficulty`: ROUND(AVG(difficulty), 1)

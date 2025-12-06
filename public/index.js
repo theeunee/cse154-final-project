@@ -1,5 +1,6 @@
 "use strict";
 (function () {
+  window.getCookie = getCookie;
   window.getRequest = getRequest;
   window.postRequest = postRequest;
   window.id = id;
@@ -7,26 +8,39 @@
   window.qsa = qsa;
   window.gen = gen;
 
+  function getCookie(name) {
+    return document.cookie
+      .split("; ")
+      .find(row => row.startsWith(name + "="))
+      ?.split("=")[1] || null;
+  }
+
   async function getRequest(url) {
+    id("loader").classList.remove("hidden");
     try {
       let res = await fetch(url);
       await statusCheck(res);
       let data = await res.json();
+      id("loader").classList.add("hidden");
       return data;
     } catch (error) {
       handleError(error);
+      id("loader").classList.add("hidden");
       throw error;
     }
   }
 
   async function postRequest(url, info) {
+    id("loader").classList.remove("hidden");
     try {
       let res = await fetch(url, {method: "POST", body: info});
       await statusCheck(res);
       let data = await res.json();
+      id("loader").classList.add("hidden");
       return data;
     } catch (error) {
       handleError(error);
+      id("loader").classList.add("hidden");
       throw error;
     }
   }

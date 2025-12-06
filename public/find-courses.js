@@ -14,7 +14,6 @@
     showCourses();
     id("search").addEventListener("click", showCourses);
     id("search").addEventListener("keydown", showCourses);
-    activateAdvancedSearch();
   }
 
   function showCourses() {
@@ -24,8 +23,7 @@
       ? CLASS_INFO_URL
       : CLASS_INFO_URL + "?search=" + search;
     getRequest(url)
-      .then(data => displayCourses(data.courses))
-      .catch(() => window.open("error.html", "_blank"));
+      .then(data => displayCourses(data.courses));
   }
 
   function displayCourses(courses) {
@@ -42,14 +40,14 @@
     title.textContent = data.name + " (" + data.credit + ")";
     let prerequisite = gen("p");
     prerequisite.textContent = "Prerequisites: ";
-    prerequisite.textContent += data.prerequisite ? data.prerequisite.join(", ") : "None";
+    prerequisite.textContent += data.prerequisite === null ? data.prerequisite.join(", ") : "None";
     let timeLocation = gen("p");
     timeLocation.textContent = "Time & Location: "
-      + data.time + " " + data.Weekday.join(", ") + " " + data.location;
+      + data.time + " " + data.weekday.join(", ") + " [" + data.location + "]";
     let genEdu = gen("p");
-    genEdu.textContent = "General Education: " + data.gen_edu ? data.gen_edu.join(", ") : "None";
+    genEdu.textContent = "General Education: " + data.general ? data.general.join(", ") : "None";
 
-    let stars = createStar(data.average_rating);
+    let stars = createStar(data.rating);
     let button = createButton();
     block.appendChild(title);
     block.appendChild(gen("hr"));
@@ -59,13 +57,13 @@
     block.appendChild(stars);
     block.appendChild(button);
     block.classList.add("course-block");
-    block.id = data.name;
+    block.id = data.number;
     return block;
   }
 
   function openCourseDetail() {
-    window.open("course-detail.html", "_blank");
     localStorage.setItem("courseName", this.id);
+    window.open("course-detail.html", "_blank");
   }
 
   function createButton() {
@@ -73,11 +71,19 @@
     button.textContent = "Add to Cart";
     button.type = "button";
     button.id = "add-cart";
-    button.addEventListener("click", addToCart);
+    // button.addEventListener("click", addToCart); // TODO
+    return button;
   }
 
   function createStar(rating) {
     let block = gen("article");
+    if (rating === null) {
+      let noRating = gen("p");
+      noRating.textContent = "No ratings yet.";
+      block.appendChild(noRating);
+      return block;
+    }
+
     let ratingRounded = gen("span");
     ratingRounded.textContent = Math.round(rating) + "/5";
 

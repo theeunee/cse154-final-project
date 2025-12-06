@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="togglecart.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="index.js"></script>
-    <script src="courses-detail.js"></script>
     <script src="user.js"></script>
+    <script src="course-detail.js"></script>
   </head>
   <body>
     <header>
@@ -45,6 +45,10 @@
         <article>
           <h3>Pre-requisite</h3>
           <p id="prerequisite">COURSE1, COURSE2</p>
+        </article>
+        <article>
+          <h3>General Educations</h3>
+          <p id="gen-edu">NSc</p>
         </article>
         <article>
           <h3>Location & Time</h3>
@@ -81,10 +85,10 @@
             </div>
           </section>
           <section class="donut">
-            <div class="time_commitment donut-ring"></div>
+            <div class="workload donut-ring"></div>
             <div class="donut-text">
               <p>Time Commitment</p>
-              <p class="time_commitment percentage">67%</p>
+              <p class="workload percentage">67%</p>
             </div>
           </section>
           <div id="average-rating">
@@ -137,6 +141,7 @@
         <hr>
         <img src="images/right.png" alt="right arrow" id="cart-arrow">
       </section>
+      <div id="loader" class="hidden"></div>
     </main>
     <footer>
       <a href="https://www.flaticon.com/free-icons/sidebar" title="sidebar icons">Sidebar icons created by bqlqn - Flaticon</a>

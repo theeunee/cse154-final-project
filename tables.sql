@@ -26,7 +26,7 @@ CREATE TABLE Ratings (
   entertainment INT NOT NULL,
   difficulty INT NOT NULL,
   usefulness INT NOT NULL,
-  time_commitment INT NOT NULL,
+  workload INT NOT NULL,
   would_take_again BOOLEAN NOT NULL
 );
 

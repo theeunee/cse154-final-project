@@ -18,18 +18,18 @@
       .then(result => {
         showCourseDetail(result.general_information);
         showRatingDetail(result.average_rating);
-      })
+      });
   }
 
   function showCourseDetail(info) {
     id("course-name").textContent = info.name + " (" + info.credit + ")";
     id("professor").textContent = info.professor;
     id("description").textContent = info.description;
-    id("prerequisite").textContent = info.prerequisite ? info.prerequisite.join(", ") : "None";
-    id("time").textContent = info.time + " " + info.Weekday.join(", ");
+    id("prerequisite").textContent = info.prerequisite === null ? info.prerequisite.join(", ") : "None";
+    id("time").textContent = info.time + " " + info.weekday.join(", ");
     id("location").textContent = info.location;
     id("location").href += info.location.split(" ")[0];
-    id("gen-edu").textContent = info.gen_edu ? info.gen_edu.join(", ") : "None";
+    id("gen-edu").textContent = info.general ? info.general.join(", ") : "None";
   }
 
   function showRatingDetail(result) {

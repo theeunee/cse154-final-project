@@ -12,6 +12,9 @@
   window.addEventListener('load', init);
 
   function init() {
+    if (getCookie("username")) {
+      display();
+    }
     id("login").addEventListener("click", signIn);
   }
 
@@ -22,6 +25,7 @@
   }
 
   function display() {
+    id("username").textContent = getCookie("username");
     qs("title").textContent = "Home";
     id("nav-bar").classList.remove("hidden");
     id("navigation").classList.remove("hidden");
