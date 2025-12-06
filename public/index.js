@@ -1,58 +1,61 @@
-/**
- * Name: Lucy, Yorika
- * Date: November 1st, 2025
- * Section: AB, AC
- * The index.js for the homepage that allows existing users to sign in
- * and access their personal course enrollment account.
- */
 "use strict";
-(function (){
+(function () {
+  window.getRequest = getRequest;
+  window.postRequest = postRequest;
+  window.id = id;
+  window.qs = qs;
+  window.qsa = qsa;
+  window.gen = gen;
 
-  const API_URL = "/lurika/user";
-  const username = document.cookie.split('=')[1];
-
-  window.addEventListener('load', init);
-
-  /** Acticate the sidebar button and adv-search-btn */
-  function init() {
-    id("login").addEventListener("click", signIn);
-    id('cart-btn').addEventListener('click', toggleCart);
-    if (!username)  {
-      id("username").textContent = "Guest";
-    } else {
-      id("username").textContent = username;
+  async function getRequest(url) {
+    try {
+      let res = await fetch(url);
+      await statusCheck(res);
+      let data = await res.json();
+      return data;
+    } catch (error) {
+      handleError(error);
+      throw error;
     }
   }
 
-  function signIn(event) {
-    event.preventDefault();
-    let info = new FormData(id("login-form"));
-
-    fetch(API_URL, {method: "POST", body: info})
-      .then(statusCheck)
-      .then(res => res.json())
-      .then(display)
-      .catch(function() {
-        id("error").classList.remove("hidden");
-    })
+  async function postRequest(url, info) {
+    try {
+      let res = await fetch(url, {method: "POST", body: info});
+      await statusCheck(res);
+      let data = await res.json();
+      return data;
+    } catch (error) {
+      handleError(error);
+      throw error;
+    }
   }
 
-  function display() {
-    qs("title").textContent = "Home";
-    id("username").textContent = username;
-    id("nav-bar").classList.remove("hidden");
-    id("navigation").classList.remove("hidden");
-    id("login-page").classList.add("hidden");
-    id("error").classList.add("hidden");
+  /**
+   * Helper function to return the response's result text if successful, otherwise
+   * returns the rejected Promise result with an error status and corresponding text
+   * @param {object} res - response to check for success/error
+   * @return {object} - valid response if response was successful, otherwise rejected
+   *                    Promise result
+   */
+  async function statusCheck(res) {
+    if (!res.ok) {
+      let message = await res.text();
+      let error = new Error(message);
+      error.status = res.status;
+      throw error;
+    }
+    return res;
   }
 
-  /** Toggle cart when sidebar are clicked */
-  function toggleCart() {
-    id('cart').classList.toggle('open');
-    qs('main').classList.toggle('shifted');
-  }
+  function handleError(error) {
+    if (error.status === 404) {
+      window.open("not-found.html", "_self");
+    }
 
-  /*------------------------- Helper function -------------------------*/
+    id("error").textContent = error.message || "An error occurred.";
+    id("error").classList.remove("hidden");
+  }
 
   /**
    * id helper function
@@ -72,21 +75,21 @@
     return document.querySelector(selector);
   }
 
-  // /**
-  //  * Returns an array of elements matching the given query.
-  //  * @param {string} query - CSS query selector.
-  //  * @returns {array} - Array of DOM objects matching the given query.
-  //  */
-  // function qsa(query) {
-  //   return document.querySelectorAll(query);
-  // }
+  /**
+   * Returns all elements matching the given selector.
+   * @param {string} selector - CSS query selector.
+   * @returns {object} - NodeList of DOM objects matching selector.
+   */
+  function qsa(selector) {
+    return document.querySelectorAll(selector);
+  }
 
-  // /**
-  //  * Returns a new DOM element with the given tag name.
-  //  * @param {string} tagName - The HTML tag name to create
-  //  * @returns {HTMLElement} - The newly created HTML element
-  //  */
-  // function gen(tagName) {
-  //   return document.createElement(tagName);
-  // }
+  /**
+   * Returns a new DOM element with the given tag name.
+   * @param {string} tagName - The HTML tag name to create
+   * @returns {HTMLElement} - The newly created HTML element
+   */
+  function gen(tagName) {
+    return document.createElement(tagName);
+  }
 })();

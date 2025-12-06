@@ -9,16 +9,19 @@
   const COURSE_INFO_URL = "/lurika/detail";
   const RATINGS_INFO_URL = "/lurika/rating";
   const COURSE = window.localStorage.getItem("courseName");
+  const FIELDS = ["Entertainment", "Difficulty", "Usefulness", "Workload"];
 
   window.addEventListener('load', init);
 
   function init() {
-    showCourseDetail();
+    getRequest(COURSE_INFO_URL + "/" + COURSE)
+      .then(result => {
+        showCourseDetail(result.general_information);
+        showRatingDetail(result.average_rating);
+      })
   }
 
-  async function showCourseDetail() {
-    let result = await getCourseDetail();
-    let info = result.general_information;
+  function showCourseDetail(info) {
     id("course-name").textContent = info.name + " (" + info.credit + ")";
     id("professor").textContent = info.professor;
     id("description").textContent = info.description;
@@ -27,94 +30,71 @@
     id("location").textContent = info.location;
     id("location").href += info.location.split(" ")[0];
     id("gen-edu").textContent = info.gen_edu ? info.gen_edu.join(", ") : "None";
+  }
 
-    let rating = result.rating;
-    if (rating === undefined) {
+  function showRatingDetail(result) {
+    if (result === null) {
       id("ratings-overview").innerHTML = "";
       let message = gen("h2").textContent = "No ratings yet.";
       message.id = "no-ratings";
       id("ratings-overview").appendChild(message);
     } else {
-      for (let field in rating) {
-        showRatings(rating, field);
-      }
-      qs("#average-rating h2").textContent = rating.overall;
-      id("average-wta").textContent = rating.again + "%";
+      for (let field in result) { showRatings(result, field); }
+      qs("#average-rating h2").textContent = result.overall;
+      id("average-wta").textContent = result.again + "%";
+      id("student-reviews").innerHTML = "";
+      getRequest(RATINGS_INFO_URL + "/" + COURSE)
+        .then(result => displayReviews(result.ratings));
     }
   }
 
-  function showRatings(rating, field) {
-    let percent = rating[field]/5 * 100;
+  function showRatings(result, field) {
+    let percent = result[field]/5 * 100;
     qs("." + field + " .percentage").textContent = percent + "%";
     qs("." + field + " .donut-ring").style.setProperty = ("--percent", percent);
   }
 
-  async function getCourseDetail() {
-    try {
-      result = await fetch(COURSE_INFO_URL + "/" + COURSE);
-      await statusCheck(result);
-      let data = await result.json();
-      if (!data || data.length === 0) {
-        window.open("public/error-page.html", "_self");
-      }
-      return data;
-    } catch (error) {
-      handleError(error);
+  function displayReviews(reviews) {
+    for (let i = 0; i < reviews.length; i++) {
+      let block = gen("article");
+
+      let student = gen("section");
+      let name = gen("p");
+      let date = gen("p");
+      name.textContent = reviews[i].anonymous_name;
+      date.textContent = reviews[i].date;
+      student.appendChild(name);
+      student.appendChild(date);
+      student.classList.add("student-info");
+
+      let rating = gen("section");
+      for (i = 0; i < FIELDS.length; i++) { rating.appendChild(createRate(i, reviews[i])); }
+      rating.classList.add("rating");
+
+      let review = gen("section");
+      let comment = gen("p");
+      let again = gen("p");
+      comment.textContent = reviews[i].review;
+      again.textContent = "Would take again: " + (reviews[i].would_take_again ? "Yes" : "No");
+      review.appendChild(comment);
+      review.appendChild(again);
+      review.classList.add("review");
+
+      block.appendChild(student);
+      block.appendChild(rating);
+      block.appendChild(review);
+      block.classList.add("review-block");
+      id("student-reviews").appendChild(block);
     }
   }
 
-  /* ------------------------------ Helper Functions  ------------------------------ */
-
-  /**
-   * Helper function to return the response's result text if successful, otherwise
-   * returns the rejected Promise result with an error status and corresponding text
-   * @param {object} res - response to check for success/error
-   * @return {object} - valid response if response was successful, otherwise rejected
-   *                    Promise result
-   */
-  async function statusCheck(res) {
-    if (!res.ok) {
-      throw new Error(await res.text());
-    }
-    return res;
-  }
-
-  /**
-   * Returns the element that has the ID attribute with the specified value.
-   * @param {string} id - element ID
-   * @return {object} DOM object associated with id.
-   */
-  function id(id) {
-    return document.getElementById(id);
-  }
-
-  /**
-   * Returns the element that has the matches the selector passed.
-   * @param {string} selector - selector for element
-   * @return {object} DOM object associated with selector.
-   */
-  function qs(selector) {
-    return document.querySelector(selector);
-  }
-
-  /**
-   * Returns all elements matching the given selector.
-   * @param {string} selector - CSS query selector.
-   * @returns {object} - NodeList of DOM objects matching selector.
-   */
-  function qsa(selector) {
-    return document.querySelectorAll(selector);
-  }
-
-  /**
-   * Returns a new DOM element with the given tag name.
-   * @param {string} tagName - The HTML tag name to create
-   * @returns {HTMLElement} - The newly created HTML element
-   */
-  function gen(tagName) {
-    return document.createElement(tagName);
+  function createRate(index, reviews) {
+    let field = gen("p");
+    let rate = gen("span");
+    field.textContent = FIELDS[index];
+    rate.textContent = reviews[field.toLowerCase()];
+    rate.classList.add("rate");
+    field.appendChild(rate);
+    return field;
   }
 })();
-
-//TODO '' and ""
-//TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses

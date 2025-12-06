@@ -109,18 +109,18 @@ with the following message: `No such class exists.`
 **Returned Data Formate:** JSON
 
 **Description:** Returns specific class information based on the class name. There are two fields:
-`general_information`, and `rating`. `general_information` field includes:
+`general_information`, and `average-rating`. `general_information` field includes:
 - `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
 - `prerequisite` from the `Prerequisite` table
 - `gen_edu` from the `GeneralEducation` table
 
-`rating` field json includes data calculated from the Ratings table:
+`average-rating` field json includes data calculated from the Ratings table:
 - `overall`: ROUND(AVG(rating), 1)
 - `entertainment`: ROUND(AVG(entertainment), 1)
 - `difficulty`: ROUND(AVG(difficulty), 1)
 - `usefulness`: ROUND(AVG(usefulness), 1)
-- `time`: ROUND(AVG(time_commitment), 1)
+- `time`: ROUND(AVG(workload), 1)
 - `again`: ROUND(AVG(would_take_again), 1) * 100
 
 **Example Request:** /lurika/detail/CSE154
@@ -140,7 +140,7 @@ with the following message: `No such class exists.`
     "prerequisite": ["CSE 123"],
     "general": null,
   },
-  "rating": {
+  "average_rating": {
     "overall": 4.6,
     "entertainment": 4.8,
     "difficulty": 4.8,
@@ -175,7 +175,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
 - `entertainment`: a rating for entertainment out of 5.
 - `diffulty`: a rating for difficulty out of 5.
 - `usefulness`: a rating for usefulness out of 5.
-- `time_commitment`: a rating for time-commitment out of 5.
+- `workload`: a rating for time-commitment out of 5.
 - `would_take_again`: a rating for time-commitment out of 5.
 
 **Example Request:** /classInfo/CSE154
@@ -203,7 +203,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "entertainment": 0,
       "difficulty": 5,
       "usefulness": 3,
-      "time_commitment": 5,
+      "workload": 5,
       "would_take_again": false
     },
     {
@@ -214,7 +214,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "entertainment": 5,
       "difficulty": 2,
       "usefulness": 4,
-      "time_commitment": 3,
+      "workload": 3,
       "would_take_again": true
     },
   ]

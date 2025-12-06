@@ -91,7 +91,7 @@ app.get("/lurika/courses", async function(req,res) {
 		let parsedCourses = courses.map(c => parseCourses(c));
 		await db.close();
 		if (parsedCourses.length === 0) {
-			res.type("text").send("No Course Found!");
+			res.status(400).type("text").send("No Course Found!");
 		} else {
 			res.type("json").send({ "courses": parsedCourses });
 		}
@@ -138,14 +138,14 @@ app.get("/lurika/detail/:course", async function(req,res) {
 		let parsedInfo = parseCourses(info);
 		if (!info || !course) {
 			await db.close();
-			res.status(400).type("text").send("No Course detail Found!");
+			res.status(404).type("text").send("No Course detail Found!");
 		} else {
 			let ratings = await db.get(getRating, [courseWithSpace]);
 			await db.close();
 			if (!ratings) {
-				res.status(400).type("text").send("No Rating Found!");
+				res.type("json").send({ "general_information": parsedInfo, "average_rating": null })
 			} else {
-				res.type("json").send({ "general_information": parsedInfo, "rating": ratings });
+				res.type("json").send({ "general_information": parsedInfo, "average_rating": ratings });
 			}
 		}
 	} catch(err) {
@@ -182,7 +182,7 @@ app.get("/lurika/rating/:course", async function(req,res) {
 			let ratings = await db.all(getRating, [courseWithSpace]);
 			await db.close();
 			if (ratings.length === 0) {
-				res.type("text").send("No Rating Found!");
+  			res.status(400).type("text").send("No Rating Found!");
 			} else {
 				res.type("json").send({ "ratings": ratings });
 			}

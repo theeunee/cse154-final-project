@@ -10,6 +10,12 @@
   z-index: 1000;
 }
 
+#error {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
 body, nav ul {
   margin: 0;
 }

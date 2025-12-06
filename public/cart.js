@@ -63,48 +63,20 @@
   }
 
   function resetCart() {
-  let inCart = qsa('#cart table tbody tr');
+    let inCart = qsa('#cart table tbody tr');
 
-  for (let i = 0; i < inCart.length; i++) {
-    if(!inCart[i].classList.contains('column')) {
-      inCart[i].remove();
+    for (let i = 0; i < inCart.length; i++) {
+      if(!inCart[i].classList.contains('column')) {
+        inCart[i].remove();
+      }
     }
-  }
 
-  id("warning").classList.add("hidden");
-  id("success").classList.remove("hidden");
+    id("warning").classList.add("hidden");
+    id("success").classList.remove("hidden");
 
-  setTimeout(() => {
-    id("success").classList.add("hidden");
-  }, 2000);
-}
-  /* ------------------------------ Helper Functions  ------------------------------ */
-
-  /**
-   * Returns the element that has the ID attribute with the specified value.
-   * @param {string} id - element ID
-   * @return {object} DOM object associated with id.
-   */
-  function id(id) {
-    return document.getElementById(id);
-  }
-
-  /**
-   * Returns the element that has the matches the selector passed.
-   * @param {string} selector - selector for element
-   * @return {object} DOM object associated with selector.
-   */
-  function qs(selector) {
-    return document.querySelector(selector);
-  }
-
-  /**
-   * Returns all elements matching the given selector.
-   * @param {string} selector - CSS query selector.
-   * @returns {object} - NodeList of DOM objects matching selector.
-   */
-  function qsa(selector) {
-    return document.querySelectorAll(selector);
+    setTimeout(() => {
+      id("success").classList.add("hidden");
+    }, 2000);
   }
 })();
 
