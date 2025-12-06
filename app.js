@@ -147,8 +147,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 	}
 })
 
-//TODOexample endpoint: localhost:8000/lurika/rating/CSE%20154
-//%20 is space
+//TODOexample endpoint: localhost:8000/lurika/rating/CSE154
 app.get("/lurika/rating/:course", async function(req,res) {
 	let course = req.params.course;
 	let courseExistQuery = "SELECT * FROM Courses WHERE course_num = ?"
@@ -168,12 +167,13 @@ app.get("/lurika/rating/:course", async function(req,res) {
 				ORDER BY date DESC;`;
 	try {
 		let db = await getDBConnection();
-		let courseValid = await db.get(courseExistQuery, [course])
+		let courseWithSpace = course.replace(/([A-Za-z])([0-9])/g, "$1 $2");
+		let courseValid = await db.get(courseExistQuery, [courseWithSpace])
 		if (!courseValid || !course) {
 			await db.close();
 			res.status(400).type("text").send("No Course Found!");
 		} else {
-			let ratings = await db.all(getRating, [course]);
+			let ratings = await db.all(getRating, [courseWithSpace]);
 			await db.close();
 			if (ratings.length === 0) {
 				res.type("text").send("No Rating Found!");
