@@ -196,7 +196,7 @@ matches the `course_num` in ascending order of `date`. Each rating includes:
       "again": true
     },
     {
-      "anonymous_name": "Anonymous Turtle",
+      "name": "Anonymous Turtle",
       "review": "I did not very much like this class",
       "date": "2025-01-04",
       "rating": 1,

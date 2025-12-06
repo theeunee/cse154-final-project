@@ -127,7 +127,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 			ROUND(AVG(entertainment), 1) AS entertainment,
 			ROUND(AVG(difficulty), 1) AS difficulty,
 			ROUND(AVG(usefulness), 1) AS usefulness,
-			ROUND(AVG(workload), 1) AS time,
+			ROUND(AVG(workload), 1) AS workload,
 			ROUND(AVG(would_take_again), 1) * 100 AS again
 		FROM Ratings
 		WHERE course_num = ?
@@ -167,7 +167,7 @@ app.get("/lurika/rating/:course", async function(req,res) {
 					entertainment,
 					difficulty,
 					usefulness,
-					workload AS time,
+					workload,
 					would_take_again AS again
 				FROM Ratings
 				WHERE course_num = ?

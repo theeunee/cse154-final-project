@@ -22,7 +22,7 @@
   }
 
   function showCourseDetail(info) {
-    id("course-name").textContent = info.name + " (" + info.credit + ")";
+    id("course-name").textContent = info.number + " " + info.name + " (" + info.credit + ")";
     id("professor").textContent = info.professor;
     id("description").textContent = info.description;
     id("prerequisite").textContent = info.prerequisite === null ? info.prerequisite.join(", ") : "None";
@@ -39,7 +39,7 @@
       message.id = "no-ratings";
       id("ratings-overview").appendChild(message);
     } else {
-      for (let field in result) { showRatings(result, field); }
+      FIELDS.forEach ((field) => { showRatings(result, field.toLowerCase()); });
       qs("#average-rating h2").textContent = result.overall;
       id("average-wta").textContent = result.again + "%";
       id("student-reviews").innerHTML = "";
@@ -50,32 +50,33 @@
 
   function showRatings(result, field) {
     let percent = result[field]/5 * 100;
-    qs("." + field + " .percentage").textContent = percent + "%";
-    qs("." + field + " .donut-ring").style.setProperty = ("--percent", percent);
+    qs("." + field + ".percentage").textContent = percent + "%";
+    qs("." + field + ".donut-ring").style.setProperty("--percent", percent);
   }
 
   function displayReviews(reviews) {
     for (let i = 0; i < reviews.length; i++) {
+      let curr = reviews[i];
       let block = gen("article");
 
       let student = gen("section");
       let name = gen("p");
       let date = gen("p");
-      name.textContent = reviews[i].anonymous_name;
-      date.textContent = reviews[i].date;
+      name.textContent = curr.name;
+      date.textContent = curr.date;
       student.appendChild(name);
       student.appendChild(date);
       student.classList.add("student-info");
 
       let rating = gen("section");
-      for (i = 0; i < FIELDS.length; i++) { rating.appendChild(createRate(i, reviews[i])); }
+      FIELDS.forEach ((field) => { rating.appendChild(createRate(curr, field)); });
       rating.classList.add("rating");
 
       let review = gen("section");
       let comment = gen("p");
       let again = gen("p");
       comment.textContent = reviews[i].review;
-      again.textContent = "Would take again: " + (reviews[i].would_take_again ? "Yes" : "No");
+      again.textContent = "Would take again: " + (curr.again ? "Yes" : "No");
       review.appendChild(comment);
       review.appendChild(again);
       review.classList.add("review");
@@ -88,13 +89,13 @@
     }
   }
 
-  function createRate(index, reviews) {
-    let field = gen("p");
+  function createRate(reviews, field) {
+    let fieldDOM = gen("p");
     let rate = gen("span");
-    field.textContent = FIELDS[index];
+    fieldDOM.textContent = field;
     rate.textContent = reviews[field.toLowerCase()];
     rate.classList.add("rate");
-    field.appendChild(rate);
-    return field;
+    fieldDOM.appendChild(rate);
+    return fieldDOM;
   }
 })();
