@@ -172,22 +172,20 @@ app.get("/lurika/detail/:course", async function(req,res) {
 		let parsedInfo = parseCourses(info);
 		if (!info || !course) {
 			await db.close();
-			res.status(404).type("text").send("No Course detail Found!");
+			res.status(404).type("text").send("No such class exists.");
 		} else {
 			let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
 			await db.close();
 			if (!ratings) {
-				res.type("json").send({ "general_information": parsedInfo, "average_rating": null });
+				res.type("json").send({ "information": parsedInfo, "rating": null });
 			} else {
-				res.type("json").send({ "general_information": parsedInfo, "average_rating": ratings });;
+				res.type("json").send({ "information": parsedInfo, "rating": ratings });;
 			}
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
-
-
 
 //TODO change APIDOC based on this app.js
 //TODO searbar placholder example change client side
@@ -278,9 +276,9 @@ app.post("/lurika/user", async function(req,res) {
 			let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
 			await db.close();
 			if (!userInfo.username || !userInfo) {
-				res.status(400).type("text").send("No such username exists");
+				res.status(400).type("text").send("No such username exists.");
 			} else if (userInfo.password !== password) {
-				res.status(400).type("text").send("Incorrect password");
+				res.status(400).type("text").send("Incorrect password.");
 			} else {
 				delete userInfo.password;
 				let parsedUserInfo = parseUserInfo(userInfo);
@@ -321,7 +319,7 @@ app.post("/lurika/register", async function(req,res) {
 				registerResults = await processRegistrations(db, username, cart);
 			}
 			await db.close();
-			res.type("json").send({ "results": [dropResults, registerResults] });
+			res.type("json").send({ "results": [...dropResults, ...registerResults] });
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
@@ -351,7 +349,6 @@ async function processRegistrations(db, username, cartList) {
 }
 
 async function validateAndRegister(db, username, course, pastList, mySchedule) {
-  // 1) check if already registered or already taken the course
 	if (pastList.includes(course)) {
 		return fail(course, `Already taken ${course}`)
   }
@@ -359,20 +356,25 @@ async function validateAndRegister(db, username, course, pastList, mySchedule) {
   if (isRegistered) {
 		return fail(course, `Already registered ${course}`)
   }
-
-  // 2) prqs check
   let missingPrqss = await getMissingPrereqs(db, course, pastList);
 	if (missingPrqss.length !== 0) {
-    return fail(course, `Missing prerequisites: ${missing.join(", ")} for ${course}`)
+    return fail(course, `Missing prerequisites: ${missingPrqss.join(", ")} for ${course}`)
   }
-
-  // 3) check time conflict
-  let conflicts = getTimeConflicts(db, course, mySchedule)
+  let conflicts = await getTimeConflicts(db, course, mySchedule)
   if (conflicts.length !== 0) {
 		return fail(course, `Time conflict with ${conflicts.join(", ")}`)
   }
 
   await db.run(SQL.INSERT_REGISTRATION, [username, course]);
+	let newCourseInfo = await db.get(SQL.GET_COURSE_IN_CART_TIME, [course]);
+	if (newCourseInfo) {
+    mySchedule.push({
+      "course_num": course,
+      "start_time": newCourseInfo.start_time,
+      "end_time": newCourseInfo.end_time,
+      "weekdays": newCourseInfo.weekdays
+    });
+	}
   return { "course": course, "status": "Success", "action": "Registered" };
 }
 
@@ -402,7 +404,7 @@ async function getTimeConflicts(db, course, mySchedule) {
     let regDays = JSON.parse(reg.weekdays);
     let isOverlap = newDays.some(day => regDays.includes(day));
     if (isOverlap && courseInCart.start_time < reg.end_time && courseInCart.end_time > reg.start_time) {
-      conflicts.push(reg.course_num); // ここ修正！オブジェクトじゃなくて名前を入れる
+      conflicts.push(reg.course_num);
     }
   }
   return conflicts;
