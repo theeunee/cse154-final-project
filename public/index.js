@@ -63,10 +63,7 @@
   }
 
   function handleError(error) {
-    if (error.status === 404) {
-      window.open("not-found.html", "_self");
-    }
-
+    console.error(error)
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }

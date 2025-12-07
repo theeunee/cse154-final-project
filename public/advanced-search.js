@@ -6,83 +6,79 @@
  */
 'use strict';
 (function() {
+  const MIN_GAP = 10; // minutes
+  const MIN_TIME = 480; // 8:00 AM
+  const MAX_TIME = 1080; // 6:00 PM
+
   window.addEventListener('load', init);
 
   function init() {
-    activateAdvancedSearch();
-  }
-
-  function activateAdvancedSearch() {
-    let days = qsa('#weekday button');
-    let genEdu = qsa('#general-education button');
-    for (let i = 0; i < days.length; i++) {
-      days[i].addEventListener('click', toggleColor);
-    }
-    for (let i = 0; i < genEdu.length; i++) {
-      genEdu[i].addEventListener('click', toggleColor);
-    }
-    let sliderStart = id('time-slider1');
-    let sliderEnd = id('time-slider2');
-    sliderStart.addEventListener('input', slideOne);
-    sliderEnd.addEventListener('input', slideTwo);
+    qsa("#general-education button").forEach(button => {
+      button.classList.toggle('clicked');
+      button.addEventListener("click", filterByGenEd);
+    });
+    qsa("#weekday button").forEach(button => {
+      button.classList.toggle('clicked');
+      button.addEventListener("click", filterByWeekday);
+    });
+    id('time-slider1').addEventListener('input', slide);
+    id('time-slider2').addEventListener('input', slide);
     fillColor();
   }
 
-  function slideOne() {
-    let sliderStart = id('time-slider1');
-    let sliderEnd = id('time-slider2');
-    let minGap = 10;
-    if (parseInt(sliderEnd.value) - parseInt(sliderStart.value) <= minGap) {
-      sliderStart.value = parseInt(sliderEnd.value) - minGap;
-    }
-    fillColor();
-  }
-
-  function slideTwo() {
-    let sliderStart = id('time-slider1');
-    let sliderEnd = id('time-slider2');
-    let minGap = 10;
-    if (parseInt(sliderEnd.value) - parseInt(sliderStart.value) <= minGap) {
-      sliderEnd.value = parseInt(sliderStart.value) + minGap;
+  function slide() {
+    let startTime = parseInt(id('time-slider1').value);
+    let endTime = parseInt(id('time-slider2').value);
+    if (endTime - startTime <= MIN_GAP) {
+      if (this === id('time-slider1')) {
+        startTime = endTime - MIN_GAP;
+        id('time-slider1').value = startTime;
+      } else {
+        endTime = startTime + MIN_GAP;
+        id('time-slider2').value = endTime;
+      }
     }
     fillColor();
   }
 
   function fillColor() {
-    let sliderRange = id('slider-range');
-    let sliderStart = id('time-slider1');
-    let sliderEnd = id('time-slider2');
-    let max = parseInt(sliderStart.max);
-    let min = parseInt(sliderStart.min);
-    let percentStart = ((parseInt(sliderStart.value) - min) / (max - min)) * 100;
-    let percentEnd = ((parseInt(sliderEnd.value) - min) / (max - min)) * 100;
-    sliderRange.style.left = percentStart + '%';
-    sliderRange.style.width = percentEnd - percentStart + '%';
-
-    id('start-time').textContent = formatTime(sliderStart.value);
-    id('end-time').textContent = formatTime(sliderEnd.value);
+    let startTime = parseInt(id('time-slider1').value);
+    let endTime = parseInt(id('time-slider2').value);
+    let percentStart = ((startTime - MIN_TIME) / (MAX_TIME - MIN_TIME)) * 100;
+    let percentEnd = ((endTime - MIN_TIME) / (MAX_TIME - MIN_TIME)) * 100;
+    id('slider-range').style.left = percentStart + '%';
+    id('slider-range').style.width = percentEnd - percentStart + '%';
+    id('start-time').textContent = formatTime(id('time-slider1').value);
+    id('end-time').textContent = formatTime(id('time-slider2').value);
   }
 
   function formatTime(val) {
-    let ampm;
-    let hour = Math.floor(val / 60);
+    let hour24 = Math.floor(val / 60);
     let minute = val % 60;
-    if (hour >= 12) {
-      ampm = 'PM';
-      hour = hour - 12;
-    } else {
-      ampm = 'AM';
+    let ampm = hour24 >= 12 ? "PM" : "AM"
+    let hour12 = hour24 % 12;
+    if (hour12 === 0) {
+      hour12 = 12;
     }
-    if (hour === 0) {
-      hour = 12;
-    }
-    let time = hour + ':' + minute.toString().padStart(2,'0') + ' ' + ampm;
+    let time = hour12 + ':' + minute.toString().padStart(2,'0') + ' ' + ampm;
     return time
   }
 
-  function toggleColor(evt) {
-    evt.currentTarget.classList.toggle('clicked')
+  function filterByGenEd() {
+    let genEd = this.textContent;
+    console.log(genEd);
   }
+
+  function filterByWeekday() {
+    let weekday = this.textContent;
+    console.log(weekday);
+  }
+
+  function filterByTime() {
+    let time = this.textContent;
+    console.log(weekday);
+  }
+
 })();
 
 //TODO '' and ""

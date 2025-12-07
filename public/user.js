@@ -7,7 +7,7 @@
  */
 "use strict";
 (function (){
-  window.addEventListener('load', init);
+  window.addEventListener("load", init);
 
   function init() {
     let username = getCookie("username");

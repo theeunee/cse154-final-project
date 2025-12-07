@@ -128,17 +128,13 @@ app.get("/lurika/courses", async function(req,res) {
 		courses = await db.all(baseQuery, params);
 		let parsedCourses = courses.map(course => parseCourses(course));
 		await db.close();
-		if (parsedCourses.length === 0) {
-			res.status(400).type("text").send("No Course Found!");
-		} else {
-			res.type("json").send({ "courses": parsedCourses });
-		}
+		res.type("json").send({ "courses": parsedCourses });
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
 
-app.get("/lurika/courses/:search", async function(req,res) {
+app.get("/lurika/courses", async function(req,res) {
 	let search = req.params.search;
 	let baseQuery = SQL.SEARCH_COURSES_BASE;
 	let variables = [];
@@ -153,8 +149,9 @@ app.get("/lurika/courses/:search", async function(req,res) {
 		let courses = await db.all(baseQuery, variables);
 		let parsedCourses = courses.map(course => parseCourses(course));
 		await db.close();
-		if (parsedCourses.length === 0) {
+		if (!parsedCourses || parsedCourses.length === 0) {
 			res.status(400).type("text").send("No Course Found!");
+			// ERROR: It's not returning an error even though no course is found.
 		} else {
 			res.type("json").send({ "courses": parsedCourses });
 		}
@@ -172,7 +169,7 @@ app.get("/lurika/detail/:course", async function(req,res) {
 		let parsedInfo = parseCourses(info);
 		if (!info || !course) {
 			await db.close();
-			res.status(404).type("text").send("No such class exists.");
+			res.status(400).type("text").send("No such class exists.");
 		} else {
 			let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
 			await db.close();

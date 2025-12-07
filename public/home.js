@@ -9,7 +9,7 @@
 (function (){
   const API_URL = "/lurika/user";
 
-  window.addEventListener('load', init);
+  window.addEventListener("load", init);
 
   function init() {
     if (getCookie("username")) {

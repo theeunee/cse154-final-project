@@ -4,21 +4,24 @@
  * Section: AB, AC
  * Cart.js for the cart page, allowing the user to register their courses.
  */
-'use strict';
+"use strict";
 (function() {
   const COURSE_INFO_URL = "/lurika/detail";
   const RATINGS_INFO_URL = "/lurika/rating";
   const COURSE = window.localStorage.getItem("courseName");
   const FIELDS = ["Entertainment", "Difficulty", "Usefulness", "Workload"];
 
-  window.addEventListener('load', init);
+  window.addEventListener("load", init);
 
   function init() {
     getRequest(COURSE_INFO_URL + "/" + COURSE)
       .then(result => {
         showCourseDetail(result.general_information);
         showRatingDetail(result.average_rating);
-      });
+      })
+      .catch(() => {
+        window.open("not-found.html", "_self");
+      })
   }
 
   function showCourseDetail(info) {

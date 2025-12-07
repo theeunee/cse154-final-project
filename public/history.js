@@ -4,9 +4,9 @@
  * Section: AB, AC
  * History.js for the history page, allowing the user to view their past enrolled courses.
  */
-'use strict';
+"use strict";
 (function() {
-  window.addEventListener('load', init);
+  window.addEventListener("load", init);
   const START_YEAR = 24;
   const GRAD_YEAR = 28;
 
