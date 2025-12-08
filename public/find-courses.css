@@ -200,13 +200,13 @@ h1 {
   padding: 0;
   pointer-events: none;
   background: none;
-  -webkit-appearance: none;
+  appearance: none;
   z-index: 10;
   border: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
+  appearance: none;
   pointer-events: auto;
   cursor: pointer;
   width: 18px;
