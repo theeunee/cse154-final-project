@@ -9,8 +9,23 @@
 */
 
 main {
-  margin: 40px;
-  margin-top: 0px;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+#cart-btn {
+  position: fixed;
+  right: 15px;
+  top: 65px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#cart {
+  top: 57px;
+  height: calc(100vh - 57px);
+  z-index: 1;
 }
 
 h3, h2 {
