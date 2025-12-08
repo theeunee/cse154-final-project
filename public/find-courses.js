@@ -16,6 +16,7 @@
   function init() {
     showCourses();
     id("search-button").addEventListener("click", showCourses);
+    id("cart-btn").addEventListener("click", showCart);
     id("search").addEventListener("keydown", function(event) {
       if (event.key === "Enter") {
         showCourses();
@@ -42,6 +43,11 @@
       applyFilters();
     });
     fillColor();
+  }
+
+  function showCart() {
+    id("cart").classList.toggle("open");
+    qs("main").classList.toggle("shifted");
   }
 
   function showCourses() {
