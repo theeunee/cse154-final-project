@@ -16,6 +16,7 @@
     <script src="index.js"></script>
     <script src="user.js"></script>
     <script src="find-courses.js"></script>
+    <script src="cart.js"></script>
   </head>
   <body>
     <header>
@@ -36,7 +37,7 @@
         </section>
           <article id="advanced-search">
             <!-- TODO: Working on it -->
-            <article id="general-education">
+            <article id="general-education" class="filter">
               <h2>General Education:</h2>
               <div>
                 <button>C</button>
@@ -48,13 +49,13 @@
                 <button>W</button>
               </div>
             </article>
-            <article id="weekday">
+            <article id="weekday" class="filter">
               <h2>Days:</h2>
               <div>
                 <button>Mon</button>
                 <button>Tue</button>
                 <button>Wed</button>
-                <button>Thr</button>
+                <button>Thu</button>
                 <button>Fri</button>
                 <button>Sat</button>
               </div>
@@ -78,6 +79,7 @@
       <img src="images/list.png" alt="search view button for list" class="layout-btn hidden">
       <section id="courses-container">
         <p id="error" class="hidden">An error occurred- please try again!</p>
+        <p id="no-" class="hidden">No course found. Please change the filter!</p>
         <!-- <article class="course-block">
           <h2>COURSE NAME</h2>
           <hr>
@@ -96,49 +98,13 @@
 
       <section id="cart">
         <h2>Cart</h2>
-        <section>
-          <article>
-            <!-- info here
-            Do you think we need more?
-            1) course number (credit)
-            2) course name
-            3) time
-            -->
+        <section id="cart-container">
+          <!-- <article id="cart-block">
             <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
             <p><span>CSE154</span>(<span>5</span>)</p>
             <p>Web programming</p>
             <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
-          <article>
-            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
-            <p><span>CSE154</span>(<span>5</span>)</p>
-            <p>Web programming</p>
-            <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
-          <article>
-            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
-            <p><span>CSE154</span>(<span>5</span>)</p>
-            <p>Web programming</p>
-            <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
-          <article>
-            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
-            <p><span>CSE154</span>(<span>5</span>)</p>
-            <p>Web programming</p>
-            <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
-          <article>
-            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
-            <p><span>CSE154</span>(<span>5</span>)</p>
-            <p>Web programming</p>
-            <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
-          <article>
-            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
-            <p><span>CSE154</span>(<span>5</span>)</p>
-            <p>Web programming</p>
-            <p>M, Tu 11:30 AM - 12:30 PM</p>
-          </article>
+          </article> -->
         </section>
         <img src="images/right.png" alt="right arrow" id="cart-arrow">
       </section>

@@ -15,6 +15,11 @@
 
   function init() {
     showCourses();
+    fillColor();
+    initialize();
+  }
+
+  function initialize() {
     id("search-button").addEventListener("click", showCourses);
     id("cart-btn").addEventListener("click", showCart);
     qsa(".layout-btn").forEach(button => {
@@ -25,27 +30,12 @@
         showCourses();
       }
     });
-    qsa("#general-education button").forEach(button => {
-      button.addEventListener("click", function() {
-        this.classList.toggle("clicked");
-        applyFilters();
-      });
-    });
-    qsa("#weekday button").forEach(button => {
+    qsa(".filter button").forEach(button => {
       button.addEventListener("click", function () {
         this.classList.toggle("clicked");
         applyFilters();
       });
     });
-    id("time-slider1").addEventListener("input", function() {
-      slide();
-      applyFilters();
-    });
-    id("time-slider2").addEventListener("input", function() {
-      slide();
-      applyFilters();
-    });
-    fillColor();
   }
 
   function showLayout() {
@@ -69,7 +59,19 @@
     getRequest(url)
       .then(data => {
         displayCourses(data.courses);
+        initializeAfter();
       });
+  }
+
+  function initializeAfter() {
+    let cartItems = JSON.parse(localStorage.getItem("cart"));
+    if (cartItems) {
+      cartItems.forEach(item => displayNewItem(item));
+    }
+    qsa("#time-slider input").forEach(slider => slider.addEventListener("input", () => {
+      slide();
+      applyFilters();
+    }));
   }
 
   function applyFilters() {
@@ -84,12 +86,6 @@
     qsa("#weekday .clicked").forEach(button => {
       weekdaySelected.push(button.textContent.trim());
     })
-
-    console.log("genEdSelected: " + genEdSelected)
-    console.log("weekdaySelected: " + weekdaySelected)
-    console.log("startTime: " + startTime)
-    console.log("endTime: " + endTime)
-
     qsa(".course-block").forEach(course => {
       let matchesGenEd =
         genEdSelected.length === 0 ||
@@ -101,12 +97,6 @@
       let courseStart = Number(course.dataset.startMinutes);
       let courseEnd = Number(course.dataset.endMinutes);
       let matchesTime = courseEnd >= startTime && courseStart <= endTime;
-        console.log("Does " + course.id + " matchesGenEd: " + matchesGenEd)
-        console.log("Does " + course.id + " matchesWeekday: " + matchesWeekday)
-        console.log("Does " + course.id + " matchesTime: " + matchesTime)
-        console.log(course.id + " courseStart: " + courseStart)
-        console.log(course.id + " courseEnd: " + courseEnd)
-
       if (matchesGenEd && matchesWeekday && matchesTime ) {
         course.classList.remove("hidden");
       } else {
@@ -133,63 +123,74 @@
   function displayCourses(courses) {
     for (let i = 0; i < courses.length; i++) {
       let courseBlock = createCourseBlock(courses[i]);
-      courseBlock.classList.add("course-block");
-      courseBlock.addEventListener("click", openCourseDetail);
       id("courses-container").appendChild(courseBlock);
     }
   }
 
   function createCourseBlock(data) {
     let block = gen("article");
+    block.classList.add("course-block");
+
+    appendCourseContent(block, data);
+    addCourseMetadata(block, data);
+    let stars = createStar(data.rating);
+    let button = createButton(data.number);
+    block.appendChild(stars);
+    block.appendChild(button);
+
+    block.addEventListener("click", () => {
+      console.log(block) // correct DOM
+      console.log(this) //undefined
+      localStorage.setItem("courseName", this.dataset.course);
+      window.open("course-detail.html", "_blank");
+    });
+    return block;
+  }
+
+  function appendCourseContent(block, data) {
     let title = gen("h2");
-    title.textContent = data.name + " (" + data.credit + ")";
+    title.textContent = data.number + " ";
+    let name = gen("span");
+    name.textContent = data.name;
+    let credit = gen("span");
+    credit.textContent = " (" + data.credit + ")";
+    name.classList.add("course-name")
+    credit.classList.add("credit")
+    title.appendChild(name);
+    title.appendChild(credit);
+
     let prerequisite = gen("p");
     prerequisite.textContent = "Prerequisites: ";
     prerequisite.textContent += data.prerequisite === null ? data.prerequisite.join(", ") : "None";
-    let timeLocation = gen("p");
-    timeLocation.textContent = "Time & Location: "
-      + data.time + " " + data.weekday.join(", ") + " [" + data.location + "]";
-    let genEdu = gen("p");
-    genEdu.textContent = "General Education: " + data.general ? data.general.join(", ") : "None";
 
-    let stars = createStar(data.rating);
-    let button = createButton();
+    let timeLocation = gen("p");
+    timeLocation.textContent = "Time & Location: ";
+    let time = gen("span");
+    time.classList.add("time")
+    time.textContent = data.weekday.join(", ") + " " + data.time;
+    timeLocation.appendChild(time);
+    timeLocation.append(" [" + data.location + "]");
+
+    let genEdu = gen("p");
+    genEdu.textContent = ("General Education: " + data.general) ? data.general.join(", ") : "None";
+
     block.appendChild(title);
     block.appendChild(gen("hr"));
     block.appendChild(prerequisite);
     block.appendChild(timeLocation);
     block.appendChild(genEdu);
-    block.appendChild(stars);
-    block.appendChild(button);
+  }
 
+  function addCourseMetadata(block, data) {
     let [startTime, endTime] = data.time.split(" - ");
     let startMinutes = timeStrToMinutes(startTime);
     let endMinutes = timeStrToMinutes(endTime);
     block.dataset.startMinutes = startMinutes;
     block.dataset.endMinutes = endMinutes;
-      console.log(data.number + " startTime: " + startTime)
-      console.log(data.number + " endTime: " + endTime)
-      console.log(data.number + " startMinutes: " + startMinutes)
-      console.log(data.number + " endMinutes: " + endMinutes)
-      console.log("===============================")
     data.general.forEach(general => { block.classList.add(general) });
     data.weekday.forEach(weekday => { block.classList.add(weekday) });
     block.id = data.number;
     return block;
-  }
-
-  function openCourseDetail() {
-    localStorage.setItem("courseName", this.id);
-    window.open("course-detail.html", "_blank");
-  }
-
-  function createButton() {
-    let button = gen("button");
-    button.textContent = "Add to Cart";
-    button.type = "button";
-    button.id = "add-cart";
-    // button.addEventListener("click", addToCart); // TODO
-    return button;
   }
 
   function createStar(rating) {
@@ -216,6 +217,16 @@
     return block;
   }
 
+  function createButton(course) {
+    let button = gen("button");
+    button.textContent = "Add to Cart";
+    button.type = "button";
+    button.id = "add-cart";
+    button.dataset.course = course;
+    button.addEventListener("click", addToCart);
+    return button;
+  }
+
   function fillColor() {
     let startTime = parseInt(id("time-slider1").value);
     let endTime = parseInt(id("time-slider2").value);
@@ -240,16 +251,12 @@
   }
 
   function timeStrToMinutes(string) {
-      console.log("string: " + string)
-    let [time, ampm] = string.trim().split(" ")[0];
+    let [time, ampm] = string.split(" ");
     let [hour, minute] = time.split(":");
-      console.log("- time: " + time);
-      console.log("- ampm: " + ampm)
-      console.log("- hour: " + hour)
-      console.log("- minute: " + minute)
+    hour = Number(hour)
+    minute = Number(minute)
     if (ampm === "PM" && hour !== 12) { hour += 12; }
     if (ampm === "AM" && hour === 12) { hour = 0; }
-      console.log("- hour after: " + hour);
     return hour * 60 + minute;
   }
 })();
