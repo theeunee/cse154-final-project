@@ -229,7 +229,6 @@ app.post("/lurika/user", async function(req,res) {
 app.post("/lurika/register", async function(req,res) {
 	let cart = req.body.register;
 	let drop = req.body.drop;
-	let username = req.cookies.username;
 
 	try {
 		if (!login) {
