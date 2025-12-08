@@ -15,17 +15,16 @@ the plain text message: `An error occurred on the server. Try again later.`
 
 **Returned Data Formate:** JSON
 
-**Descrition 1:** If the `search` parameter is not included in the request, returns all the courses
-in ascending order of `course_num`. Each course contains the following information:
-- `course_num`, `course_name`, `credit`, `location` and `time` from the `Courses` table
+**Descrition 1:** If the `search` parameter is not included in the request, returns all the courses in ascending order of `course_num` (course number). Each course contains the following information:
+- `course_num` as course number, `course_name` as course name, `credit`, `location` and `time` from the `Courses` table
 - `weekday` from the `Weekday` table
 - `prerequisite` from the `Prerequisite` table
 - `general` from the `GeneralEducation` table
-- `rating` calculated from the Ratings table
+- `rating` overall rating calculated from the Ratings table
 
 **Example Request 1:** `/lurika/courses`
 
-**Example Output 1:** (abbreviated)
+**Example Output 1:**
 ```json
 {
   "courses": [
@@ -56,9 +55,8 @@ in ascending order of `course_num`. Each course contains the following informati
 }
 ```
 
-**Description 2:** If the `search` parameter is included in the request, returns all the courses
-matching the term passed in the `search` query parameter in the same format above. A "match" would
-be any course that has the search term in any position of either `course_num` or `course_name`
+**Description 2:** If the `search` parameter is included in the request, returns all the courses matching the term passed in the `search` query parameter in the same format above. A "match" would
+be any course that has the search term in any position of either `course_num` or `course_name`. It will return [null] if no prerequisite exists.
 
 **Example Request 2:** /lurika/courses?search=intro
 
@@ -72,8 +70,8 @@ be any course that has the search term in any position of either `course_num` or
       "credit": 5,
       "location": "GUG 220",
       "time": "11:30~12:20",
-      "weekday": ["MON","TUE","WED","THU","FRI"],
-      "prerequisite": ["BIOL 200"],
+      "weekday": ["Mon","Tue","Wed","Thu","Fri"],
+      "prerequisite": [null],
       "general": ["Nsc"],
       "rating": 3.2
     },
@@ -94,9 +92,7 @@ be any course that has the search term in any position of either `course_num` or
 ```
 
 **Error Handling:**
-If the class does not exist, the server responds with 400 error code
-with the following message: `No such class exists.`
-
+If the class does not exist, the server responds with 400 error code with the following message: `No Course Found!`. For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
 
 
 ## Endpoint 2: Course Detail
@@ -311,6 +307,16 @@ If any of the body parameters are missing, the server responds with 400 error co
       "course": "MATH 124",
       "status": "Failed",
       "reason": "Time conflict with CSE 154"
+    },
+    {
+      "course": "CSE 484",
+      "status": "Failed",
+      "reason": "Missing prerequisites: CSE 154"
+    },
+    {
+      "course": "CSE 122",
+      "status": "Failed",
+      "reason": "Already registered CSE 122"
     }
   ]
 }

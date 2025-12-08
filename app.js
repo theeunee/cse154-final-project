@@ -112,7 +112,6 @@ app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
 
-//TODO change APIDOC based on this app.js
 //TODO searbar placholder example change client side
 // THIS ONE
 app.get("/lurika/courses", async function(req,res) {
