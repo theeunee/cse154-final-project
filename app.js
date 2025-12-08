@@ -107,6 +107,8 @@ const SQL = {
   INSERT_REGISTRATION: "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)"
 };
 
+let login = false;
+
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(multer().none());
@@ -206,6 +208,7 @@ app.post("/lurika/user", async function(req,res) {
 				res.status(400).type("text").send("Incorrect password.");
 			} else {
 				delete userInfo.password;
+        login = true;
 				let parsedUserInfo = parseUserInfo(userInfo);
 				if (save) {
 					res.cookie("username", username, { expires: new Date("December 31, 9999") });
@@ -229,7 +232,7 @@ app.post("/lurika/register", async function(req,res) {
 	let username = req.cookies.username;
 
 	try {
-		if (!username) {
+		if (!login) {
    		res.status(400).type("text").send("You must be logged in to register.");
   	} else if (cart.length === 0 && drop.length === 0) {
 			res.status(400).type("text").send("No changes made.");
