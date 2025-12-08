@@ -93,7 +93,11 @@ h1 {
   text-align: center;
   margin: 15px;
   margin-left: 0px;
-  font-size: 20px;
+  font-size: 17px;
+}
+
+.course-block p {
+  font-size: 15px;
 }
 
 .course-block:hover {
@@ -253,7 +257,7 @@ main {
 #star-outer {
   position: relative;
   display: inline-block;
-  font-size: 25px;
+  font-size: 20px;
 }
 
 #star-outer::before {
@@ -284,6 +288,7 @@ main {
   position: absolute;
   right: 10px;
   bottom: 20px;
+  z-index: 1;
 }
 
 .list-view .course-block {

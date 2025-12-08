@@ -14,6 +14,7 @@
   window.addEventListener("load", init);
 
   function init() {
+    id("cart-btn").addEventListener("click", showCart);
     getRequest(COURSE_INFO_URL + "/" + COURSE)
       .then(result => {
         showCourseDetail(result.information);
@@ -24,6 +25,11 @@
         console.error(err)
         // window.open("not-found.html", "_self");
       })
+  }
+
+  function showCart() {
+    id("cart").classList.toggle("open");
+    qs("main").classList.toggle("shifted");
   }
 
   function showCourseDetail(info) {
