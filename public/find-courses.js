@@ -22,19 +22,25 @@
       }
     });
     qsa("#general-education button").forEach(button => {
-      button.addEventListener("click", filterCourses);
       button.addEventListener("click", function() {
         this.classList.toggle("clicked");
+        applyFilters();
       });
     });
     qsa("#weekday button").forEach(button => {
-      button.addEventListener("click", filterCourses);
       button.addEventListener("click", function () {
         this.classList.toggle("clicked");
+        applyFilters();
       });
     });
-    id("time-slider1").addEventListener("input", slide);
-    id("time-slider2").addEventListener("input", slide);
+    id("time-slider1").addEventListener("input", function() {
+      slide();
+      applyFilters();
+    });
+    id("time-slider2").addEventListener("input", function() {
+      slide();
+      applyFilters();
+    });
     fillColor();
   }
 
@@ -45,16 +51,50 @@
       ? CLASS_INFO_URL
       : CLASS_INFO_URL + "?search=" + search;
     getRequest(url)
-      .then(data => displayCourses(data.courses));
+      .then(data => {
+        displayCourses(data.courses);
+      });
   }
 
-  function filterCourses() {
-    let key = this.textContent;
+  function applyFilters() {
+    let genEdSelected = [];
+    let weekdaySelected = [];
+    let startTime = parseInt(id("time-slider1").value);
+    let endTime = parseInt(id("time-slider2").value);
+
+    qsa("#general-education .clicked").forEach(button => {
+      genEdSelected.push(button.textContent.trim());
+    })
+    qsa("#weekday .clicked").forEach(button => {
+      weekdaySelected.push(button.textContent.trim());
+    })
+
+    console.log("genEdSelected: " + genEdSelected)
+    console.log("weekdaySelected: " + weekdaySelected)
+    console.log("startTime: " + startTime)
+    console.log("endTime: " + endTime)
+
     qsa(".course-block").forEach(course => {
-      if (!course.classList.contains(key)) {
-        course.classList.add("hidden");
-      } else {
+      let matchesGenEd =
+        genEdSelected.length === 0 ||
+        genEdSelected.some(key => course.classList.contains(key));
+      let matchesWeekday =
+        weekdaySelected.length === 0 ||
+        weekdaySelected.some(key => course.classList.contains(key));
+
+      let courseStart = Number(course.dataset.startMinutes);
+      let courseEnd = Number(course.dataset.endMinutes);
+      let matchesTime = courseEnd >= startTime && courseStart <= endTime;
+        console.log("Does " + course.id + " matchesGenEd: " + matchesGenEd)
+        console.log("Does " + course.id + " matchesWeekday: " + matchesWeekday)
+        console.log("Does " + course.id + " matchesTime: " + matchesTime)
+        console.log(course.id + " courseStart: " + courseStart)
+        console.log(course.id + " courseEnd: " + courseEnd)
+
+      if (matchesGenEd && matchesWeekday && matchesTime ) {
         course.classList.remove("hidden");
+      } else {
+        course.classList.add("hidden");
       }
     });
   }
@@ -71,21 +111,7 @@
         id("time-slider2").value = endTime;
       }
     }
-    filterByTime(startTime, endTime);
     fillColor();
-  }
-
-  function filterByTime(startTime, endTime) {
-    qsa(".course-block").forEach(course => {
-      let courseStart = Number(course.dataset.startMinutes);
-      let courseEnd = Number(course.dataset.endMinutes);
-      let overlaps = courseEnd >= startTime && courseStart <= endTime
-      if (!overlaps) {
-        course.classList.add("hidden");
-      } else {
-        course.classList.remove("hidden");
-      }
-    });
   }
 
   function displayCourses(courses) {
@@ -125,6 +151,11 @@
     let endMinutes = timeStrToMinutes(endTime);
     block.dataset.startMinutes = startMinutes;
     block.dataset.endMinutes = endMinutes;
+      console.log(data.number + " startTime: " + startTime)
+      console.log(data.number + " endTime: " + endTime)
+      console.log(data.number + " startMinutes: " + startMinutes)
+      console.log(data.number + " endMinutes: " + endMinutes)
+      console.log("===============================")
     data.general.forEach(general => { block.classList.add(general) });
     data.weekday.forEach(weekday => { block.classList.add(weekday) });
     block.id = data.number;
@@ -193,10 +224,16 @@
   }
 
   function timeStrToMinutes(string) {
+      console.log("string: " + string)
     let [time, ampm] = string.trim().split(" ")[0];
     let [hour, minute] = time.split(":");
+      console.log("- time: " + time);
+      console.log("- ampm: " + ampm)
+      console.log("- hour: " + hour)
+      console.log("- minute: " + minute)
     if (ampm === "PM" && hour !== 12) { hour += 12; }
     if (ampm === "AM" && hour === 12) { hour = 0; }
+      console.log("- hour after: " + hour);
     return hour * 60 + minute;
   }
 })();
