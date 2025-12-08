@@ -229,7 +229,7 @@ input[type="range"]::-webkit-slider-thumb {
 
 #cart-btn {
   position: fixed;
-  right: 10px;
+  right: 15px;
   top: 210px;
   height: 40px;
   cursor: pointer;
@@ -239,13 +239,6 @@ input[type="range"]::-webkit-slider-thumb {
 #cart {
   top: 201px;
   height: calc(100vh - 201px);
-}
-
-#cart h2 {
-  margin-left: 20px;
-  margin-top: 20px;
-  font-size: 18px;
-  margin-bottom: 0px;
 }
 
 main {

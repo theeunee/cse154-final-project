@@ -6,6 +6,27 @@
   It enables us to display the courses we have taken in a block style.
 */
 
+main {
+  padding-left: 30px;
+  padding-right: 30px;
+  position: relative;
+}
+
+#cart-btn {
+  position: fixed;
+  right: 15px;
+  top: 65px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#cart {
+  top: 57px;
+  height: calc(100vh - 57px);
+  z-index: 1;
+}
+
 .arrow {
   border: solid gray;
   border-width: 0 6px 6px 0;

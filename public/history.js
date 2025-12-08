@@ -16,6 +16,12 @@
   function init() {
     id("left").addEventListener("click", left);
     id("right").addEventListener("click", right);
+    id("cart-btn").addEventListener("click", showCart);
+  }
+
+  function showCart() {
+    id("cart").classList.toggle("open");
+    qs("main").classList.toggle("shifted");
   }
 
   function left() {
