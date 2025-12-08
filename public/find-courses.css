@@ -68,6 +68,7 @@ h1 {
 }
 
 .course-block {
+  position: relative;
   border: 1px solid rgb(104, 104, 104);
   border-radius: 15%;
   padding: 15px;
@@ -284,4 +285,10 @@ main {
   margin-top: 50px;
   font-size: 20px;
   color: rgb(150, 150, 150);
+}
+
+#add-cart {
+  position: absolute;
+  right: 10px;
+  bottom: 20px;
 }
