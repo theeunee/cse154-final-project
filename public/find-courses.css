@@ -62,16 +62,16 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 150px;
+  margin-top: 160px;
   margin-left: 30px;
   margin-right: 30px;
 }
 
 .course-block {
   position: relative;
-  border: 1px solid rgb(104, 104, 104);
+  border: 1px solid rgb(176, 176, 176);
   border-radius: 15%;
-  padding: 15px;
+  padding: 20px;
   width: 280px;
   margin: 10px;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -253,7 +253,7 @@ main {
 #star-outer {
   position: relative;
   display: inline-block;
-  font-size: 30px;
+  font-size: 25px;
 }
 
 #star-outer::before {
@@ -285,3 +285,66 @@ main {
   right: 10px;
   bottom: 20px;
 }
+
+.list-view .course-block {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cac9c9;
+  border-radius: 8px;
+  background-color: #fefefe;
+  margin-left: 30px;
+}
+
+.list-view .course-block p {
+  font-size: 15px;
+}
+
+.list-view .course-block h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.list-view .course-block hr {
+  display: none;
+}
+
+.list-view .course-block p {
+  margin: 3px 0;
+}
+
+.list-view .course-block #add-cart {
+  margin-left: auto;
+  padding: 6px 13px;
+  border-radius: 6px;
+}
+
+.list-view #star-outer {
+  position: relative;
+  display: inline-block;
+  font-size: 15px;
+}
+
+.list-view #add-cart {
+  position: static;
+  margin-left: auto;
+  padding: 3px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 12px;
+}
+
+.layout-btn {
+  position: fixed;
+  width: 25px;
+  left: 10px;
+  top: 220px;
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+

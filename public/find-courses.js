@@ -17,6 +17,9 @@
     showCourses();
     id("search-button").addEventListener("click", showCourses);
     id("cart-btn").addEventListener("click", showCart);
+    qsa(".layout-btn").forEach(button => {
+      button.addEventListener("click", showLayout);
+    });
     id("search").addEventListener("keydown", function(event) {
       if (event.key === "Enter") {
         showCourses();
@@ -43,6 +46,13 @@
       applyFilters();
     });
     fillColor();
+  }
+
+  function showLayout() {
+    id("courses-container").classList.toggle("list-view");
+    qsa(".layout-btn").forEach(btn => {
+      btn.classList.toggle("hidden");
+    });
   }
 
   function showCart() {
