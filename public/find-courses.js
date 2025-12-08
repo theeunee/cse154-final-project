@@ -36,6 +36,10 @@
         applyFilters();
       });
     });
+    qsa("#time-slider input").forEach(slider => slider.addEventListener("input", () => {
+      slide();
+      applyFilters();
+    }));
   }
 
   function showLayout() {
@@ -59,20 +63,9 @@
     getRequest(url)
       .then(data => {
         displayCourses(data.courses);
-        initializeAfter();
+        setCart();
       });
-  }
-
-  function initializeAfter() {
-    let cartItems = JSON.parse(localStorage.getItem("cart"));
-    if (cartItems) {
-      cartItems.forEach(item => displayNewItem(item));
     }
-    qsa("#time-slider input").forEach(slider => slider.addEventListener("input", () => {
-      slide();
-      applyFilters();
-    }));
-  }
 
   function applyFilters() {
     let genEdSelected = [];
@@ -138,10 +131,8 @@
     block.appendChild(stars);
     block.appendChild(button);
 
-    block.addEventListener("click", () => {
-      console.log(block) // correct DOM
-      console.log(this) //undefined
-      localStorage.setItem("courseName", this.dataset.course);
+    block.addEventListener("click", function() {
+      localStorage.setItem("courseName", this.id);
       window.open("course-detail.html", "_blank");
     });
     return block;

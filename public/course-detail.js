@@ -16,11 +16,13 @@
   function init() {
     getRequest(COURSE_INFO_URL + "/" + COURSE)
       .then(result => {
-        showCourseDetail(result.general_information);
-        showRatingDetail(result.average_rating);
+        showCourseDetail(result.information);
+        showRatingDetail(result.rating);
+        setCart();
       })
-      .catch(() => {
-        window.open("not-found.html", "_self");
+      .catch(err => {
+        console.error(err)
+        // window.open("not-found.html", "_self");
       })
   }
 
@@ -38,7 +40,8 @@
   function showRatingDetail(result) {
     if (result === null) {
       id("ratings-overview").innerHTML = "";
-      let message = gen("h2").textContent = "No ratings yet.";
+      let message = gen("h2");
+      message.textContent = "No ratings yet.";
       message.id = "no-ratings";
       id("ratings-overview").appendChild(message);
     } else {
@@ -53,7 +56,7 @@
 
   function showRatings(result, field) {
     let percent = result[field]/5 * 100;
-    qs("." + field + ".percentage").textContent = percent + "%";
+    qs("." + field + ".percentage").textContent = Math.round(percent * 10) / 10 + "%";
     qs("." + field + ".donut-ring").style.setProperty("--percent", percent);
   }
 

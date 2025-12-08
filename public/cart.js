@@ -1,35 +1,47 @@
 "use strict";
 (function() {
   const CROSS = "images/delete-button-in-cart.svg";
+  window.setCart = setCart;
   window.addToCart = addToCart;
   window.displayNewItem = displayNewItem;
+
+  function setCart() {
+    console.log("Hello!")
+    let cartItems = JSON.parse(localStorage.getItem("cart"));
+    if (cartItems) {
+      cartItems.forEach(item => displayNewItem(item));
+    }
+  }
 
   function addToCart() {
     let course = this.dataset.course;
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    if (!cartItems.includes(course)) {
-      cartItems.push(course);
+    let alreadyInCart = cartItems.some(item => item.number === course)
+    if (!alreadyInCart) {
+      let courseBlock = id(course);
+      let item = {
+        number: course,
+        credit: courseBlock.querySelector(".credit").textContent.trim(),
+        name: courseBlock.querySelector(".course-name").textContent.trim(),
+        time: courseBlock.querySelector(".time").textContent.trim()
+      };
+      cartItems.push(item);
       localStorage.setItem("cart", JSON.stringify(cartItems));
-      displayNewItem(course);
+      displayNewItem(item);
+    } else {
+      id("cart-container").innerHTML = "";
     }
   }
 
-  function displayNewItem(course) {
+  function displayNewItem(item) {
     let newItemBlock = gen("article");
     newItemBlock.classList.add("cart-block");
-    newItemBlock.dataset.course = course;
-
-    let courseBlock = id(course);
-    let courseTitle = course + courseBlock.querySelector(".credit").textContent;
-    let courseName = courseBlock.querySelector(".course-name").textContent;
-    let courseTime = courseBlock.querySelector(".time").textContent;
-
     let title = gen("p");
     let name = gen("p");
     let time = gen("p");
-    title.textContent = courseTitle;
-    name.textContent = courseName;
-    time.textContent = courseTime;
+    title.textContent = item.number + " " + item.credit;
+    name.textContent = item.name;
+    time.textContent = item.time;
 
     let cross = gen("img");
     cross.src = CROSS;
@@ -51,5 +63,4 @@
     localStorage.setItem("cart", JSON.stringify(cartItems));
     this.parentElement.remove();
   }
-
 })();
