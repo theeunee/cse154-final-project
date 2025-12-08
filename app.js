@@ -128,12 +128,12 @@ app.get("/lurika/courses", async function(req,res) {
 	try {
 		let db = await getDBConnection();
 		let courses = await db.all(baseQuery, variables);
-		let parsedCourses = courses.map(course => parseCourses(course));
 		await db.close();
-		if (!parsedCourses || parsedCourses.length === 0) {
+		if (!courses || courses.length === 0) {
 			res.status(400).type("text").send("No Course Found!");
 			// ERROR: It's not returning an error even though no course is found.
 		} else {
+			let parsedCourses = courses.map(course => parseCourses(course));
 			res.type("json").send({ "courses": parsedCourses });
 		}
 	} catch(err) {
