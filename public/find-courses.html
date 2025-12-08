@@ -11,6 +11,7 @@
     <title>Find Courses</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="find-courses.css">
+    <link rel="stylesheet" href="toggle-cart.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <script src="index.js"></script>
     <script src="user.js"></script>
@@ -22,16 +23,15 @@
         <a id="home" href="home.html">Home</a>
         <span id="username">Account</span>
         <img src="images/login-white.png" alt="logout" id="logout">
-        <img src="images/cart-btn.png" alt="cart button" id="cart-btn">
       </nav>
     </header>
     <main>
       <!-- <img src="images/sidebar.png" alt="sidebar" id="sidebar"> -->
-      <button id="cart-but"></button>
+      <img src="images/cart-btn.png" alt="cart button" id="cart-btn">
       <section id="search-bar">
         <h1>Find Courses</h1>
         <section id="search-bar-set">
-          <input type="search" id="search" placeholder="Search with course name, instructor's name">
+          <input type="search" id="search" placeholder="Search using a course code or a keyword (e.g., CSE, programming).">
           <img src="images/search.png" alt="search" id="search-button">
         </section>
           <article id="advanced-search">
@@ -95,6 +95,50 @@
 
       <section id="cart">
         <h2>Cart</h2>
+        <section>
+          <article>
+            <!-- info here
+            Do you think we need more?
+            1) course number (credit)
+            2) course name
+            3) time
+            -->
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+          <article>
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+          <article>
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+          <article>
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+          <article>
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+          <article>
+            <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
+            <p><span>CSE154</span>(<span>5</span>)</p>
+            <p>Web programming</p>
+            <p>M, Tu 11:30 AM - 12:30 PM</p>
+          </article>
+        </section>
         <img src="images/right.png" alt="right arrow" id="cart-arrow">
       </section>
       <div id="loader" class="hidden"></div>
@@ -105,7 +149,10 @@
       <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
       <a href="https://www.flaticon.com/free-icons/search-bar" title="search bar icons">Search bar icons created by Tanah Basah - Flaticon</a>
       <a href="https://www.hiclipart.com/free-transparent-background-png-clipart-isvkp/download" title="cart icon">cart icons from HiClip❤︎rt</a>
+      <a href="https://www.svgrepo.com/svg/109643/delete-button" title="delete button">delete icon from SVG Repo</a>
 
     </footer>
   </body>
 </html>
+
+https://www.svgrepo.com/svg/109643/delete-button
