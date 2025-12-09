@@ -11,7 +11,7 @@
       cartItems.forEach(item => displayNewItem(item));
     }
     id("cart-arrow").addEventListener("click", () => {
-      window.open("registraion.html", "_blank");
+      window.open("registration.html", "_blank");
     });
   }
 
@@ -38,6 +38,9 @@
   function displayNewItem(item) {
     let newItemBlock = gen("article");
     newItemBlock.classList.add("cart-block");
+    console.log(item)
+    newItemBlock.dataset.course = item.number;
+
     let title = gen("p");
     let name = gen("p");
     let time = gen("p");
@@ -60,9 +63,13 @@
 
   function removeFromCart() {
     let course = this.parentElement.dataset.course;
+      console.log(course)
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems = cartItems.filter(item => item !== course);
+      console.log(cartItems)
+    cartItems = cartItems.filter(item => item.number !== course);
+      console.log(cartItems)
     localStorage.setItem("cart", JSON.stringify(cartItems));
+      console.log(localStorage.getItem("cart"))
     this.parentElement.remove();
   }
 })();

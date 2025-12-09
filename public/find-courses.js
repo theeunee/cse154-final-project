@@ -122,19 +122,21 @@
 
   function createCourseBlock(data) {
     let block = gen("article");
-    block.classList.add("course-block");
-
-    appendCourseContent(block, data);
     addCourseMetadata(block, data);
-    let stars = createStar(data.rating);
-    let button = createButton(data.number);
-    block.appendChild(stars);
-    block.appendChild(button);
 
-    block.addEventListener("click", function() {
+    let section = gen("section");
+    appendCourseContent(section, data);
+    let stars = createStar(data.rating);
+    section.appendChild(stars);
+    section.classList.add("click-to-detail");
+    section.addEventListener("click", function() {
       localStorage.setItem("courseName", this.id);
       window.open("course-detail.html", "_blank");
     });
+    block.appendChild(section);
+
+    let button = createButton(data.number);
+    block.appendChild(button);
     return block;
   }
 
@@ -180,6 +182,7 @@
     block.dataset.endMinutes = endMinutes;
     data.general.forEach(general => { block.classList.add(general) });
     data.weekday.forEach(weekday => { block.classList.add(weekday) });
+    block.classList.add("course-block");
     block.id = data.number;
     return block;
   }
