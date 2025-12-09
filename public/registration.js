@@ -6,27 +6,147 @@
  */
 "use strict";
 (function() {
+  const TRASH_IMG = "images/trash-can.png";
+  let wishToRegister = new Set();
+  let wishToDrop = new Set();
+  let registrered = new Set();
+
   window.addEventListener("load", init);
 
   /**
    * Setup the login button on initial page load
    */
   function init() {
-    id("register-btn").addEventListener("click", warn);
+    initialize();
+    qsa(".register").forEach(checkbox => checkbox.addEventListener("click", toRegister));
+    qsa(".drop").forEach(checkbox => checkbox.addEventListener("click", toDrop));
+    qsa(".delete").forEach(checkbox => checkbox.addEventListener("click", deleteCartItem));
+
+    id("register-btn").addEventListener("click", attemptRegister);
     id("confirm").addEventListener("click", confirm);
-    id("decline").addEventListener("click", () => {
-      id("warning").classList.add("hidden");
+    id("decline").addEventListener("click", reset);
+    id("go-back").addEventListener("click", () => {
+      id("no-change").classList.add("hidden");
     });
+
     id("to-schedule-builder").addEventListener("click", moveToScheduleBiulder);
     id("to-cart").addEventListener("click", moveToCart);
-    let trashcan = qsa(".delete");
-    for (let i = 0; i < trashcan.length; i++) {
-      trashcan[i].addEventListener("click", removeCart)
+  }
+
+  function initialize() {
+    let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
+    cartItems.forEach(item => {
+      let row = createRow(item);
+      row.dataset.course = item.number;
+      id("cart-table").appendChild(row);
+    })
+  }
+
+  function toRegister() {
+    this.classList.toggle("selected");
+    let course = this.parentElement.parentElement.dataset.course;
+    if (this.classList.contains("selected")) {
+      wishToRegister.add(course);
+    } else {
+      wishToRegister.delete(course);
     }
-    let drop = qsa(".drop");
-    for (let i = 0; i < drop.length; i++) {
-      drop[i].addEventListener("click", dropCourse)
+  }
+
+  function toDrop() {
+    this.classList.toggle("selected");
+    let course = this.parentElement.parentElement.dataset.course;
+    if (this.classList.contains("selected")) {
+      wishToDrop.add(course);
+    } else {
+      wishToDrop.delete(course);
     }
+  }
+
+  function deleteCartItem() {
+    let course = this.parentElement.parentElement.dataset.course;
+    removeFromCart(course);
+    // remove from display
+  }
+
+  function attemptRegister() {
+    if (wishToRegister.size !== 0 || wishToDrop.size !== 0) {
+      warn();
+    } else {
+      id("no-change").classList.remove("hidden");
+    }
+  }
+
+  function warn() {
+    if (wishToRegister.size === 0) {
+      id("register-section").classList.add("hidden");
+    } else {
+      wishToRegister.forEach(register => {
+        let item = gen("ul");
+        item.textContent = register;
+        id("register-list").appendChild(item);
+      })
+    }
+    if (wishToDrop.size === 0) {
+      id("drop-section").classList.add("hidden");
+    } else {
+      wishToDrop.forEach(drop => {
+        let item = gen("ul");
+        item.textContent = drop;
+        id("drop-list").appendChild(item);
+      })
+    }
+    id("warning").classList.remove("hidden");
+  }
+
+  function confirm() {
+    // TODO
+    reset();
+    id("cart-table").innerHTML = "";
+    setTimeout(() => {
+      id("success").classList.add("hidden");
+    }, 2000);
+  }
+
+  function reset() {
+    id("register-list").innerHTML = "";
+    id("drop-list").innerHTML = "";
+    id("warning").classList.add("hidden");
+  }
+
+  function createRow(data) {
+    let row = gen("tr");
+    let checkboxRow = gen("td")
+    let checkbox = gen("input")
+    checkbox.type = "checkbox";
+    checkbox.name = "select";
+    checkbox.classList.add("register");
+    checkboxRow.appendChild(checkbox);
+
+    let name = gen("td");
+    name.textContent = data.number;
+    let location = gen("td");
+    location.textContent = data.location;
+    let time = gen("td");
+    time.textContent = data.time;
+    let weekday = gen("td");
+    weekday.textContent = data.weekday;
+    let credit = gen("td");
+    credit.textContent = data.credit;
+
+    let trashRow = gen("td");
+    let trash = gen("img");
+    trash.src = TRASH_IMG;
+    trash.classList.add("delete");
+    trashRow.appendChild(trash);
+
+    row.appendChild(checkboxRow);
+    row.appendChild(name);
+    row.appendChild(location);
+    row.appendChild(time);
+    row.appendChild(weekday);
+    row.appendChild(credit);
+    row.appendChild(trashRow);
+    return row;
   }
 
   function moveToCart() {
@@ -41,42 +161,6 @@
     id("to-schedule-builder").classList.add("hidden");
     id("to-cart").classList.remove("hidden");
     id("register-btn").classList.add("hidden");
-  }
-
-  //localStorage
-  function removeCart() {
-    localStorage.removeItem()
-  }
-
-  //TODO need a post API
-  function dropCourse(evt) {
-    evt.currentTarget.classList.toggle("clicked");
-  }
-
-  function warn() {
-    id("warning").classList.remove("hidden");
-  }
-
-  function confirm() {
-    id("register-btn").removeEventListener("click", warn);
-    resetCart()
-  }
-
-  function resetCart() {
-    let inCart = qsa("#cart table tbody tr");
-
-    for (let i = 0; i < inCart.length; i++) {
-      if(!inCart[i].classList.contains("column")) {
-        inCart[i].remove();
-      }
-    }
-
-    id("warning").classList.add("hidden");
-    id("success").classList.remove("hidden");
-
-    setTimeout(() => {
-      id("success").classList.add("hidden");
-    }, 2000);
   }
 })();
 //TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses

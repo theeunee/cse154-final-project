@@ -16,13 +16,13 @@
     <script src="index.js"></script>
     <script src="user.js"></script>
     <script src="cart.js"></script>
+    <script src="registration.js"></script>
   </head>
   <body>
     <header>
       <nav id="nav-bar">
         <a id="home" href="home.html">Home</a>
         <span id="username">Account</span>
-        <!-- TODO: Account will change to username when logged in -->
         <img src="images/login-white.png" alt="logout" id="logout">
       </nav>
     </header>
@@ -41,40 +41,25 @@
             <table>
               <tbody>
                 <tr class="column">
+                  <th scope="col"></th>
                   <th scope="col">Course</th>
                   <th scope="col">Location</th>
-                  <th scope="col">Professor</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Weekday</th>
                   <th scope="col">Credit</th>
                   <th scope="col"></th>
                 </tr>
-                <tr id="cse154">
-                  <td scope="row">CSE 154 </td>
-                  <td>LOW 115</td>
-                  <td>Albert Einstein</td>
-                  <td>5</td>
-                  <td><img src="images/trash-can.png" class="delete"></td>
-                </tr>
-                <tr>
-                  <td scope="row">CSE 414 </td>
-                  <td>BAG 218</td>
-                  <td>Tal Wolman</td>
-                  <td>3</td>
-                  <td><img src="images/trash-can.png" class="delete"></td>
-                </tr>
-                <tr>
-                  <td scope="row">Class 3</td>
-                  <td>MEB 321</td>
-                  <td>TBA</td>
-                  <td>4</td>
-                  <td><img src="images/trash-can.png" class="delete"></td>
-                </tr>
-                <tr>
-                  <td scope="row">Class 4</td>
-                  <td>HSI I331</td>
-                  <td>Rasmus Makiniemi</td>
-                  <td>1</td>
-                  <td><img src="images/trash-can.png" class="delete"></td>
-                </tr>
+                <div id="cart-table">
+                  <!-- <tr data-course="cse154">
+                    <td><input type="checkbox" name="select" class="register"></td>
+                    <td scope="row">CSE 154 </td>
+                    <td>LOW 115</td>
+                    <td>11:00 AM - 12:20 PM</td>
+                    <td>Mon, Tue</td>
+                    <td>5</td>
+                    <td><img src="images/trash-can.png" class="delete"></td>
+                  </tr> -->
+                </div>
               </tbody>
             </table>
           </section>
@@ -85,38 +70,21 @@
                 <tr class="column">
                   <th scope="col">Course</th>
                   <th scope="col">Location</th>
-                  <th scope="col">Professor</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Weekday</th>
                   <th scope="col">Credit</th>
                   <th scope="col"></th>
                 </tr>
-                <tr>
-                  <td scope="row">CSE 154 </td>
-                  <td>LOW 115</td>
-                  <td>Albert Einstein</td>
-                  <td>5</td>
-                  <td><img src="images/drop.png" class="drop"></td>
-                </tr>
-                <tr>
-                  <td scope="row">CSE 414 </td>
-                  <td>BAG 218</td>
-                  <td>Tal Wolman</td>
-                  <td>3</td>
-                  <td><img src="images/drop.png" class="drop"></td>
-                </tr>
-                <tr>
-                  <td scope="row">Class 3</td>
-                  <td>MEB 321</td>
-                  <td>TBA</td>
-                  <td>4</td>
-                  <td><img src="images/drop.png" class="drop"></td>
-                </tr>
-                <tr>
-                  <td scope="row">Class 4</td>
-                  <td>HSI I331</td>
-                  <td>Rasmus Makiniemi</td>
-                  <td>1</td>
-                  <td><img src="images/drop.png" class="drop"></td>
-                </tr>
+                <div id="registered-table">
+                  <tr data-course="CSE 416">
+                    <td scope="row">CSE 416</td>
+                    <td>LOW 115</td>
+                    <td>11:00 AM - 12:20 PM</td>
+                    <td>Mon, Tue</td>
+                    <td>5</td>
+                    <td><img src="images/drop.png" class="drop"></td>
+                  </tr>
+                </div>
               </tbody>
               <tfoot>
                 <tr>
@@ -194,20 +162,24 @@
         </div>
       </div>
 
+      <section id="no-change" class="hidden">
+        <h1>NO CLASSES TO MAKE CHANGE</h1>
+        <p>You didn't select any classes to register or drop.</p>
+        <button id="go-back">Go Back</button>
+      </section>
+
       <section id="warning" class="hidden">
         <h1>WARNING</h1>
-        <p>Are you sure to register the following courses?</p>
-        <li>
-          <ul>Class 1</ul>
-          <ul>Class 2</ul>
-          <ul>Class 3</ul>
-          <ul>Class 4</ul>
-        </li>
-        <p>Are you sure to drop following courses?</p>
-        <li>
-          <ul>Class 1</ul>
-          <ul>Class 2</ul>
-        </li>
+        <section id="register-section">
+          <p>Are you sure to register the following courses?</p>
+          <li id="register-list">
+          </li>
+        </section>
+        <section id="drop-section">
+          <p>Are you sure to drop following courses?</p>
+          <li id="drop-list">
+          </li>
+        </section>
         <button id="decline">Decline</button>
         <button id="confirm">Confirm</button>
       </section>

@@ -144,11 +144,11 @@
     let title = gen("h2");
     title.textContent = data.number + " ";
     let name = gen("span");
+    name.classList.add("course-name")
     name.textContent = data.name;
     let credit = gen("span");
-    credit.textContent = " (" + data.credit + ")";
-    name.classList.add("course-name")
     credit.classList.add("credit")
+    credit.textContent = " (" + data.credit + ")";
     title.appendChild(name);
     title.appendChild(credit);
 
@@ -158,11 +158,18 @@
 
     let timeLocation = gen("p");
     timeLocation.textContent = "Time & Location: ";
+    let weekday = gen("span");
+    weekday.classList.add("weekday")
+    weekday.textContent = data.weekday.join(", ");
     let time = gen("span");
     time.classList.add("time")
-    time.textContent = data.weekday.join(", ") + " " + data.time;
+    time.textContent = " " + data.time;
+    let location = gen("span");
+    location.classList.add("location")
+    location.textContent = " [" + data.location + "]";
+    timeLocation.appendChild(weekday);
     timeLocation.appendChild(time);
-    timeLocation.append(" [" + data.location + "]");
+    timeLocation.appendChild(location);
 
     let genEdu = gen("p");
     genEdu.textContent = ("General Education: " + data.general) ? data.general.join(", ") : "None";

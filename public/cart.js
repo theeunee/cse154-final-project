@@ -3,7 +3,7 @@
   const CROSS = "images/delete-button-in-cart.svg";
   window.setCart = setCart;
   window.addToCart = addToCart;
-  window.displayNewItem = displayNewItem;
+  window.removeFromCart = removeFromCart;
 
   function setCart() {
     let cartItems = JSON.parse(localStorage.getItem("cart"));
@@ -25,7 +25,9 @@
         number: course,
         credit: courseBlock.querySelector(".credit").textContent.trim(),
         name: courseBlock.querySelector(".course-name").textContent.trim(),
-        time: courseBlock.querySelector(".time").textContent.trim()
+        weekday: courseBlock.querySelector(".weekday").textContent.trim(),
+        time: courseBlock.querySelector(".time").textContent.trim(),
+        location: courseBlock.querySelector(".location").textContent.trim()
       };
       cartItems.push(item);
       localStorage.setItem("cart", JSON.stringify(cartItems));
@@ -33,6 +35,12 @@
     } else {
       id("cart-container").innerHTML = "";
     }
+  }
+
+  function removeFromCart(course) {
+    let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
+    cartItems = cartItems.filter(item => item.number !== course);
+    localStorage.setItem("cart", JSON.stringify(cartItems));
   }
 
   function displayNewItem(item) {
@@ -45,26 +53,21 @@
     let time = gen("p");
     title.textContent = item.number + " " + item.credit;
     name.textContent = item.name;
-    time.textContent = item.time;
+    time.textContent = item.weekday + " " + item.time;
 
     let cross = gen("img");
     cross.src = CROSS;
     cross.alt = "delete button";
     cross.classList.add("del-btn");
-    cross.addEventListener("click", removeFromCart);
+    cross.addEventListener("click", () => {
+      removeFromCart(item.number);
+      newItemBlock.remove();
+    });
 
     newItemBlock.appendChild(cross);
     newItemBlock.appendChild(title);
     newItemBlock.appendChild(name);
     newItemBlock.appendChild(time);
     id("cart-container").appendChild(newItemBlock);
-  }
-
-  function removeFromCart() {
-    let course = this.parentElement.dataset.course;
-    let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems = cartItems.filter(item => item.number !== course);
-    localStorage.setItem("cart", JSON.stringify(cartItems));
-    this.parentElement.remove();
   }
 })();
