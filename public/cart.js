@@ -38,7 +38,6 @@
   function displayNewItem(item) {
     let newItemBlock = gen("article");
     newItemBlock.classList.add("cart-block");
-    console.log(item)
     newItemBlock.dataset.course = item.number;
 
     let title = gen("p");
@@ -63,13 +62,9 @@
 
   function removeFromCart() {
     let course = this.parentElement.dataset.course;
-      console.log(course)
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-      console.log(cartItems)
     cartItems = cartItems.filter(item => item.number !== course);
-      console.log(cartItems)
     localStorage.setItem("cart", JSON.stringify(cartItems));
-      console.log(localStorage.getItem("cart"))
     this.parentElement.remove();
   }
 })();

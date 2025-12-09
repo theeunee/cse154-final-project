@@ -12,16 +12,26 @@
   window.addEventListener("load", init);
 
   function init() {
+    id("login").addEventListener("click", signIn);
+    id("show-password").addEventListener("click", showPassword);
     if (getCookie("username")) {
       display();
     }
-    id("login").addEventListener("click", signIn);
   }
 
   function signIn(event) {
     event.preventDefault();
     let info = new FormData(id("login-form"));
     postRequest(API_URL, info).then(display);
+  }
+
+  function showPassword() {
+    let password = id("password")
+    if (password.type === "password") {
+      password.type = "text";
+    } else {
+      password.type = "password";
+    }
   }
 
   function display() {

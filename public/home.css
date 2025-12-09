@@ -136,6 +136,10 @@ main li a {
   display: none;
 }
 
+#login-page p {
+  margin: 10px 0 0;
+}
+
 footer {
   position: fixed;
   bottom: 0px;
