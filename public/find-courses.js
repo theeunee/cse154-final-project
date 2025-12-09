@@ -89,7 +89,7 @@
 
       let courseStart = Number(course.dataset.startMinutes);
       let courseEnd = Number(course.dataset.endMinutes);
-      let matchesTime = courseEnd >= startTime && courseStart <= endTime;
+      let matchesTime = courseStart >= startTime && courseEnd <= endTime;
       if (matchesGenEd && matchesWeekday && matchesTime ) {
         course.classList.remove("hidden");
       } else {
