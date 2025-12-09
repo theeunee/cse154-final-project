@@ -6,11 +6,13 @@
   window.displayNewItem = displayNewItem;
 
   function setCart() {
-    console.log("Hello!")
     let cartItems = JSON.parse(localStorage.getItem("cart"));
     if (cartItems) {
       cartItems.forEach(item => displayNewItem(item));
     }
+    id("cart-arrow").addEventListener("click", () => {
+      window.open("registraion.html", "_blank");
+    });
   }
 
   function addToCart() {

@@ -341,15 +341,15 @@ main {
   font-size: 12px;
 }
 
+.list-view .course-block.hidden {
+  display: none;
+}
+
 .layout-btn {
   position: fixed;
   width: 25px;
   left: 10px;
   top: 220px;
   z-index: 2;
-}
-
-.hidden {
-  display: none;
 }
 

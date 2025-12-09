@@ -10,9 +10,6 @@
   const START_YEAR = 24;
   const GRAD_YEAR = 28;
 
-  /**
-   * Setup the login button on initial page load
-   */
   function init() {
     id("left").addEventListener("click", left);
     id("right").addEventListener("click", right);
