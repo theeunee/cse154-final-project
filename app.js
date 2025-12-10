@@ -110,8 +110,6 @@ const SQL = {
   INSERT_REGISTRATION: "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)"
 };
 
-let login = false;
-
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(multer().none());
@@ -208,7 +206,6 @@ app.post("/lurika/user/login", async function(req,res) {
 				res.status(400).type("text").send("Incorrect password.");
 			} else {
 				delete userInfo.password;
-        login = true;
 				if (save) {
 					res.cookie("username", username, { expires: new Date("December 31, 9999") });
 				} else {
@@ -249,9 +246,9 @@ app.post("/lurika/user/course", async function(req,res) {
 app.post("/lurika/register", async function(req,res) {
 	let cart = req.body.register;
 	let drop = req.body.drop;
-
+  let username = req.cookies.username;
 	try {
-		if (!login) {
+		if (!username) {
    		res.status(400).type("text").send("You must be logged in to register.");
   	} else if (cart.length === 0 && drop.length === 0) {
 			res.status(400).type("text").send("No changes made.");
@@ -266,7 +263,9 @@ app.post("/lurika/register", async function(req,res) {
 				registerResults = await processRegistrations(db, username, cart);
 			}
 			await db.close();
-			res.type("json").send({ "results": [...dropResults, ...registerResults] });
+      let code = generateTransactionCode();
+			res.type("json")
+        .send({ "results": [...dropResults, ...registerResults], "transaction-code": code});
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
@@ -355,6 +354,15 @@ async function getTimeConflicts(db, course, mySchedule) {
     }
   }
   return conflicts;
+}
+
+function generateTransactionCode() {
+  let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 8; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
 }
 
 function parseCourses(course) {
