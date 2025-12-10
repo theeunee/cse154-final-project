@@ -17,6 +17,7 @@
     <script src="user.js"></script>
     <script src="cart.js"></script>
     <script src="registration.js"></script>
+    <script src="schedule-builder.js"></script>
   </head>
   <body>
     <header>
@@ -115,62 +116,52 @@
           <h1>Schedule Builder</h1>
           <div class="devide">
             <section id="schedule-builder">
-              <div id="schedule-timeline">
-                <ul>
-                  <li><span>08:00</span></li>
-                  <li><span></span></li>
-                  <li><span>09:00</span></li>
-                  <li><span></span></li>
-                  <li><span>10:00</span></li>
-                  <li><span></span></li>
-                  <li><span>11:00</span></li>
-                  <li><span></span></li>
-                  <li><span>12:00</span></li>
-                  <li><span></span></li>
-                  <li><span>13:00</span></li>
-                  <li><span></span></li>
-                  <li><span>14:00</span></li>
-                  <li><span></span></li>
-                  <li><span>15:00</span></li>
-                  <li><span></span></li>
-                  <li><span>16:00</span></li>
-                  <li><span></span></li>
-                  <li><span>17:00</span></li>
-                  <li><span></span></li>
-                  <li><span>18:00</span></li>
-                </ul>
+              <div class="schedule-header">
+                <div class="time-spacer"></div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+              </div>
+              <div id="schedule-container">
+                <div id="schedule-overlay"></div>
+                <div id="schedule-timeline">
+                  <ul>
+                    <li><span>08:00</span></li>
+                    <li><span></span></li>
+                    <li><span>09:00</span></li>
+                    <li><span></span></li>
+                    <li><span>10:00</span></li>
+                    <li><span></span></li>
+                    <li><span>11:00</span></li>
+                    <li><span></span></li>
+                    <li><span>12:00</span></li>
+                    <li><span></span></li>
+                    <li><span>13:00</span></li>
+                    <li><span></span></li>
+                    <li><span>14:00</span></li>
+                    <li><span></span></li>
+                    <li><span>15:00</span></li>
+                    <li><span></span></li>
+                    <li><span>16:00</span></li>
+                    <li><span></span></li>
+                    <li><span>17:00</span></li>
+                    <li><span></span></li>
+                    <li><span>18:00</span></li>
+                  </ul>
+              </div>
               </div>
             </section>
             <section id="courses">
               <section id="inCart">
                 <h2>Cart</h2>
                 <ul>
-                  <li>
-                    <input type="checkbox" id="cse-154">
-                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
-                  </li>
-                  <li>
-                    <input type="checkbox" id="cse-154">
-                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
-                  </li>
-                  <li>
-                    <input type="checkbox" id="cse-154">
-                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
-                  </li>
                 </ul>
               </section>
               <section id="inRegister">
                 <h2>Registered Courses</h2>
-                <ul>
-                  <li>
-                    <input type="checkbox" id="cse-154">
-                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
-                  </li>
-                  <li>
-                    <input type="checkbox" id="cse-154">
-                    <span>CSE154 &ensp; MWF 3:30 pm - 4:50 pm</span>
-                  </li>
-                </ul>
+
               </section>
             </section>
           </div>
@@ -187,10 +178,12 @@
       <section id="time-conflict" class="hidden">
         <h1>TIME CONFLICT</h1>
         <p>Following classes have time conflict. Please fix it.</p>
-        <li id="conflicting-classes">
-        </li>
+        <ul id="conflicting-classes">
+          <li>
+          </li>
+        </ul>
         <button class="go-back">Go Back</button>
-      <section>
+      </section>
 
       <section id="warning" class="hidden">
         <h1>WARNING</h1>
