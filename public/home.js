@@ -7,7 +7,7 @@
  */
 "use strict";
 (function (){
-  const API_URL = "/lurika/user";
+  const API_URL = "/lurika/user/login";
 
   window.addEventListener("load", init);
 

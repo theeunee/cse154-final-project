@@ -16,37 +16,31 @@
   }
 
   async function getRequest(url) {
-    id("loader").classList.remove("hidden");
     try {
       let res = await fetch(url);
       await statusCheck(res);
       let data = await res.json();
-      id("loader").classList.add("hidden");
       return data;
     } catch (error) {
       handleError(error);
-      id("loader").classList.add("hidden");
       throw error;
     }
   }
 
   async function postRequest(url, info) {
-    id("loader").classList.remove("hidden");
     try {
       let res = await fetch(url, {method: "POST", body: info});
       await statusCheck(res);
       let data = await res.json();
-      id("loader").classList.add("hidden");
       return data;
     } catch (error) {
       handleError(error);
-      id("loader").classList.add("hidden");
       throw error;
     }
   }
 
   /**
-   * Helper function to return the response's result text if successful, otherwise
+   * Helper function to return the response"s result text if successful, otherwise
    * returns the rejected Promise result with an error status and corresponding text
    * @param {object} res - response to check for success/error
    * @return {object} - valid response if response was successful, otherwise rejected

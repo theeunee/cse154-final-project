@@ -1,15 +1,17 @@
 "use strict";
 (function() {
   const CROSS = "images/delete-button-in-cart.svg";
+  const GET_COURSE_DETAIL = "/lurika/detail/"
   window.setCart = setCart;
   window.addToCart = addToCart;
   window.removeFromCart = removeFromCart;
 
   function setCart() {
-    let cartItems = JSON.parse(localStorage.getItem("cart"));
-    if (cartItems) {
-      cartItems.forEach(item => displayNewItem(item));
-    }
+    let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
+    cartItems.forEach(courseNum => {
+      getRequest(GET_COURSE_DETAIL + courseNum)
+        .then(data => displayNewItem(data.information));
+    });
     id("cart-arrow").addEventListener("click", () => {
       window.open("registration.html", "_blank");
     });
@@ -18,24 +20,15 @@
   function addToCart() {
     let course = this.dataset.course;
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    if (cartItems.size === 0) {
+    if (cartItems.length === 0) {
       id("cart-container").innerHTML = "";
-    } else {
-      let alreadyInCart = cartItems.some(item => item.number === course)
-      if (!alreadyInCart) {
-        let courseBlock = id(course);
-        let item = {
-          number: course,
-          credit: courseBlock.querySelector(".credit").textContent.trim(),
-          name: courseBlock.querySelector(".course-name").textContent.trim(),
-          weekday: courseBlock.querySelector(".weekday").textContent.trim(),
-          time: courseBlock.querySelector(".time").textContent.trim(),
-          location: courseBlock.querySelector(".location").textContent.trim()
-        };
-        cartItems.push(item);
-        localStorage.setItem("cart", JSON.stringify(cartItems));
-        displayNewItem(item);
-      }
+    }
+    let alreadyInCart = cartItems.includes(course);
+    if (!alreadyInCart) {
+      cartItems.push(course);
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      getRequest(GET_COURSE_DETAIL + course)
+        .then(data => displayNewItem(data.information));
     }
   }
 

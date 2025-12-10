@@ -8,9 +8,10 @@
 (function() {
   const TRASH_IMG = "images/trash-can.png";
   const HISTORY_INFO_URL = "/lurika/user/history";
+  const REGISTERED_INFO_URL = "/lurika/user/course";
+  const GET_COURSE_DETAIL = "/lurika/detail/"
   let wishToRegister = new Set();
   let wishToDrop = new Set();
-  let registrered = new Set();
 
   window.addEventListener("load", init);
 
@@ -19,9 +20,17 @@
    */
   function init() {
     initialize();
-    qsa(".register").forEach(checkbox => checkbox.addEventListener("click", toRegister));
-    qsa(".drop").forEach(checkbox => checkbox.addEventListener("click", toDrop));
-    qsa(".delete").forEach(checkbox => checkbox.addEventListener("click", deleteCartItem));
+    qsa(".register").forEach(checkbox => checkbox.addEventListener("click", function() {
+      toRegisterDrop(wishToRegister);
+    }));
+    qsa(".drop").forEach(checkbox => checkbox.addEventListener("click", function() {
+      toRegisterDrop(wishToDrop);
+    }));
+    qsa(".delete").forEach(checkbox => checkbox.addEventListener("click", function() {
+      let course = this.parentElement.parentElement.dataset.course;
+      removeFromCart(course);
+      removeFromDisplay(course);
+    }));
 
     id("register-btn").addEventListener("click", attemptRegister);
     id("confirm").addEventListener("click", confirm);
@@ -35,17 +44,20 @@
   }
 
   function initialize() {
+    id("cart-table").innerHTML = "";
+    id("tran-history").innerHTML = "";
+    id("registered-table").innerHTML = "";
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems.forEach(item => {
-      let row = createRow(item);
-      row.dataset.course = item.number;
-      id("cart-table").appendChild(row);
+    cartItems.forEach(course => {
+      getRequest(GET_COURSE_DETAIL + course)
+        .then(data => createRow(data.information))
+        .then(row => id("cart-table").appendChild(row));
     })
     getRequest(HISTORY_INFO_URL).then(showHistory);
+    getRequest(REGISTERED_INFO_URL).then(showRegistered);
   }
 
   function showHistory(data) {
-    id("tran-history").innerHTML = "";
     if (!data || data.length === 0) {
       let msg = gen("p");
       msg.textContent = "No transaction history.";
@@ -68,36 +80,28 @@
     }
   }
 
-  function toRegister() {
+  function showRegistered(data) {
+    let registered = data.register;
+    // registered.forEach(course => {
+    //   let
+    // })
+  }
+
+  function toRegisterDrop(wishTo) {
     this.classList.toggle("selected");
     let course = this.parentElement.parentElement.dataset.course;
     if (this.classList.contains("selected")) {
-      wishToRegister.add(course);
+      wishTo.add(course);
     } else {
-      wishToRegister.delete(course);
+      wishTo.delete(course);
     }
-  }
-
-  function toDrop() {
-    this.classList.toggle("selected");
-    let course = this.parentElement.parentElement.dataset.course;
-    if (this.classList.contains("selected")) {
-      wishToDrop.add(course);
-    } else {
-      wishToDrop.delete(course);
-    }
-  }
-
-  function deleteCartItem() {
-    let course = this.parentElement.parentElement.dataset.course;
-    removeFromCart(course);
-    // remove from display
   }
 
   function attemptRegister() {
     if (wishToRegister.size !== 0 || wishToDrop.size !== 0) {
       warn();
     } else {
+      console.log("hello")
       id("no-change").classList.remove("hidden");
     }
   }
@@ -139,40 +143,8 @@
     id("warning").classList.add("hidden");
   }
 
-  function createRow(data) {
-    let row = gen("tr");
-    let checkboxRow = gen("td")
-    let checkbox = gen("input")
-    checkbox.type = "checkbox";
-    checkbox.name = "select";
-    checkbox.classList.add("register");
-    checkboxRow.appendChild(checkbox);
-
-    let name = gen("td");
-    name.textContent = data.number;
-    let location = gen("td");
-    location.textContent = data.location;
-    let time = gen("td");
-    time.textContent = data.time;
-    let weekday = gen("td");
-    weekday.textContent = data.weekday;
-    let credit = gen("td");
-    credit.textContent = data.credit;
-
-    let trashRow = gen("td");
-    let trash = gen("img");
-    trash.src = TRASH_IMG;
-    trash.classList.add("delete");
-    trashRow.appendChild(trash);
-
-    row.appendChild(checkboxRow);
-    row.appendChild(name);
-    row.appendChild(location);
-    row.appendChild(time);
-    row.appendChild(weekday);
-    row.appendChild(credit);
-    row.appendChild(trashRow);
-    return row;
+  function removeFromDisplay(course) {
+    qs(`tr[data-course="${course}"]`).remove();
   }
 
   function moveToCart() {
@@ -191,6 +163,43 @@
     id("to-cart").classList.remove("hidden");
     id("register-btn").classList.add("hidden");
     id("tran-history").classList.add("hidden");
+  }
+
+  function createRow(data) {
+    let row = gen("tr");
+    let checkboxRow = gen("td")
+    let checkbox = gen("input")
+    checkbox.type = "checkbox";
+    checkbox.name = "select";
+    checkbox.classList.add("register");
+    checkboxRow.appendChild(checkbox);
+
+    let name = gen("td");
+    name.textContent = data.number;
+    let location = gen("td");
+    location.textContent = data.location;
+    let time = gen("td");
+    time.textContent = data.time;
+    let weekday = gen("td");
+    weekday.textContent = data.weekday.join(", ");
+    let credit = gen("td");
+    credit.textContent = data.credit;
+
+    let trashRow = gen("td");
+    let trash = gen("img");
+    trash.src = TRASH_IMG;
+    trash.classList.add("delete");
+    trashRow.appendChild(trash);
+
+    row.appendChild(checkboxRow);
+    row.appendChild(name);
+    row.appendChild(location);
+    row.appendChild(time);
+    row.appendChild(weekday);
+    row.appendChild(credit);
+    row.appendChild(trashRow);
+    row.dataset.course = data.number;
+    return row;
   }
 })();
 //TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses
