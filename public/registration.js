@@ -154,6 +154,9 @@
     id("to-cart").classList.add("hidden");
     id("register-btn").classList.remove("hidden");
     id("to-schedule-builder").classList.remove("hidden");
+    setTimeout(() => {
+      id("tran-history").classList.remove("hidden");
+    }, 150);
   }
 
   function moveToScheduleBiulder() {
@@ -161,6 +164,7 @@
     id("to-schedule-builder").classList.add("hidden");
     id("to-cart").classList.remove("hidden");
     id("register-btn").classList.add("hidden");
+    id("tran-history").classList.add("hidden");
   }
 })();
 //TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses
