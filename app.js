@@ -107,7 +107,17 @@ const SQL = {
     JOIN Weekday W ON C.course_num = W.course_num
     WHERE C.course_num = ?
     GROUP BY C.course_num`,
-  INSERT_REGISTRATION: "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)"
+  INSERT_REGISTRATION: "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)",
+  INSERT_TRANSACTION_TABLE:`
+    INSERT INTO Transactions (username, course_num, action, date) VALUES (?, ?, ?, ?)`,
+  GET_TRANSACTION_HISTORY: `
+    SELECT
+      date,
+      json_group_array(json_object('action', action, 'course', course_num)) AS transactions
+    FROM Transactions
+    WHERE username = ?
+    GROUP BY date
+    ORDER BY MAX(tra_id) DESC;`
 };
 
 app.use(express.urlencoded({extended: true}));
@@ -220,11 +230,11 @@ app.post("/lurika/user/login", async function(req,res) {
 });
 
 // for getting past courses and registered courses
-app.post("/lurika/user/course", async function(req,res) {
+app.get("/lurika/user/course", async function(req,res) {
 	try {
-    let username = req.body.username;
+    let username = req.cookies.username;
 		if (!username) {
-			res.status(400).type("text").send("Missing username.");
+			res.status(400).type("text").send("Please login first.");
 		} else {
       let db = await getDBConnection();
 		  let CourseInfo = await db.get(SQL.GET_USER_COURSE_INFO, [username]);
@@ -243,9 +253,10 @@ app.post("/lurika/user/course", async function(req,res) {
 })
 
 app.post("/lurika/register", async function(req,res) {
-	let cart = req.body.register;
-	let drop = req.body.drop;
+  let cart = req.body.register;
+  let drop = req.body.drop;
   let username = req.cookies.username;
+  let date = new Date().toLocaleString("en-US");;
 	try {
 		if (!username) {
    		res.status(400).type("text").send("You must logged in to register.");
@@ -256,34 +267,70 @@ app.post("/lurika/register", async function(req,res) {
 			let dropResults = [];
     	let registerResults = [];
 			if (drop.length !== 0) {
-				dropResults = await processDrops(db, username, drop);
+				dropResults = await processDrops(db, username, drop, date);
 			}
 			if (cart.length !== 0) {
-				registerResults = await processRegistrations(db, username, cart);
+				registerResults = await processRegistrations(db, username, cart, date);
 			}
 			await db.close();
       let code = generateTransactionCode();
+      let results = [...dropResults, ...registerResults]
 			res.type("json")
-        .send({ "results": [...dropResults, ...registerResults], "transaction-code": code});
+        .send({ "results": results, "transaction-code": code});
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
 
-//TODO logout endpoint
 //TODO get transaction history endpoint
+app.get("/lurika/user/history", async function(req,res) {
+  let username = req.cookies.username;
+	try {
+		if (!username) {
+   		res.status(400).type("text").send("You must be logged in to see transaction history.");
+		} else {
+			let db = await getDBConnection();
+      let rows = await db.all(SQL.GET_TRANSACTION_HISTORY, [username]);
+			await db.close();
+      for (let row of rows) {
+        if (row.transactions) {
+          row.transactions = JSON.parse(row.transactions);
+        } else {
+          row.transactions = [];
+        }
+      }
+      res.type("json").send(rows);
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
+	}
+});
 
-async function processDrops(db, username, dropList) {
+async function processDrops(db, username, dropList, date) {
   let results = [];
   for (let dropCourse of dropList) {
-    await db.run(SQL.DELETE_REGISTERED_COURSE, [username, dropCourse]);
-    results.push({ "course": dropCourse, "status": "Success", "action": "Dropped" });
+    let isRegistered = await db.get(SQL.CHECK_ALREADY_REGISTERED, [username, dropCourse]);
+    if (!isRegistered) {
+      results.push(fail(dropCourse, `You are not registered for ${dropCourse}`));
+    } else {
+      await db.run(SQL.DELETE_REGISTERED_COURSE, [username, dropCourse]);
+      results.push({ "course": dropCourse, "status": "Success", "action": "Dropped" });
+    }
   }
+  await addTransactionTable(db, results, username, date);
   return results;
 }
 
-async function processRegistrations(db, username, cartList) {
+async function addTransactionTable(db, results, username, date) {
+  for (let result of results) {
+    if (result.status === "Success") {
+      await db.run(SQL.INSERT_TRANSACTION_TABLE, [username, result.course, result.action, date]);
+    }
+  }
+}
+
+async function processRegistrations(db, username, cartList, date) {
   let results = [];
   let pastCourses = await db.all(SQL.GET_PAST_COURSES, [username]);
   let pastList = pastCourses.map(p => p.pastCourse);
@@ -293,6 +340,7 @@ async function processRegistrations(db, username, cartList) {
     let result = await validateAndRegister(db, username, course, pastList, mySchedule);
     results.push(result);
   }
+  await addTransactionTable(db, results, username, date);
   return results;
 }
 

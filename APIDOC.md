@@ -264,10 +264,10 @@ If any of the body parameters are missing, the server responds with 400 error co
 ## Endpoint 5: Get user past courses and current registerd courses
 **Request Format:** `/lurika/user/course`
 
-**Body Parameters:** `username`
-- `username`: valid username.
+**Cookie Parameters:** `username`
+- `username`: current login user's username.
 
-**Request Type:** `POST`
+**Request Type:** `GET`
 
 **Returned Data Formate:** JSON
 
@@ -306,7 +306,7 @@ If any of the body parameters are missing, the server responds with 400 error co
 ```
 
 **Error Handling:**
-If body parameter `username` are missing, the server responds with 400 error code with the message `Missing username.`. If the username does not exist in the data, the server responds with 400 error code with the message `No such username exists.` For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
+If user not logged in, the server responds with 400 error code with the message `Please login first.`. If the username does not exist in the data, the server responds with 400 error code with the message `No such username exists.` For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
 
 
 ## Endpoint 6: Class Registration
@@ -323,7 +323,7 @@ If body parameter `username` are missing, the server responds with 400 error cod
 
 **Returned Data Formate:** JSON
 
-**Description:** This endpoint processes course registration for the logged in user. It drops all the courses in `drop` parameter and removing them from the user's schedule in database. Also, it register the courses listed in the `register` parameter. During registration, the system validates whether the user has already taken or registered for the course, whether all prerequisites are met, and whether there are any time conflicts with the user's current schedule (including courses just registered in the same request). The response is a JSON object. Each object indicates the course, status ("Success" or "Failed"), and the action taken or the fail reason. Other than that, it also returns a transaction code which we can track our transaction history.
+**Description:** This endpoint processes course registration for the logged in user. It drops all the courses in `drop` parameter and removing them from the user's schedule in database. Also, it register the courses listed in the `register` parameter. During registration, the system validates whether the user has already taken or registered for the course, whether all prerequisites are met, and whether there are any time conflicts with the user's current schedule (including courses just registered in the same request). The response is a JSON object. Each object indicates the course, status ("Success" or "Failed"), and the action taken or the fail reason. Other than that, it also returns a transaction code which we can track our transaction history in `transaction-code` field.
 
 **Example Request:** /lurika/register
 
@@ -368,3 +368,52 @@ If body parameter `username` are missing, the server responds with 400 error cod
 
 **Error Handling:**
 If the username user has not logged in, the server responds a 400 error code with the message `"You must logged in to register.` If the `register` and `drop` array are empty,  the server responds a 400 error code with the message `No changes made.`. For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`.
+
+
+## Endpoint 7: Get user's transactions history
+**Request Format:** `/lurika/user/history`
+
+**Cookie Parameters:**
+
+**Request Type:** `GET`
+
+**Returned Data Formate:** JSON
+
+**Description:** If the `username` from cookie exists, the server returns transaction history based on the `date` in ascending order. It returns:
+- `date`: The date and time user made the transaction.
+- `action`: Droped or registered.
+- `course`: The course number that is dropped or registered
+
+**Example Request:** /lurika/user/history
+
+**Example Response:**
+```json
+[
+  {
+    "date": "12/10/2025, 8:30:28 AM",
+    "transactions": [
+      {
+        "action": "Dropped",
+        "course": "CSE 446"
+      }
+    ]
+  },
+  {
+    "date": "12/9/2025, 11:56:20 PM",
+    "transactions": [
+      {
+        "action": "Dropped",
+        "course": "CSE 446"
+      },
+      {
+        "action": "Registered",
+        "course": "CSE 160"
+      }
+    ]
+  }
+  ・・・
+]
+```
+
+**Error Handling:**
+If the username user has not logged in, the server responds a 400 error code with the message `You must be logged in to see transaction history.` For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`.

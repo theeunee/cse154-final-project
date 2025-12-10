@@ -42,12 +42,6 @@ CREATE TABLE Weekday (
   weekday VARCHAR(3) NOT NULL
 );
 
-CREATE TABLE Cart (
-  cart_id INTEGER PRIMARY KEY AUTOINCREMENT,
-  username VARCHAR(50) NOT NULL REFERENCES Users(username),
-  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num)
-);
-
 CREATE TABLE GeneralEducation (
   gen_id INTEGER PRIMARY KEY AUTOINCREMENT,
   course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
@@ -65,4 +59,12 @@ CREATE TABLE RegisteredCourses (
   reg_id INTEGER PRIMARY KEY AUTOINCREMENT,
   username VARCHAR(50) NOT NULL REFERENCES Users(username),
   course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num)
+);
+
+CREATE TABLE Transactions (
+  tra_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username VARCHAR(50) NOT NULL REFERENCES Users(username),
+  course_num VARCHAR(20) NOT NULL REFERENCES Courses(course_num),
+  action VARCHAR(50) NOT NULL,
+  date TIMESTAMP NOT NULL
 );
