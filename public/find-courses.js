@@ -130,7 +130,7 @@
     section.appendChild(stars);
     section.classList.add("click-to-detail");
     section.addEventListener("click", function() {
-      localStorage.setItem("courseName", this.id);
+      localStorage.setItem("courseName", this.parentElement.id);
       window.open("course-detail.html", "_blank");
     });
     block.appendChild(section);

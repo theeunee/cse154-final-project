@@ -6,8 +6,8 @@
  */
 "use strict";
 (function() {
-  const COURSE_INFO_URL = "/lurika/detail";
-  const RATINGS_INFO_URL = "/lurika/rating";
+  const COURSE_INFO_URL = "/lurika/detail/";
+  const RATINGS_INFO_URL = "/lurika/rating/";
   const COURSE = window.localStorage.getItem("courseName");
   const FIELDS = ["Entertainment", "Difficulty", "Usefulness", "Workload"];
 
@@ -15,7 +15,7 @@
 
   function init() {
     id("cart-btn").addEventListener("click", showCart);
-    getRequest(COURSE_INFO_URL + "/" + COURSE)
+    getRequest(COURSE_INFO_URL + COURSE)
       .then(result => {
         showCourseDetail(result.information);
         showRatingDetail(result.rating);
@@ -55,7 +55,7 @@
       qs("#average-rating h2").textContent = result.overall;
       id("average-wta").textContent = result.again + "%";
       id("student-reviews").innerHTML = "";
-      getRequest(RATINGS_INFO_URL + "/" + COURSE)
+      getRequest(RATINGS_INFO_URL + COURSE)
         .then(result => displayReviews(result.ratings));
     }
   }
