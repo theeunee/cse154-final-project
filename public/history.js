@@ -8,12 +8,27 @@
 (function() {
   window.addEventListener("load", init);
   const START_YEAR = 24;
-  const GRAD_YEAR = 28;
+  const GRAD_YEAR = 27;
+  const HISTORY_URL = "/lurika/user/course";
 
   function init() {
     id("left").addEventListener("click", left);
     id("right").addEventListener("click", right);
     id("cart-btn").addEventListener("click", showCart);
+    getRequest(HISTORY_URL).then(showHistory);
+  }
+
+  function showHistory(pastCourses) {
+    let classifiedCourses = classifyByQuarter(pastCourses);
+
+  }
+
+  function classifyByQuarter(pastCourses) {
+    return pastCourses.reduce((g, item) => {
+      let q = item.quarter;
+      (g[q] ||= []).push(item);
+      return g;
+    }, {});
   }
 
   function showCart() {
