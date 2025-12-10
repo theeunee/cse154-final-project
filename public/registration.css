@@ -13,7 +13,8 @@ main {
 
 table {
   border-collapse: collapse;
-  /* border: 2px solid rgb(65, 65, 65); */
+  border: 2px solid transparent;
+  border-bottom: 1.3px solid rgb(213, 213, 213);
 }
 
 table, h1 {
@@ -26,17 +27,21 @@ h1 {
 }
 
 th, td {
-  border: 1.3px solid rgb(108, 108, 98);
+  border-top: 1.3px solid rgb(213, 213, 213);
+  border-bottom: 1.3px solid rgb(213, 213, 213);
   padding: 8px 10px;
+  padding: 10px;
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 
 td:nth-of-type(3){
   text-align: center;
 }
 
-tbody > tr:nth-of-type(even) {
+/* tbody > tr:nth-of-type(even) {
   background-color: gainsboro;
-}
+} */
 
 tfoot th {
   text-align: right;
@@ -52,11 +57,6 @@ li {
 
 ul {
   padding: 0;
-}
-
-#register-btn {
-  display: block;
-  margin-left: auto;
 }
 
 #warning {
@@ -90,16 +90,27 @@ button {
   display: none;
 }
 
-.content-wrapper {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  padding: 20px;
-  justify-content: center;
+#cart, #registered-courses {
+  display: inline-block;
+  font-size: 15px;
+  width: 100%;
+  padding: 30px;
+  border: 0.5px solid rgb(236, 236, 236);
+  border-radius: 30px;
+  box-shadow: 0 0 4px rgb(148, 148, 148);
 }
 
-#cart, #registered-courses {
-  font-size: 15px;
+#cart {
+  width: 45%;
+}
+
+#registered-courses  {
+  width: 38%;
+  margin-left: 40px;
+}
+
+#registered-courses {
+  margin: right;
 }
 
 #cart img {
@@ -109,48 +120,15 @@ button {
 }
 
 #cart img:hover {
-  width: 15px;
-  padding: 0px;
-}
-
-
-#cart td:nth-of-type(5) {
-  background-color: rgb(255, 252, 248);
-  border: 0px;
-}
-
-#cart table {
-  border-right: 0px;
-}
-
-#cart th:last-child {
-  border: none;
-  background: transparent;
-  width: 40px;
-}
-
-#registered-courses th:last-child {
-  border: none;
-  background: transparent;
-  width: 40px;
-}
-
-#to-schedule-builder {
-  position: fixed;
-  top: 50%;
-  right: 10px;
-  width: 80px;
-  cursor: pointer;
+  transform: scale(1.1);
 }
 
 .left-column {
-  display: flex;
-  justify-content: center;
-  align-items: start;
-  gap: 80px;
+  margin-top: 30px;
 }
 
 #register-btn {
+  display: block;
   background-color: #556B2F;
   color: rgb(255, 252, 248);
   border: 1px solid #556B2F;
@@ -159,9 +137,8 @@ button {
   font-size: 17px;
   width: 150px;
   position: absolute;
-  bottom: 70px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 30px;
+  right: 100px;
 }
 
 #register-btn:hover {
@@ -172,29 +149,11 @@ button {
   display: none;
 }
 
-#cart td:nth-of-type(5) {
-  background-color: rgb(255, 252, 248);
-  border: 0px;
-}
-
 #registered-courses img {
   width: 13px;
   padding: 5px;
   border-radius: 3px;
   cursor: pointer;
-}
-
-/* #registered-courses img:hover {
-  background-color: #c8d0b8;
-} */
-
-#registered-courses td:nth-of-type(5) {
-  background-color: rgb(255, 252, 248);
-  border: 0px;
-}
-
-#registered-courses table {
-  border-right: 0px;
 }
 
 #registered-courses img.clicked {
@@ -203,27 +162,29 @@ button {
 }
 
 #to-schedule-builder {
-  width: 80px;
+  width: 60px;
   padding-top: 10px;
   padding-bottom: 10px;
   padding-left: 10px;
-  padding-right: 10px;
+  position: fixed;
+  top: 50%;
+  right: 0px;
+  width: 80px;
+  cursor: pointer;
 }
 
 #to-schedule-builder:hover {
-  padding-left: 5px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-  padding-right: 5px;
-  width: 90px;
+  transform: scale(1.1);
 }
 
 .content-wrapper {
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: flex-start;
   display: flex;
   width: 200%;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
   gap: 0;
-  justify-content: flex-start;
 }
 
 .left-column, .right-column {
@@ -235,4 +196,18 @@ button {
 
 .content-wrapper.pressed {
   transform: translateX(-50%);
+}
+
+#tran-history {
+  padding-inline-start: 20px;
+  position: absolute;
+  right: 125px;
+  bottom: 100px;
+  width: 38%;
+  height: 120px;
+  overflow-y: auto;
+  border: 1px solid rgb(177, 177, 177);
+  /* box-shadow: 0 0 4px rgb(107, 107, 107); */
+  overscroll-behavior: contain;
+  background-color: #e9e9e9;
 }
