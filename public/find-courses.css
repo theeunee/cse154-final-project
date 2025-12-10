@@ -75,6 +75,7 @@ h1 {
   width: 280px;
   margin: 10px;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
+  background-color: #fefefe;
 }
 
 .course-block button {
@@ -303,13 +304,31 @@ main {
   margin-left: 30px;
 }
 
+.list-view .course-block .click-to-detail {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+}
+
+.list-view .course-block article > section {
+  display: flex;
+  justify-content: start;
+  gap: 15px;
+}
+
+.list-view .course-block article span {
+  padding-left: 3px;
+  font-size: 15px;
+}
+
 .list-view .course-block p {
   font-size: 15px;
 }
 
 .list-view .course-block h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .list-view .course-block hr {
@@ -352,4 +371,3 @@ main {
   top: 220px;
   z-index: 2;
 }
-

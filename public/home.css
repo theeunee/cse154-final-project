@@ -18,6 +18,7 @@ main img {
   bottom: 0;
   width: 100%;
   opacity: 0.2;
+  z-index: -1;
 }
 
 main, section ul, section {
@@ -48,6 +49,8 @@ section ul {
 }
 
 #navigation a {
+  cursor: pointer;
+  transition: transform 0.1s ease;
   display: block;
   padding: 20px;
   padding-bottom: 30px;
@@ -72,8 +75,7 @@ main li a {
 }
 
 #navigation a:hover {
-  background-color: #e2ead0;
-  outline: 2px solid #586a3a
+  transform: scale(1.05);
 }
 
 #login-page {
