@@ -105,6 +105,7 @@
   padding: 20px;
   width: 350px;
   flex-shrink: 0;
+  font-size: 15px;
 }
 
 input[type="checkbox"] {
