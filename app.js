@@ -242,8 +242,6 @@ app.post("/lurika/user/course", async function(req,res) {
 	}
 })
 
-//TODO logout endpoint
-
 app.post("/lurika/register", async function(req,res) {
 	let cart = req.body.register;
 	let drop = req.body.drop;
@@ -272,6 +270,9 @@ app.post("/lurika/register", async function(req,res) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
+
+//TODO logout endpoint
+//TODO get transaction history endpoint
 
 async function processDrops(db, username, dropList) {
   let results = [];
