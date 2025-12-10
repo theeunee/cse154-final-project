@@ -19,16 +19,21 @@
   }
 
   function showHistory(pastCourses) {
-    let classifiedCourses = classifyByQuarter(pastCourses);
+    let classifiedCourses = pastCourses.reduce((groups, item) =>
+      addToQuarterGroup(groups, item), {}
+    );
+
+    for (let course in )
 
   }
 
-  function classifyByQuarter(pastCourses) {
-    return pastCourses.reduce((g, item) => {
-      let q = item.quarter;
-      (g[q] ||= []).push(item);
-      return g;
-    }, {});
+  function addToQuarterGroup(groups, item) {
+    let q = item.quarter;
+    if (!groups[q]) {
+      groups[q] = [];
+    }
+    groups[q].push(item);
+    return groups;
   }
 
   function showCart() {
