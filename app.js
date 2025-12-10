@@ -7,7 +7,6 @@ const sqlite3 = require("sqlite3");
 const sqlite = require("sqlite");
 const cookie = require("cookie-parser");
 
-// learned json_array from google AI overview
 const SQL = {
   SEARCH_COURSES_BASE: `
     SELECT
@@ -72,17 +71,21 @@ const SQL = {
     ORDER BY date DESC;`,
   GET_USER_INFO: `
     SELECT
-      U.username AS username,
-      U.preferred_name AS prefername,
-      U.password AS password,
+      username,
+      preferred_name AS prefername,
+      password
+    FROM Users
+    WHERE username = ?;`,
+  GET_USER_COURSE_INFO: `
+    SELECT
+      U.username,
       json_group_array(DISTINCT R.course_num) AS registered,
-      json_group_array(
-        DISTINCT json_object('course', P.course_num, 'quarter', P.quarter)
-      ) AS past
+      json_group_array(DISTINCT json_object('course', P.course_num, 'quarter', P.quarter)) AS past
     FROM Users U
-      LEFT JOIN RegisteredCourses R ON U.username = R.username
-      LEFT JOIN PastCourses P ON U.username = P.username
-    WHERE U.username = ?;`,
+    LEFT JOIN RegisteredCourses R ON U.username = R.username
+    LEFT JOIN PastCourses P ON U.username = P.username
+    WHERE U.username = ?
+    GROUP BY U.username;`,
   DELETE_REGISTERED_COURSE: "DELETE FROM RegisteredCourses WHERE username = ? AND course_num = ?",
   GET_PAST_COURSES: "SELECT course_num AS pastCourse FROM PastCourses WHERE username = ?",
   GET_MY_SCHEDULE: `
@@ -114,8 +117,6 @@ app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
 
-//TODO searbar placholder example change client side
-// THIS ONE
 app.get("/lurika/courses", async function(req,res) {
 	let search = req.query.search;
 	let variables = [];
@@ -164,10 +165,8 @@ app.get("/lurika/detail/:course", async function(req,res) {
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
-})
+});
 
-
-//TODOexample endpoint: localhost:8000/lurika/rating/CSE154
 app.get("/lurika/rating/:course", async function(req,res) {
 	let course = req.params.course;
 	try {
@@ -189,43 +188,64 @@ app.get("/lurika/rating/:course", async function(req,res) {
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
-})
+});
 
-app.post("/lurika/user", async function(req,res) {
-	let username = req.body.username;
+// for login
+app.post("/lurika/user/login", async function(req,res) {
+  let username = req.body.username;
 	let password = req.body.password;
-	let save = req.body.save;
-	try {
+  let save = req.body.save;
+  try {
 		if (!username || !password) {
 			res.status(400).type("text").send("Missing username or password.");
 		} else {
 			let db = await getDBConnection();
 			let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
 			await db.close();
-			if (!userInfo.username || !userInfo) {
+			if (!userInfo) {
 				res.status(400).type("text").send("No such username exists.");
 			} else if (userInfo.password !== password) {
 				res.status(400).type("text").send("Incorrect password.");
 			} else {
 				delete userInfo.password;
         login = true;
-				let parsedUserInfo = parseUserInfo(userInfo);
 				if (save) {
 					res.cookie("username", username, { expires: new Date("December 31, 9999") });
 				} else {
 					res.cookie("username", username);
 				}
-				res.type("json").send({ parsedUserInfo });
+				res.type("json").send({ userInfo });
 			}
+		}
+	} catch(err) {
+		res.status(500).type("text").send("An error occurred on the server. Try again later.");
+	}
+});
+
+// for getting past courses and registered courses
+app.post("/lurika/user/course", async function(req,res) {
+	try {
+    let username = req.body.username;
+		if (!username) {
+			res.status(400).type("text").send("Missing username.");
+		} else {
+      let db = await getDBConnection();
+		  let CourseInfo = await db.get(SQL.GET_USER_COURSE_INFO, [username]);
+      await db.close();
+      if (!CourseInfo) {
+        res.status(400).type("text").send("No such username exists.");
+      } else {
+        let userCourseInfo = parseUserInfo(CourseInfo)
+        res.type("json").send({ userCourseInfo });
+      }
 		}
 	} catch(err) {
 		res.status(500).type("text").send("An error occurred on the server. Try again later.");
 	}
 })
 
-//TODO cart should be an array of course_num in cart that you want to register
-//TODO drop should be an array of course_num that we want to drop from registered courses
-//TODO client side we can't put things in cart if we already have it in cart or alreadyregistered
+//TODO logout endpoint
+
 app.post("/lurika/register", async function(req,res) {
 	let cart = req.body.register;
 	let drop = req.body.drop;
@@ -344,10 +364,20 @@ function parseCourses(course) {
 	return course;
 }
 
-function parseUserInfo(userInfo) {
-	userInfo.registered = JSON.parse(userInfo.registered);
-	userInfo.past = JSON.parse(userInfo.past);
-	return userInfo;
+function parseUserInfo(userCourseInfo) {
+  let registered = JSON.parse(userCourseInfo.registered);
+  let past = JSON.parse(userCourseInfo.past);
+  if (!registered[0]) {
+    userCourseInfo.registered = [];
+  } else {
+    userCourseInfo.registered = registered;
+  }
+  if (!past[0] || !past[0].course) {
+    userCourseInfo.past = [];
+  } else {
+    userCourseInfo.past = past;
+  }
+  return userCourseInfo;
 }
 
 /**
