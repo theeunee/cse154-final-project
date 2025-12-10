@@ -18,22 +18,24 @@
   function addToCart() {
     let course = this.dataset.course;
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    let alreadyInCart = cartItems.some(item => item.number === course)
-    if (!alreadyInCart) {
-      let courseBlock = id(course);
-      let item = {
-        number: course,
-        credit: courseBlock.querySelector(".credit").textContent.trim(),
-        name: courseBlock.querySelector(".course-name").textContent.trim(),
-        weekday: courseBlock.querySelector(".weekday").textContent.trim(),
-        time: courseBlock.querySelector(".time").textContent.trim(),
-        location: courseBlock.querySelector(".location").textContent.trim()
-      };
-      cartItems.push(item);
-      localStorage.setItem("cart", JSON.stringify(cartItems));
-      displayNewItem(item);
-    } else {
+    if (cartItems.size === 0) {
       id("cart-container").innerHTML = "";
+    } else {
+      let alreadyInCart = cartItems.some(item => item.number === course)
+      if (!alreadyInCart) {
+        let courseBlock = id(course);
+        let item = {
+          number: course,
+          credit: courseBlock.querySelector(".credit").textContent.trim(),
+          name: courseBlock.querySelector(".course-name").textContent.trim(),
+          weekday: courseBlock.querySelector(".weekday").textContent.trim(),
+          time: courseBlock.querySelector(".time").textContent.trim(),
+          location: courseBlock.querySelector(".location").textContent.trim()
+        };
+        cartItems.push(item);
+        localStorage.setItem("cart", JSON.stringify(cartItems));
+        displayNewItem(item);
+      }
     }
   }
 
