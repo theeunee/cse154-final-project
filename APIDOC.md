@@ -235,8 +235,8 @@ If the class does not exist, the server responds with 400 error code with the me
 If the class does not exist, the server responds with 400 error code with the following message: `No Course Found!`. If the class does exist, but has no rating, the server responds with 400 error code with the following message: `No Rating Found!`. For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
 
 
-## Endpoint 4: Get user information
-**Request Format:** `/lurika/user`
+## Endpoint 4: login
+**Request Format:** `/lurika/user/login`
 
 **Body Parameters:** `username`, `password`, and `save`
 
@@ -244,48 +244,86 @@ If the class does not exist, the server responds with 400 error code with the fo
 
 **Returned Data Formate:** JSON
 
-**Description:** If the `save` body parameter is true, the login information will be saved as a cookie. If the `username` and the `password` from the body parameter matched the data from the `Users` table, the server returns the following user information:
-- `username`, `perferred_name` from the `Users` table
-- `cart` from the `Carts` table
-- `registered` from the `RegisteredCourses` table
-- `past_courses` from the `PastCourses` table
+**Description:** If the `save` body parameter is true, the login information will be saved as a cookie. If the `username` and the `password` from the body parameter matched the data from the `Users` table, the server returns `username`, `perferred_name` from the `Users` table.
 
-**Example Request:** /lurika/user
+**Example Request:** /lurika/user/login
 
 **Example Response:**
 ```json
 {
-  "username": "lucy623",
-  "prefername": "Lucy",
-  "registered": [
-    "CSE 154",
-    "AMATH 352",
-    "NEUSCI 450"
-  ],
-  "past": [
-    { "course": "MATH 120",  "quarter": "SU 24" },
-    { "course": "CSE 121", "quarter": "SU 25" },
-    ...
-  ]
+  "userInfo": {
+    "username": "lucy623",
+    "prefername": "Lucy"
+  }
 }
 ```
 
 **Error Handling:**
 If any of the body parameters are missing, the server responds with 400 error code with the message `Missing username or password`. If the username does not exist in the data, the server responds with 400 error code with the message `No such username exists.` If username exists but the password does not match the one in the data, the server responds with 400 error code with the message `Incorrect password.` For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
 
+## Endpoint 5: Get user past courses and current registerd courses
+**Request Format:** `/lurika/user/course`
 
-## Endpoint 5: Class Registration
+**Body Parameters:** `username`
+- `username`: valid username.
+
+**Request Type:** `POST`
+
+**Returned Data Formate:** JSON
+
+**Description:** If the `username` exixts in the database, it returns user's past courses as `past` and current register courses as `register` in array from database.
+
+**Example Request:** /lurika/user/course
+
+**Example Response:**
+```json
+{
+  "register": [
+    "INFO 180",
+    "INFO 330",
+    "PSYCH 306"
+  ],
+  "past": [
+    {
+      "course": "ART H 203",
+      "quarter": "WI 24"
+    },
+    {
+      "course": "CSE 121",
+      "quarter": "SU 25"
+    },
+    {
+      "course": "CSE 154",
+      "quarter": "AU 25"
+    },
+    {
+      "course": "ENGL 131",
+      "quarter": "AU 24"
+    },
+    ・・・
+  ]
+}
+```
+
+**Error Handling:**
+If body parameter `username` are missing, the server responds with 400 error code with the message `Missing username.`. If the username does not exist in the data, the server responds with 400 error code with the message `No such username exists.` For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`
+
+
+## Endpoint 6: Class Registration
 **Request Format:** `/lurika/register`
 
 **Body Parameter:** `register` and `drop`
 - `register`: An array of the courses in the cart user wants to register.
 - `drop`: An array of the courses user wants to drop from registered courses.
 
+**Cookie Parameter:** `username`
+- `username`: Current login user's username.
+
 **Request Type:** `POST`
 
 **Returned Data Formate:** JSON
 
-**Description:** This endpoint processes course registration for the logged in user. It drops all the courses in `drop` parameter and removing them from the user's schedule (RegisteredCourses table). Next, it attempts to register the courses listed in the register parameter. During registration, the system validates whether the user has already taken or registered for the course, whether all prerequisites are met, and whether there are any time conflicts with the user's current schedule (including courses just registered in the same request). The response is a JSON object. Each object indicates the course, status ("Success" or "Failed"), and the action taken or the fail reason.
+**Description:** This endpoint processes course registration for the logged in user. It drops all the courses in `drop` parameter and removing them from the user's schedule in database. Also, it register the courses listed in the `register` parameter. During registration, the system validates whether the user has already taken or registered for the course, whether all prerequisites are met, and whether there are any time conflicts with the user's current schedule (including courses just registered in the same request). The response is a JSON object. Each object indicates the course, status ("Success" or "Failed"), and the action taken or the fail reason. Other than that, it also returns a transaction code which we can track our transaction history.
 
 **Example Request:** /lurika/register
 
@@ -318,9 +356,15 @@ If any of the body parameters are missing, the server responds with 400 error co
       "status": "Failed",
       "reason": "Already registered CSE 122"
     }
-  ]
+    {
+      "course": "INFO 105",
+      "status": "Failed",
+      "reason": "Already taken INFO 105"
+    }
+  ],
+  "transaction-code": "TKR53RRS"
 }
 ```
 
 **Error Handling:**
-If the username does not exist, the server responds with 400 error code with the following message `No such username exists.` If any of the body parameters are missing, the server responds `You must be logged in to register.`. If the `register` and `drop` array are empty,  the server responds with 400 error code with the message `No changes made.`. For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`.
+If the username user has not logged in, the server responds a 400 error code with the message `"You must logged in to register.` If the `register` and `drop` array are empty,  the server responds a 400 error code with the message `No changes made.`. For any other errors that are independent of any client input, the server will return an error code of 500 with the message `An error occurred on the server. Try again later.`.

@@ -233,7 +233,8 @@ app.post("/lurika/user/course", async function(req,res) {
         res.status(400).type("text").send("No such username exists.");
       } else {
         let userCourseInfo = parseUserInfo(CourseInfo)
-        res.type("json").send({ userCourseInfo });
+        delete userCourseInfo.username;
+        res.type("json").send({ register: userCourseInfo.registered, past: userCourseInfo.past });
       }
 		}
 	} catch(err) {
@@ -249,7 +250,7 @@ app.post("/lurika/register", async function(req,res) {
   let username = req.cookies.username;
 	try {
 		if (!username) {
-   		res.status(400).type("text").send("You must be logged in to register.");
+   		res.status(400).type("text").send("You must logged in to register.");
   	} else if (cart.length === 0 && drop.length === 0) {
 			res.status(400).type("text").send("No changes made.");
 		} else {
