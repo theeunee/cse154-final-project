@@ -7,6 +7,7 @@
 "use strict";
 (function() {
   const TRASH_IMG = "images/trash-can.png";
+  const HISTORY_INFO_URL = "/lurika/user/history";
   let wishToRegister = new Set();
   let wishToDrop = new Set();
   let registrered = new Set();
@@ -40,6 +41,31 @@
       row.dataset.course = item.number;
       id("cart-table").appendChild(row);
     })
+    getRequest(HISTORY_INFO_URL).then(showHistory);
+  }
+
+  function showHistory(data) {
+    id("tran-history").innerHTML = "";
+    if (!data || data.length === 0) {
+      let msg = gen("p");
+      msg.textContent = "No transaction history.";
+      id("tran-history").appendChild(msg);
+    } else {
+      for (let group of data) {
+        let article = gen("article");
+        let h3 = gen("h3");
+        h3.textContent = group.date;
+        article.appendChild(h3);
+        let ul = gen("ul");
+        for (let tran of group.transactions) {
+          let li = gen("li");
+          li.textContent = `${tran.action} ${tran.course}.`;
+          ul.appendChild(li);
+        }
+        article.appendChild(ul);
+        id("tran-history").appendChild(article);
+      }
+    }
   }
 
   function toRegister() {

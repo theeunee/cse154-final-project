@@ -98,6 +98,7 @@ button {
   border: 0.5px solid rgb(236, 236, 236);
   border-radius: 30px;
   box-shadow: 0 0 4px rgb(148, 148, 148);
+  background-color: #fefefe;
 }
 
 #cart {
@@ -210,4 +211,18 @@ button {
   /* box-shadow: 0 0 4px rgb(107, 107, 107); */
   overscroll-behavior: contain;
   background-color: #e9e9e9;
+}
+
+#tran-history article {
+  display: flex;
+  gap: 30px;
+}
+
+#tran-history h3 {
+  font-weight: none;
+  font-size: 15px;
+}
+
+#tran-history ul li {
+  font-size: 15px;
 }
