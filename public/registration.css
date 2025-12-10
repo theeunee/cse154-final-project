@@ -170,12 +170,11 @@ button {
   position: fixed;
   top: 50%;
   right: 0px;
-  width: 80px;
   cursor: pointer;
 }
 
 #to-schedule-builder:hover {
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 .content-wrapper {

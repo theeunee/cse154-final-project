@@ -34,10 +34,15 @@
 
   function toggleCourseOnSchedule(course, isChecked) {
     if (isChecked) {
+      // let conflictingCourse = findConflict(course);
       addCourseBlocks(course);
     } else {
       removeCourseBlocks(course);
     }
+  }
+
+  function findConflict(newCourse) {
+
   }
 
   function removeCourseBlocks(course) {
