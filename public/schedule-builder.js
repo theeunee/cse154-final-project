@@ -200,4 +200,3 @@
     id("tran-history").classList.add("hidden");
   }
 })();
-//TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses
