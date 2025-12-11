@@ -7,26 +7,65 @@
 "use strict";
 (function() {
   const GET_COURSE_DETAIL = "/lurika/detail/"
+  const GET_REGISTER_DETAIL = "/lurika/user/course"
+  const TOTAL_COLORS = 10;
   window.addEventListener("load", init);
+
+  let coursesInSchedule = [];
 
   function init() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems.forEach(course => {
-      getRequest(GET_COURSE_DETAIL + course)
-        .then(data => createScheduleListElement(data.information))
-        .then(listItem => qs("#inCart ul").appendChild(listItem));
+      fetchAndDisplayCourse(course, "#inCart ul", false);
     })
+    getRequest(GET_REGISTER_DETAIL)
+      .then(data => {
+        let registeredCourses = data.register;
+        let ul = id("inRegister").querySelector("ul");
+        registeredCourses.forEach(course => {
+            fetchAndDisplayCourse(course, ul, true);
+        });
+      })
     id("to-schedule-builder").addEventListener("click", moveToScheduleBiulder);
     id("to-cart").addEventListener("click", moveToCart);
+    id("error-del-btn").addEventListener("click", () => {
+      id("schedule-conflict").classList.add("hidden");
+    })
+  }
+
+  function fetchAndDisplayCourse(courseName, element, startChecked) {
+    getRequest(GET_COURSE_DETAIL + courseName)
+      .then(data => {
+          appendCourse(data, element, startChecked);
+      })
+  }
+
+  function appendCourse(data, element, startChecked) {
+    let timeInfo = parseTimeRange(data.information.time);
+    data.information.start = timeInfo.start;
+    data.information.end = timeInfo.start + timeInfo.duration;
+    data.information.duration = timeInfo.duration;
+
+    let listItem = createScheduleListElement(data.information);
+    if (typeof element === "string") {
+        qs(element).appendChild(listItem);
+    } else {
+        element.appendChild(listItem);
+    }
+    if (startChecked) {
+        let checkbox = listItem.querySelector("input");
+        checkbox.checked = true;
+        toggleCourseOnSchedule(data.information, true, checkbox);
+    }
   }
 
   function createScheduleListElement(data) {
     let li = gen("li");
     let checkbox = gen("input");
     checkbox.type = "checkbox";
-    checkbox.id = data.number;
+    checkbox.id = data.number.replace(" ", "-");
     checkbox.addEventListener("change", function() {
-      toggleCourseOnSchedule(data, this.checked);
+      toggleCourseOnSchedule(data, this.checked, this);
     });
     let span = gen("span");
     span.textContent = `${data.number} ${data.weekday.join(", ")} ${data.time}`;
@@ -35,18 +74,46 @@
     return li;
   }
 
-  function toggleCourseOnSchedule(course, isChecked) {
-      addCourseBlocks(course);
+  function toggleCourseOnSchedule(course, isChecked, checkboxEl) {
     if (isChecked) {
-      // let conflictingCourse = findConflict(course);
-      addCourseBlocks(course);
+      let conflictingCourse = findConflict(course);
+      if (!conflictingCourse) {
+        addCourseBlocks(course);
+        coursesInSchedule.push(course);
+      } else {
+        let oldMsg = qs("#schedule-conflict p");
+        if (oldMsg) {
+          oldMsg.remove();
+        }
+        let errMsg = gen("p");
+        errMsg.textContent = `Time conflict with ${conflictingCourse.join(", ")}. `;
+        id("schedule-conflict").appendChild(errMsg);
+        id("schedule-conflict").classList.remove("hidden");
+        checkboxEl.checked = false;
+      }
     } else {
       removeCourseBlocks(course);
+      coursesInSchedule = coursesInSchedule.filter(cou => cou.number !== course.number);
     }
   }
 
   function findConflict(newCourse) {
-
+    let confictCourses = [];
+    for (let course of coursesInSchedule) {
+      if (course.number !== newCourse.number) {
+        let isOverlap = newCourse.weekday.some(day => course.weekday.includes(day));
+        if (isOverlap) {
+          if (course.start < newCourse.end && course.end > newCourse.start) {
+            confictCourses.push(course.number);
+          }
+        }
+      }
+    }
+    if (confictCourses.length === 0) {
+      return false;
+    } else {
+      return confictCourses;
+    }
   }
 
   function removeCourseBlocks(course) {
@@ -56,20 +123,32 @@
   }
 
   function addCourseBlocks(course) {
-    let timeRange = parseTimeRange(course.time);
+    let usedColors = coursesInSchedule.map(course => course.assignedColor);
+    let assignedColor = "color1";
+    for (let i = 1; i <= TOTAL_COLORS; i++) {
+        let candidate = `color${i}`;
+        if (!usedColors.includes(candidate)) {
+          assignedColor = candidate;
+          break;
+        }
+    }
+    course.assignedColor = assignedColor;
+
+    let timeRange = { start: course.start, duration: course.duration };
     if (timeRange) {
       course.weekday.forEach(day => {
-        showBlock(day, timeRange, course.number);
+        showBlock(day, timeRange, course.number, assignedColor);
       });
     }
   }
 
-  function showBlock(day, timeRange, courseNumber) {
+  function showBlock(day, timeRange, courseNumber, color) {
     let dayIndex = getDayIndex(day);
     let block = gen("div");
     block.textContent = courseNumber;
     block.classList.add("course-block");
     block.classList.add(`block-${courseNumber.replace(/\s+/g, '')}`);
+    block.classList.add(color);
     let startMinutesFrom8am = timeRange.start - 480;
     block.style.left = (dayIndex * 20) + "%";
     block.style.width = "20%";

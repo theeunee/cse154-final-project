@@ -288,7 +288,7 @@ app.post("/lurika/register", async function(req, res) {
       await db.close();
       let code = generateTransactionCode();
       let results = [...dropResults, ...registerResults];
-      res.type("json").send({ results: results, "transaction-code": code });
+      res.type("json").send({"results": results, "transaction-code": code});
     }
   } catch (err) {
     res.status(500).type("text")
@@ -329,7 +329,7 @@ async function processDrops(db, username, dropList, date) {
       results.push(fail(dropCourse, `You are not registered for ${dropCourse}`));
     } else {
       await db.run(SQL.DELETE_REGISTERED_COURSE, [username, dropCourse]);
-      results.push({ course: dropCourse, status: "Success", action: "Dropped" });
+      results.push({course: dropCourse, status: "Success", action: "Dropped"});
     }
   }
   await addTransactionTable(db, results, username, date);
@@ -347,7 +347,7 @@ async function addTransactionTable(db, results, username, date) {
 async function processRegistrations(db, username, cartList, date) {
   let results = [];
   let pastCourses = await db.all(SQL.GET_PAST_COURSES, [username]);
-  let pastList = pastCourses.map(p => p.pastCourse);
+  let pastList = pastCourses.map(past => past.pastCourse);
   let mySchedule = await db.all(SQL.GET_MY_SCHEDULE, [username]);
 
   for (let course of cartList) {
@@ -379,13 +379,13 @@ async function validateAndRegister(db, username, course, pastList, mySchedule) {
   let newCourseInfo = await db.get(SQL.GET_COURSE_IN_CART_TIME, [course]);
   if (newCourseInfo) {
     mySchedule.push({
-      course_num: course,
-      start_time: newCourseInfo.start_time,
-      end_time: newCourseInfo.end_time,
-      weekdays: newCourseInfo.weekdays
+      "course_num": course,
+      "start_time": newCourseInfo.start_time,
+      "end_time": newCourseInfo.end_time,
+      "weekdays": newCourseInfo.weekdays
     });
   }
-  return { course: course, status: "Success", action: "Registered" };
+  return {course: course, status: "Success", action: "Registered"};
 }
 
 function fail(course, reason) {
@@ -400,7 +400,9 @@ async function getMissingPrereqs(db, course, pastList) {
   let prqss = await db.all(SQL.GET_PREREQUISITES, [course]);
   let missing = [];
   for (let prqs of prqss) {
-    if (!pastList.includes(prqs.pre_course_num)) missing.push(prqs.pre_course_num);
+    if (!pastList.includes(prqs.pre_course_num)) {
+      missing.push(prqs.pre_course_num);
+    }
   }
   return missing;
 }
@@ -413,7 +415,8 @@ async function getTimeConflicts(db, course, mySchedule) {
   for (let reg of mySchedule) {
     let regDays = JSON.parse(reg.weekdays);
     let isOverlap = newDays.some(day => regDays.includes(day));
-    if (isOverlap && courseInCart.start_time < reg.end_time && courseInCart.end_time > reg.start_time) {
+    if (isOverlap && courseInCart.start_time < reg.end_time
+                  && courseInCart.end_time > reg.start_time) {
       conflicts.push(reg.course_num);
     }
   }
