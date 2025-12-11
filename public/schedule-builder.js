@@ -6,14 +6,15 @@
  */
 "use strict";
 (function() {
-
+  const GET_COURSE_DETAIL = "/lurika/detail/"
   window.addEventListener("load", init);
 
   function init() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems.forEach(item => {
-      let listItem = createScheduleListElement(item);
-      qs("#inCart ul").appendChild(listItem);
+    cartItems.forEach(course => {
+      getRequest(GET_COURSE_DETAIL + course)
+        .then(data => createScheduleListElement(data.information))
+        .then(listItem => qs("#inCart ul").appendChild(listItem));
     })
   }
 
@@ -26,13 +27,14 @@
       toggleCourseOnSchedule(data, this.checked);
     });
     let span = gen("span");
-    span.textContent = `${data.number}   ${data.weekday} ${data.time}`;
+    span.textContent = `${data.number} ${data.weekday.join(", ")} ${data.time}`;
     li.appendChild(checkbox);
     li.appendChild(span);
     return li;
   }
 
   function toggleCourseOnSchedule(course, isChecked) {
+      addCourseBlocks(course);
     if (isChecked) {
       // let conflictingCourse = findConflict(course);
       addCourseBlocks(course);
@@ -52,10 +54,9 @@
   }
 
   function addCourseBlocks(course) {
-    let days = course.weekday.split(",").map(d => d.trim());
     let timeRange = parseTimeRange(course.time);
     if (timeRange) {
-      days.forEach(day => {
+      course.weekday.forEach(day => {
         showBlock(day, timeRange, course.number);
       });
     }
@@ -85,7 +86,7 @@
     let start = parseToMinutes(parts[0].trim());
     let end = parseToMinutes(parts[1].trim());
     let duration =  end - start
-    return { "start": start, "duration": duration};
+    return { "start": start, "duration": duration };
   }
 
   function parseToMinutes(timeString) {
