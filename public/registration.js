@@ -3,12 +3,16 @@
 (function() {
   const TRASH_IMG = "images/trash-can.png";
   const DROP_IMG = "images/drop.png";
+  const TOTAL_COLORS = 10;
   const GET_COURSE_DETAIL = "/lurika/detail/"
   const REGISTERED_INFO_URL = "/lurika/user/course";
   const HISTORY_INFO_URL = "/lurika/user/history";
+  const GET_REGISTER_DETAIL = "/lurika/user/course"
   const REGISTER_URL = "/lurika/register";
+
   let wishToRegister = new Set();
   let wishToDrop = new Set();
+  let coursesInSchedule = [];
 
   window.addEventListener("load", init);
 
@@ -29,7 +33,13 @@
         id("failed-classes").innerHTML = "";
         reset();
       });
-}
+    }
+
+    id("to-schedule-builder").addEventListener("click", moveToScheduleBiulder);
+    id("to-cart").addEventListener("click", moveToCart);
+    id("error-del-btn").addEventListener("click", () => {
+      id("schedule-conflict").classList.add("hidden");
+    });
   }
 
   /**
@@ -44,12 +54,16 @@
     wishToDrop = new Set();
 
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems.forEach(course => addChanges(course, "cart"))
+    cartItems.forEach(course => addChanges(course, "cart"));
+    cartItems.forEach(course => {
+      fetchAndDisplayCourse(course, "#in-cart ul", false);
+    });
 
     let info = await getRequest(REGISTERED_INFO_URL);
     info.register.forEach(course => addChanges(course, "register"));
 
     getRequest(HISTORY_INFO_URL).then(showHistory);
+    refreshSchedule();
   }
 
   /**
@@ -154,15 +168,10 @@
       });
     }
 
-    console.log("sending params:", [...info.entries()]);
-
     postRequest(REGISTER_URL, info)
       .then(registration)
       .catch(err => console.error(err));
     reset();
-    // setTimeout(() => {
-    //   id("success").classList.add("hidden");
-    // }, 2000);
   }
 
   function refreshSchedule() {
@@ -173,13 +182,6 @@
         registeredCourses.forEach(course => {
             fetchAndDisplayCourse(course, ul, true);
         });
-      })
-  }
-
-  function fetchAndDisplayCourse(courseName, element, startChecked) {
-    getRequest(GET_COURSE_DETAIL + courseName)
-      .then(data => {
-          appendCourse(data, element, startChecked);
       })
   }
 
@@ -221,6 +223,241 @@
     id("drop-list").innerHTML = "";
     id("warning").classList.add("hidden");
     getRequest(HISTORY_INFO_URL).then(showHistory);
+  }
+
+
+  /**
+   * Fetches course details and appends the course to the schedule display.
+   * @param {string} courseName - The identifier/number of the course.
+   * @param {HTMLElement|string} element - The DOM element (or selector) to append the list item to.
+   * @param {boolean} startChecked - Whether the course checkbox should be checked by default.
+   */
+  function fetchAndDisplayCourse(courseName, element, startChecked) {
+    getRequest(GET_COURSE_DETAIL + courseName)
+      .then(data => {
+          appendCourse(data, element, startChecked);
+      })
+  }
+
+  /**
+   * Processes course time information, creates a list element, and appends it to the DOM.
+   * Also handles initial checkbox state if required.
+   * @param {Object} data - The full course data object containing information.
+   * @param {HTMLElement|string} element - The parent element or selector to append the course to.
+   * @param {boolean} startChecked - Whether to check the course's checkbox immediately.
+   */
+  function appendCourse(data, element, startChecked) {
+    let timeInfo = parseTimeRange(data.information.time);
+    data.information.start = timeInfo.start;
+    data.information.end = timeInfo.start + timeInfo.duration;
+    data.information.duration = timeInfo.duration;
+
+    let listItem = createScheduleListElement(data.information);
+    if (typeof element === "string") {
+        qs(element).appendChild(listItem);
+    } else {
+        element.appendChild(listItem);
+    }
+    if (startChecked) {
+        let checkbox = listItem.querySelector("input");
+        checkbox.checked = true;
+        toggleCourseOnSchedule(data.information, true, checkbox);
+    }
+  }
+
+  /**
+   * Creates a list item element for the schedule sidebar with a checkbox.
+   * @param {Object} data - The course information object.
+   * @returns {HTMLLIElement} The created list item element.
+   */
+  function createScheduleListElement(data) {
+    let li = gen("li");
+    let checkbox = gen("input");
+    checkbox.type = "checkbox";
+    checkbox.id = data.number.replace(" ", "-");
+    checkbox.addEventListener("change", function() {
+      toggleCourseOnSchedule(data, this.checked, this);
+    });
+    let span = gen("span");
+    span.textContent = `${data.number} ${data.weekday.join(", ")} ${data.time}`;
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    return li;
+  }
+
+  /**
+   * Toggles a course's visual blocks on the schedule overlay based on checkbox state.
+   * Handles conflict detection and error messaging.
+   * @param {Object} course - The course object containing time and schedule info.
+   * @param {boolean} isChecked - The state of the checkbox (true if adding, false if removing).
+   * @param {HTMLInputElement} checkboxEl - The checkbox element itself (to uncheck on conflict).
+   */
+  function toggleCourseOnSchedule(course, isChecked, checkboxEl) {
+    if (isChecked) {
+      let conflictingCourse = findConflict(course);
+      if (!conflictingCourse) {
+        addCourseBlocks(course);
+        coursesInSchedule.push(course);
+      } else {
+        let oldMsg = qs("#schedule-conflict p");
+        if (oldMsg) {
+          oldMsg.remove();
+        }
+        let errMsg = gen("p");
+        errMsg.textContent = `Time conflict with ${conflictingCourse.join(", ")}. `;
+        id("schedule-conflict").appendChild(errMsg);
+        id("schedule-conflict").classList.remove("hidden");
+        checkboxEl.checked = false;
+      }
+    } else {
+      removeCourseBlocks(course);
+      coursesInSchedule = coursesInSchedule.filter(cou => cou.number !== course.number);
+    }
+  }
+
+  /**
+   * Checks if the new course conflicts with any currently scheduled courses.
+   * @param {Object} newCourse - The course object to check for conflicts.
+   * @returns {boolean|Array<string>} False if no conflict, or an array of conflicting course numbers.
+   */
+  function findConflict(newCourse) {
+    let confictCourses = [];
+    for (let course of coursesInSchedule) {
+      if (course.number !== newCourse.number) {
+        let isOverlap = newCourse.weekday.some(day => course.weekday.includes(day));
+        if (isOverlap) {
+          if (course.start < newCourse.end && course.end > newCourse.start) {
+            confictCourses.push(course.number);
+          }
+        }
+      }
+    }
+    if (confictCourses.length === 0) {
+      return false;
+    } else {
+      return confictCourses;
+    }
+  }
+
+  /**
+   * Removes the visual blocks associated with a specific course from the schedule.
+   * @param {Object} course - The course object containing the number/ID.
+   */
+  function removeCourseBlocks(course) {
+    let className = `.block-${course.number.replace(/\s+/g, '')}`;
+    let blocks = qsa(className);
+    blocks.forEach(block => block.remove());
+  }
+
+  /**
+   * Adds visual blocks to the schedule overlay for a specific course.
+   * Assigns a unique color to the course if possible.
+   * @param {Object} course - The course object to add to the visual schedule.
+   */
+  function addCourseBlocks(course) {
+    let usedColors = coursesInSchedule.map(course => course.assignedColor);
+    let assignedColor = "color1";
+    for (let i = 1; i <= TOTAL_COLORS; i++) {
+        let candidate = `color${i}`;
+        if (!usedColors.includes(candidate)) {
+          assignedColor = candidate;
+          break;
+        }
+    }
+    course.assignedColor = assignedColor;
+
+    let timeRange = { start: course.start, duration: course.duration };
+    if (timeRange) {
+      course.weekday.forEach(day => {
+        showBlock(day, timeRange, course.number, assignedColor);
+      });
+    }
+  }
+
+  /**
+   * Renders a single time block on the schedule grid.
+   * @param {string} day - The day of the week (e.g., "Mon").
+   * @param {Object} timeRange - Object containing 'start' (minutes from midnight) and 'duration'.
+   * @param {string} courseNumber - The course number to display on the block.
+   * @param {string} color - The CSS class for the background color.
+   */
+  function showBlock(day, timeRange, courseNumber, color) {
+    let dayIndex = getDayIndex(day);
+    let block = gen("div");
+    block.textContent = courseNumber;
+    block.classList.add("course-block");
+    block.classList.add(`block-${courseNumber.replace(/\s+/g, '')}`);
+    block.classList.add(color);
+    let startMinutesFrom8am = timeRange.start - 480;
+    block.style.left = (dayIndex * 20) + "%";
+    block.style.width = "20%";
+    block.style.top = (startMinutesFrom8am / 600 * 100) + "%";
+    block.style.height = (timeRange.duration / 600 * 100) + "%";
+    id("schedule-overlay").appendChild(block);
+  }
+
+  /**
+   * Helper to get the index (0-4) of a day string (e.g., "Mon" -> 0).
+   * @param {string} dayString - The day string.
+   * @returns {number} The index of the day.
+   */
+  function getDayIndex(dayString) {
+    let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+    return days.findIndex(d => dayString.includes(d));
+  }
+
+  /**
+   * Parses a time range string (e.g., "10:30 AM - 11:20 AM") into minute values.
+   * @param {string} timeStr - The time string to parse.
+   * @returns {Object} An object containing 'start' (minutes) and 'duration' (minutes).
+   */
+  function parseTimeRange(timeStr) {
+    let parts = timeStr.split("-");
+    let start = parseToMinutes(parts[0].trim());
+    let end = parseToMinutes(parts[1].trim());
+    let duration =  end - start
+    return { "start": start, "duration": duration };
+  }
+
+  /**
+   * Converts a 12-hour time string into minutes from midnight.
+   * @param {string} timeString - The time string (e.g., "1:30 PM").
+   * @returns {number} The time in minutes from 00:00.
+   */
+  function parseToMinutes(timeString) {
+    if (!timeString) return 0;
+    let parts = timeString.split(":");
+    let hour = parseInt(parts[0]);
+    let minute = parseInt(parts[1]);
+    let isPM = timeString.toUpperCase().includes("PM");
+    let isAM = timeString.toUpperCase().includes("AM");
+    if (isPM && hour !== 12) hour += 12;
+    if (isAM && hour === 12) hour = 0;
+    return (hour * 60) + minute;
+  }
+
+  /**
+   * Transitions the UI view to the Cart/Register mode.
+   */
+  function moveToCart() {
+    qs(".content-wrapper").classList.remove("pressed");
+    id("to-cart").classList.add("hidden");
+    id("register-btn").classList.remove("hidden");
+    id("to-schedule-builder").classList.remove("hidden");
+    setTimeout(() => {
+      id("tran-history").classList.remove("hidden");
+    }, 150);
+  }
+
+  /**
+   * Transitions the UI view to the Schedule Builder mode.
+   */
+  function moveToScheduleBiulder() {
+    qs(".content-wrapper").classList.add("pressed");
+    id("to-schedule-builder").classList.add("hidden");
+    id("to-cart").classList.remove("hidden");
+    id("register-btn").classList.add("hidden");
+    id("tran-history").classList.add("hidden");
   }
 
   function addChanges(course, action) {
