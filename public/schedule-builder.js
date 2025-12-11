@@ -50,6 +50,13 @@
       })
   }
 
+  /**
+   * Processes course time information, creates a list element, and appends it to the DOM.
+   * Also handles initial checkbox state if required.
+   * @param {Object} data - The full course data object containing information.
+   * @param {HTMLElement|string} element - The parent element or selector to append the course to.
+   * @param {boolean} startChecked - Whether to check the course's checkbox immediately.
+   */
   function appendCourse(data, element, startChecked) {
     let timeInfo = parseTimeRange(data.information.time);
     data.information.start = timeInfo.start;
@@ -264,6 +271,12 @@
     id("tran-history").classList.add("hidden");
   }
 
+  /**
+   * Fetches data from the given URL using the GET method.
+   * @param {string} url - The URL to request data from.
+   * @returns {Promise<Object>} A promise that resolves to the JSON response data.
+   * @throws {Error} Throws an error if the network request fails or status is not ok.
+   */
   async function getRequest(url) {
     try {
       let res = await fetch(url);
@@ -293,6 +306,10 @@
     return res;
   }
 
+  /**
+   * Handles errors during fetch requests by logging them and displaying a user-friendly message.
+   * @param {Error} error - The error object thrown.
+   */
   function handleError(error) {
     console.error(error)
     id("error").textContent = error.message || "An error occurred.";

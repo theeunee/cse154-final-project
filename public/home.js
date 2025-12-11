@@ -56,14 +56,25 @@
     id("login-page").classList.add("hidden");
     id("error").classList.add("hidden");
   }
-
-    function getCookie(name) {
+  /**
+   * Retrieves the value of a cookie by its name.
+   * @param {string} name - The name of the cookie to retrieve.
+   * @returns {string|null} The value of the cookie if found, otherwise null.
+   */
+  function getCookie(name) {
     return document.cookie
       .split("; ")
       .find(row => row.startsWith(name + "="))
       ?.split("=")[1] || null;
   }
 
+  /**
+   * Sends data to the given URL using the POST method.
+   * @param {string} url - The URL to send data to.
+   * @param {FormData|string} info - The body of the request (e.g., FormData).
+   * @returns {Promise<Object>} A promise that resolves to the JSON response data.
+   * @throws {Error} Throws an error if the network request fails.
+   */
   async function postRequest(url, info) {
     try {
       let res = await fetch(url, {method: "POST", body: info});
@@ -93,6 +104,10 @@
     return res;
   }
 
+  /**
+   * Handles errors during fetch requests by logging them and displaying a user-friendly message.
+   * @param {Error} error - The error object thrown.
+   */
   function handleError(error) {
     console.error(error)
     id("error").textContent = error.message || "An error occurred.";

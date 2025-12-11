@@ -58,6 +58,9 @@
     });
   }
 
+  /**
+   * Toggles the visibility of the cart sidebar and shifts the main content area.
+   */
   function showCart() {
     id("cart").classList.toggle("open");
     qs("main").classList.toggle("shifted");
@@ -134,6 +137,10 @@
     fillColor();
   }
 
+  /**
+   * Iterates through the provided list of courses and appends them to the course container.
+   * @param {Array<Object>} courses - The array of course objects to display.
+   */
   function displayCourses(courses) {
     for (let i = 0; i < courses.length; i++) {
       let courseBlock = createCourseBlock(courses[i]);
@@ -166,6 +173,12 @@
     return block;
   }
 
+  /**
+   * Creates and appends the detailed text content (title, prerequisites, time, etc.)
+   * to the course block section.
+   * @param {HTMLElement} block - The section element to append content to.
+   * @param {Object} data - The course information object.
+   */
   function appendCourseContent(block, data) {
     let title = gen("h2");
     title.textContent = data.number + " ";
@@ -207,6 +220,13 @@
     block.appendChild(genEdu);
   }
 
+  /**
+   * Adds metadata (start/end times, classification tags) to the course block's
+   * dataset and class list to enable filtering.
+   * @param {HTMLElement} block - The course article element.
+   * @param {Object} data - The course information object.
+   * @returns {HTMLElement} The modified course block.
+   */
   function addCourseMetadata(block, data) {
     let [startTime, endTime] = data.time.split(" - ");
     let startMinutes = timeStrToMinutes(startTime);
@@ -220,6 +240,11 @@
     return block;
   }
 
+  /**
+   * Generates a visual star rating component based on the course's rating.
+   * @param {number|null} rating - The numerical rating (0-5) or null if no ratings exist.
+   * @returns {HTMLElement} The DOM element containing the star visualization.
+   */
   function createStar(rating) {
     let block = gen("article");
     if (rating === null) {
@@ -244,6 +269,11 @@
     return block;
   }
 
+  /**
+   * Creates an "Add to Cart" button for a specific course.
+   * @param {string} course - The course number/ID.
+   * @returns {HTMLButtonElement} The created button element.
+   */
   function createButton(course) {
     let button = gen("button");
     button.textContent = "Add to Cart";
@@ -254,6 +284,10 @@
     return button;
   }
 
+  /**
+   * Updates the visual fill color and text labels of the dual-handle time slider
+   * based on the current values.
+   */
   function fillColor() {
     let startTime = parseInt(id("time-slider1").value);
     let endTime = parseInt(id("time-slider2").value);
@@ -265,6 +299,11 @@
     id("end-time").textContent = formatTime(id("time-slider2").value);
   }
 
+  /**
+   * Formats a time value (in minutes from midnight) into a 12-hour string (e.g., "1:30 PM").
+   * @param {number} val - The time in minutes.
+   * @returns {string} The formatted time string.
+   */
   function formatTime(val) {
     let hour24 = Math.floor(val / 60);
     let minute = val % 60;
@@ -293,6 +332,12 @@
     return hour * 60 + minute;
   }
 
+  /**
+   * Fetches data from the given URL using the GET method.
+   * @param {string} url - The URL to request data from.
+   * @returns {Promise<Object>} A promise that resolves to the JSON response data.
+   * @throws {Error} Throws an error if the network request fails or status is not ok.
+   */
   async function getRequest(url) {
     try {
       let res = await fetch(url);
@@ -322,6 +367,10 @@
     return res;
   }
 
+  /**
+   * Handles errors during fetch requests by logging them and displaying a user-friendly message.
+   * @param {Error} error - The error object thrown.
+   */
   function handleError(error) {
     console.error(error)
     id("error").textContent = error.message || "An error occurred.";

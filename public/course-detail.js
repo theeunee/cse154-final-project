@@ -140,6 +140,12 @@
     return fieldDOM;
   }
 
+  /**
+   * Fetches data from the given URL using the GET method.
+   * @param {string} url - The URL to request data from.
+   * @returns {Promise<Object>} A promise that resolves to the JSON response data.
+   * @throws {Error} Throws an error if the network request fails or status is not ok.
+   */
   async function getRequest(url) {
     try {
       let res = await fetch(url);
@@ -169,6 +175,10 @@
     return res;
   }
 
+  /**
+   * Handles errors during fetch requests by logging them and displaying a user-friendly message.
+   * @param {Error} error - The error object thrown.
+   */
   function handleError(error) {
     console.error(error)
     id("error").textContent = error.message || "An error occurred.";

@@ -9,6 +9,10 @@
 (function (){
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the page by retrieving the username from cookies and displaying it.
+   * Defaults to "Guest" if no username cookie is found.
+   */
   function init() {
     let username = getCookie("username");
     if (!username)  {
@@ -17,7 +21,11 @@
       id("username").textContent = username;
     }
   }
-
+  /**
+   * Retrieves the value of a cookie by its name.
+   * @param {string} name - The name of the cookie to retrieve.
+   * @returns {string|null} The value of the cookie if found, otherwise null.
+   */
   function getCookie(name) {
     return document.cookie
       .split("; ")
