@@ -6,53 +6,57 @@
   The cart page where users can review selected courses and confirm their enrollment.
 -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Registration & Schedule Builder</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="registration.css">
-    <link rel="stylesheet" href="schedule-builder.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <script src="index.js"></script>
-    <script src="user.js"></script>
-    <script src="cart.js"></script>
-    <script src="schedule-builder.js"></script>
-    <script src="registration.js"></script>
-  </head>
-  <body>
-    <header>
-      <nav id="nav-bar">
-        <a id="home" href="home.html">Home</a>
-        <span id="username">Account</span>
-        <img src="images/login-white.png" alt="logout" id="logout">
-      </nav>
-    </header>
-    <main class="center">
-      <section id="success" class="hidden">
-        <h1>Congrats! You have successfully registered!</h1>
-      </section>
-      <!-- TODO_DATABASE -->
-      <img src="images/arrow-right.png" id="to-schedule-builder">
-      <img src="images/arrow-left.png" id="to-cart" class="hidden">
-      <button id="register-btn">Register</button>
-      <div class="content-wrapper">
-        <div class="left-column">
-          <section id="cart" class="center">
-            <h1>Cart</h1>
-            <table>
-              <thead>
-                <tr class="column">
-                  <th scope="col"></th>
-                  <th scope="col">Course</th>
-                  <th scope="col">Location</th>
-                  <th scope="col">Time</th>
-                  <th scope="col">Weekday</th>
-                  <th scope="col">Credit</th>
-                  <th scope="col"></th>
-                </tr>
-              </thead>
-              <tbody id="cart-table">
-                  <!-- <tr data-course="cse154">
+
+<head>
+  <meta charset="utf-8">
+  <title>Registration & Schedule Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="registration.css">
+  <link rel="stylesheet" href="schedule-builder.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <script src="index.js"></script>
+  <script src="user.js"></script>
+  <script src="cart.js"></script>
+  <script src="schedule-builder.js"></script>
+  <script src="registration.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav id="nav-bar">
+      <a id="home" href="home.html">Home</a>
+      <span id="username">Account</span>
+      <img src="images/login-white.png" alt="logout" id="logout">
+    </nav>
+  </header>
+  <main class="center">
+    <section id="success" class="hidden">
+      <h1>Congrats! You have successfully registered!</h1>
+    </section>
+    <!-- TODO_DATABASE -->
+    <img src="images/arrow-right.png" id="to-schedule-builder">
+    <img src="images/arrow-left.png" id="to-cart" class="hidden">
+    <button id="register-btn">Register</button>
+    <div class="content-wrapper">
+      <div class="left-column">
+        <section id="cart" class="center">
+          <h1>Cart</h1>
+          <table>
+            <thead>
+              <tr class="column">
+                <th scope="col"></th>
+                <th scope="col">Course</th>
+                <th scope="col">Location</th>
+                <th scope="col">Time</th>
+                <th scope="col">Weekday</th>
+                <th scope="col">Credit</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="cart-table">
+              <!-- <tr data-course="cse154">
                     <td><input type="checkbox" name="select" class="register"></td>
                     <td scope="row">CSE 154 </td>
                     <td>LOW 115</td>
@@ -61,24 +65,24 @@
                     <td>5</td>
                     <td><img src="images/trash-can.png" class="delete"></td>
                   </tr> -->
-              </tbody>
-            </table>
-          </section>
-          <section id="registered-courses">
-            <h1>Registered Courses</h1>
-            <table>
-              <thead>
-                <tr class="column">
-                  <th scope="col">Course</th>
-                  <th scope="col">Location</th>
-                  <th scope="col">Time</th>
-                  <th scope="col">Weekday</th>
-                  <th scope="col">Credit</th>
-                  <th scope="col"></th>
-                </tr>
-              </thead>
-              <tbody id="registered-table">
-                <!-- <tr data-course="CSE 416">
+            </tbody>
+          </table>
+        </section>
+        <section id="registered-courses">
+          <h1>Registered Courses</h1>
+          <table>
+            <thead>
+              <tr class="column">
+                <th scope="col">Course</th>
+                <th scope="col">Location</th>
+                <th scope="col">Time</th>
+                <th scope="col">Weekday</th>
+                <th scope="col">Credit</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody id="registered-table">
+              <!-- <tr data-course="CSE 416">
                   <td scope="row">CSE 416</td>
                   <td>LOW 115</td>
                   <td>11:00 AM - 12:20 PM</td>
@@ -86,132 +90,132 @@
                   <td>5</td>
                   <td><img src="images/drop.png" class="drop"></td>
                 </tr> -->
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row" colspan="3">Total Credits</th>
-                  <td>13</td>
-                </tr>
-              </tfoot>
-            </table>
-          </section>
-          <section id="tran-history">
-            <article>
-              <h3>date</h3>
-              <ul>
-                <li>Dropped CSE154</li>
-                <li>Registered CSE160</li>
-              </ul>
-            </article>
-            <article>
-              <h3>date</h3>
-              <ul>
-                <li>Dropped CSE154</li>
-                <li>Registered CSE160</li>
-              </ul>
-            </article>
-          </section>
-        </div>
-        <div class="right-column">
-          <h1>Schedule Builder</h1>
-          <div class="devide">
-            <section id="schedule-builder">
-              <div id="schedule-header">
-                <div id="time-spacer"></div>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-              </div>
-              <div id="schedule-container">
-                <div id="schedule-overlay"></div>
-                <div id="schedule-timeline">
-                  <ul>
-                    <li><span>08:00</span></li>
-                    <li><span></span></li>
-                    <li><span>09:00</span></li>
-                    <li><span></span></li>
-                    <li><span>10:00</span></li>
-                    <li><span></span></li>
-                    <li><span>11:00</span></li>
-                    <li><span></span></li>
-                    <li><span>12:00</span></li>
-                    <li><span></span></li>
-                    <li><span>13:00</span></li>
-                    <li><span></span></li>
-                    <li><span>14:00</span></li>
-                    <li><span></span></li>
-                    <li><span>15:00</span></li>
-                    <li><span></span></li>
-                    <li><span>16:00</span></li>
-                    <li><span></span></li>
-                    <li><span>17:00</span></li>
-                    <li><span></span></li>
-                    <li><span>18:00</span></li>
-                  </ul>
-              </div>
-              </div>
-            </section>
-            <section id="courses">
-              <section id="inCart">
-                <h2>Cart</h2>
-                <ul>
-                </ul>
-              </section>
-              <section id="inRegister">
-                <h2>Registered Courses</h2>
-                <ul>
-                </ul>
-              </section>
-            </section>
-          </div>
-
-        </div>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Total Credits</th>
+                <td>13</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+        <section id="tran-history">
+          <article>
+            <h3>date</h3>
+            <ul>
+              <li>Dropped CSE154</li>
+              <li>Registered CSE160</li>
+            </ul>
+          </article>
+          <article>
+            <h3>date</h3>
+            <ul>
+              <li>Dropped CSE154</li>
+              <li>Registered CSE160</li>
+            </ul>
+          </article>
+        </section>
       </div>
+      <div class="right-column">
+        <h1>Schedule Builder</h1>
+        <div class="devide">
+          <section id="schedule-builder">
+            <div id="schedule-header">
+              <div id="time-spacer"></div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+            </div>
+            <div id="schedule-container">
+              <div id="schedule-overlay"></div>
+              <div id="schedule-timeline">
+                <ul>
+                  <li><span>08:00</span></li>
+                  <li><span></span></li>
+                  <li><span>09:00</span></li>
+                  <li><span></span></li>
+                  <li><span>10:00</span></li>
+                  <li><span></span></li>
+                  <li><span>11:00</span></li>
+                  <li><span></span></li>
+                  <li><span>12:00</span></li>
+                  <li><span></span></li>
+                  <li><span>13:00</span></li>
+                  <li><span></span></li>
+                  <li><span>14:00</span></li>
+                  <li><span></span></li>
+                  <li><span>15:00</span></li>
+                  <li><span></span></li>
+                  <li><span>16:00</span></li>
+                  <li><span></span></li>
+                  <li><span>17:00</span></li>
+                  <li><span></span></li>
+                  <li><span>18:00</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+          <section id="courses">
+            <section id="inCart">
+              <h2>Cart</h2>
+              <ul>
+              </ul>
+            </section>
+            <section id="inRegister">
+              <h2>Registered Courses</h2>
+              <ul>
+              </ul>
+            </section>
+          </section>
+        </div>
 
-      <section id="warning" class="hidden">
-        <h1>WARNING</h1>
-        <section id="register-section">
-          <p>Are you sure to register the following courses?</p>
-          <li id="register-list">
-          </li>
-        </section>
-        <section id="drop-section">
-          <p>Are you sure to drop following courses?</p>
-          <li id="drop-list">
-          </li>
-        </section>
-        <button id="decline">Decline</button>
-        <button id="confirm">Confirm</button>
-      </section>
-      <section id="no-change" class="hidden">
-        <h1>NO CLASSES TO MAKE CHANGE</h1>
-        <p>You didn't select any classes to register or drop.</p>
-        <button id="go-back">Go Back</button>
-      </section>
-      <section id="time-conflict" class="hidden">
-        <h1>TIME CONFLICT</h1>
-        <p>Following classes have time conflict. Please fix it.</p>
-        <ul id="conflicting-classes">
-          <li>
-          </li>
-        </ul>
-        <button class="go-back">Go Back</button>
-      </section>
+      </div>
+    </div>
 
-      <section id="schedule-conflict" class="hidden">
-        <img src="images/delete-button-in-cart.svg" alt="delete button" id="error-del-btn">
+    <section id="warning" class="hidden">
+      <h1>WARNING</h1>
+      <section id="register-section">
+        <p>Are you sure to register the following courses?</p>
+        <li id="register-list">
+        </li>
       </section>
-    </main>
-    <!-- <footer>
+      <section id="drop-section">
+        <p>Are you sure to drop following courses?</p>
+        <li id="drop-list">
+        </li>
+      </section>
+      <button id="decline">Decline</button>
+      <button id="confirm">Confirm</button>
+    </section>
+    <section id="no-change" class="hidden">
+      <h1>NO CLASSES TO MAKE CHANGE</h1>
+      <p>You didn't select any classes to register or drop.</p>
+      <button id="go-back">Go Back</button>
+    </section>
+    <section id="time-conflict" class="hidden">
+      <h1>TIME CONFLICT</h1>
+      <p>Following classes have time conflict. Please fix it.</p>
+      <ul id="conflicting-classes">
+        <li>
+        </li>
+      </ul>
+      <button class="go-back">Go Back</button>
+    </section>
+
+    <section id="schedule-conflict" class="hidden">
+      <img src="images/delete-button-in-cart.svg" alt="delete button" id="error-del-btn">
+    </section>
+  </main>
+  <!-- <footer>
       <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
     </footer> -->
-  </body>
+</body>
+
 </html>
 
 <!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213. arrow right and left-->
 <!--TODO https://www.freepik.com/icon/arrow-pointing-down_66783 -->
 <!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   logouticon-->
 <!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   trashcanicon-->
-

@@ -8,53 +8,62 @@
 -->
 
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="home.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <script src="index.js"></script>
-    <script src="home.js"></script>
-    <script src="user.js"></script>
-  </head>
-  <body>
-    <header>
-      <nav id="nav-bar" class="hidden">
-        <a id="home" href="home.html">Home</a>
-        <span id="username">Account</span>
-        <img src="images/login-white.png" alt="logout" id="logout">
-      </nav>
-    </header>
-    <main>
 
-      <section id="login-page">
-        <h1>Login</h1>
-        <form id="login-form">
-          <label>Username: <input type="username" name="username" class="info" required></label>
-          <label>Password: <input type="password" name="password" id="password" class="info" required></label>
-          <p><input type="checkbox" id="show-password">Show Password</p>
-          <button id="login">Login</button>
-          <label>Save login information<input type="checkbox" name="save" id="save"></label>
-        </form>
-      </section>
+<head>
+  <meta charset="utf-8">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <script src="index.js"></script>
+  <script src="home.js"></script>
+  <script src="user.js"></script>
+</head>
 
-      <p id="error" class="hidden">An error occurred- please try again!</p>
+<body>
+  <header>
+    <nav id="nav-bar" class="hidden">
+      <a id="home" href="home.html">Home</a>
+      <span id="username">Account</span>
+      <img src="images/login-white.png" alt="logout" id="logout">
+    </nav>
+  </header>
+  <main>
 
-      <section id="navigation" class="hidden">
-        <img src="images/desk.jpg" alt="education">
-        <ul>
-          <li><a href="find-courses.html">Find Courses</a></li>
-          <li><a href="history.html">Class History</a></li>
-          <li><a href="registration.html">My Cart & Schedule Builder</a></li>
-        </ul>
-      </section>
-    </main>
-    <footer class="hidden">
-      <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon.</a>
-      <a href="https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E3%81%9D%E3%81%B0%E3%81%AB%E5%BA%A7%E3%81%A3%E3%81%A6%E6%9C%AC%E3%82%92%E9%96%8B%E3%81%8F%E4%BA%BA-1-YQiOijio8"
-        title="random education pic">Background image by Andrik Langfield on Unsplash.</a>
-    </footer>
-  </body>
+    <section id="login-page">
+      <h1>Login</h1>
+      <form id="login-form">
+        <label>Username: <input type="username" name="username" class="info" required></label>
+        <label>Password: <input type="password" name="password" id="password" class="info" required>
+        </label>
+        <p><input type="checkbox" id="show-password">Show Password</p>
+        <button id="login">Login</button>
+        <label>Save login information<input type="checkbox" name="save" id="save"></label>
+      </form>
+    </section>
+
+    <p id="error" class="hidden">An error occurred- please try again!</p>
+
+    <section id="navigation" class="hidden">
+      <img src="images/desk.jpg" alt="education">
+      <ul>
+        <li><a href="find-courses.html">Find Courses</a></li>
+        <li><a href="history.html">Class History</a></li>
+        <li><a href="registration.html">My Cart &amp; Schedule Builder</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="hidden">
+    <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 -
+      Flaticon.</a>
+    <a href="https://unsplash.com/ja/%E5%86%99%E7%9C%9F/%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E3%81%9D%E3%81%B0%E3%81%AB%E5%BA%A7%E3%81%A3%E3%81%A6%E6%9C%AC%E3%82%92%E9%96%8B%E3%81%8F%E4%BA%BA-1-YQiOijio8"
+      title="random education pic">Background image by Andrik Langfield on Unsplash.</a>
+  </footer>
+</body>
+
 </html>

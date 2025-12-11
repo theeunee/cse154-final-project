@@ -6,80 +6,84 @@
   Displays a searchable list of available courses with filters and options to view more details.
 -->
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Find Courses</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="find-courses.css">
-    <link rel="stylesheet" href="toggle-cart.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <script src="index.js"></script>
-    <script src="user.js"></script>
-    <script src="find-courses.js"></script>
-    <script src="cart.js"></script>
-  </head>
-  <body>
-    <header>
-      <nav id="nav-bar">
-        <a id="home" href="home.html">Home</a>
-        <span id="username">Account</span>
-        <img src="images/login-white.png" alt="logout" id="logout">
-      </nav>
-    </header>
-    <main>
-      <!-- <img src="images/sidebar.png" alt="sidebar" id="sidebar"> -->
-      <img src="images/cart-btn.png" alt="cart button" id="cart-btn">
-      <section id="search-bar">
-        <h1>Find Courses</h1>
-        <section id="search-bar-set">
-          <input type="search" id="search" placeholder="Search using a course code or a keyword (e.g., CSE, programming).">
-          <img src="images/search.png" alt="search" id="search-button">
-        </section>
-          <article id="advanced-search">
-            <article id="general-education" class="filter">
-              <h2>General Education:</h2>
-              <div>
-                <button>C</button>
-                <button>DIV</button>
-                <button>SSc</button>
-                <button>NSc</button>
-                <button>RSN</button>
-                <button>A&H</button>
-                <button>W</button>
-              </div>
-            </article>
-            <article id="weekday" class="filter">
-              <h2>Days:</h2>
-              <div>
-                <button>Mon</button>
-                <button>Tue</button>
-                <button>Wed</button>
-                <button>Thu</button>
-                <button>Fri</button>
-                <button>Sat</button>
-              </div>
-            </article>
-            <article id="time">
-              <h2>Time:</h2>
-              <div id="time-slider-container">
-                <p><span id="start-time">00:00 AM</span> - <span id="end-time">12:00 PM</span></p>
-                <div id="time-slider">
-                  <div id="slider-track"></div>
-                  <div id="slider-range"></div>
-                  <input type="range" id="time-slider1" min="480" max="1080" step="10" value="480">
-                  <input type="range" id="time-slider2" min="480" max="1080" step="10" value="1080">
-                </div>
-              </div>
-            </article>
-            </article>
-          </article>
-        </section>
-      <img src="images/grid.png" alt="search view button for grid" class="layout-btn">
-      <img src="images/list.png" alt="search view button for list" class="layout-btn hidden">
-      <section id="courses-container">
-        <p id="error" class="hidden">An error occurred- please try again!</p>
-        <p id="no-" class="hidden">No course found. Please change the filter!</p>
-        <!-- <article class="course-block">
+
+<head>
+  <meta charset="utf-8">
+  <title>Find Courses</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="find-courses.css">
+  <link rel="stylesheet" href="toggle-cart.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <script src="index.js"></script>
+  <script src="user.js"></script>
+  <script src="find-courses.js"></script>
+  <script src="cart.js"></script>
+</head>
+
+<body>
+  <header>
+    <nav id="nav-bar">
+      <a id="home" href="home.html">Home</a>
+      <span id="username">Account</span>
+      <img src="images/login-white.png" alt="logout" id="logout">
+    </nav>
+  </header>
+  <main>
+    <!-- <img src="images/sidebar.png" alt="sidebar" id="sidebar"> -->
+    <img src="images/cart-btn.png" alt="cart button" id="cart-btn">
+    <section id="search-bar">
+      <h1>Find Courses</h1>
+      <section id="search-bar-set">
+        <input type="search" id="search"
+          placeholder="Search using a course code or a keyword (e.g., CSE, programming).">
+        <img src="images/search.png" alt="search" id="search-button">
+      </section>
+      <article id="advanced-search">
+        <article id="general-education" class="filter">
+          <h2>General Education:</h2>
+          <div>
+            <button>C</button>
+            <button>DIV</button>
+            <button>SSc</button>
+            <button>NSc</button>
+            <button>RSN</button>
+            <button>A&H</button>
+            <button>W</button>
+          </div>
+        </article>
+        <article id="weekday" class="filter">
+          <h2>Days:</h2>
+          <div>
+            <button>Mon</button>
+            <button>Tue</button>
+            <button>Wed</button>
+            <button>Thu</button>
+            <button>Fri</button>
+            <button>Sat</button>
+          </div>
+        </article>
+        <article id="time">
+          <h2>Time:</h2>
+          <div id="time-slider-container">
+            <p><span id="start-time">00:00 AM</span> - <span id="end-time">12:00 PM</span></p>
+            <div id="time-slider">
+              <div id="slider-track"></div>
+              <div id="slider-range"></div>
+              <input type="range" id="time-slider1" min="480" max="1080" step="10" value="480">
+              <input type="range" id="time-slider2" min="480" max="1080" step="10" value="1080">
+            </div>
+          </div>
+        </article>
+      </article>
+    </section>
+    <img src="images/grid.png" alt="search view button for grid" class="layout-btn">
+    <img src="images/list.png" alt="search view button for list" class="layout-btn hidden">
+    <section id="courses-container">
+      <p id="error" class="hidden">An error occurred- please try again!</p>
+      <p id="no" class="hidden">No course found. Please change the filter!</p>
+      <!-- <article class="course-block">
           <section class="click-to-detail">
             <h2>COURSE NAME</h2>
             <hr>
@@ -95,30 +99,35 @@
           </article>
           <button type="button" id="add-cart">Add to cart</button>
         </article> -->
-      </section>
+    </section>
 
-      <section id="cart">
-        <h2>Cart</h2>
-        <section id="cart-container">
-          <!-- <article id="cart-block">
+    <section id="cart">
+      <h2>Cart</h2>
+      <section id="cart-container">
+        <!-- <article id="cart-block">
             <img src="images/delete-button-in-cart.svg" alt="delete button" class="del-btn">
             <p><span>CSE154</span>(<span>5</span>)</p>
             <p>Web programming</p>
             <p>M, Tu 11:30 AM - 12:30 PM</p>
           </article> -->
-        </section>
-        <img src="images/right.png" alt="right arrow" id="cart-arrow">
       </section>
-    </main>
-    <footer>
-      <a href="https://www.flaticon.com/free-icons/sidebar" title="sidebar icons">Sidebar icons created by bqlqn - Flaticon</a>
-      <a href="https://www.flaticon.com/free-icons/next" title="next icons">Next icons created by th studio - Flaticon</a>
-      <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
-      <a href="https://www.flaticon.com/free-icons/search-bar" title="search bar icons">Search bar icons created by Tanah Basah - Flaticon</a>
-      <a href="https://www.hiclipart.com/free-transparent-background-png-clipart-isvkp/download" title="cart icon">cart icons from HiClip❤︎rt</a>
-      <a href="https://www.svgrepo.com/svg/109643/delete-button" title="delete button">delete icon from SVG Repo</a>
-      <a href="https://www.flaticon.com/free-icon/menu_5368372" title="grid icons">grid icon from Flaticon</a>
-      <a href="https://www.flaticon.com/free-icon/list_151867" title="list icons">list icon from Flaticon</a>
-    </footer>
-  </body>
+      <img src="images/right.png" alt="right arrow" id="cart-arrow">
+    </section>
+  </main>
+  <footer>
+    <a href="https://www.flaticon.com/free-icons/sidebar" title="sidebar icons">Sidebar icons created by bqlqn -
+      Flaticon</a>
+    <a href="https://www.flaticon.com/free-icons/next" title="next icons">Next icons created by th studio - Flaticon</a>
+    <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 -
+      Flaticon</a>
+    <a href="https://www.flaticon.com/free-icons/search-bar" title="search bar icons">Search bar icons created by Tanah
+      Basah - Flaticon</a>
+    <a href="https://www.hiclipart.com/free-transparent-background-png-clipart-isvkp/download" title="cart icon">cart
+      icons from HiClip❤︎rt</a>
+    <a href="https://www.svgrepo.com/svg/109643/delete-button" title="delete button">delete icon from SVG Repo</a>
+    <a href="https://www.flaticon.com/free-icon/menu_5368372" title="grid icons">grid icon from Flaticon</a>
+    <a href="https://www.flaticon.com/free-icon/list_151867" title="list icons">list icon from Flaticon</a>
+  </footer>
+</body>
+
 </html>
