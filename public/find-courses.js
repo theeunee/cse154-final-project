@@ -13,12 +13,18 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Sets up initial view, event listeners for search, filters, and layout toggles.
+   */
   function init() {
     showCourses();
     fillColor();
     initialize();
   }
 
+  /**
+   * Helper to bind specific event listeners for UI elements like the slider and search bar.
+   */
   function initialize() {
     id("search-button").addEventListener("click", showCourses);
     id("cart-btn").addEventListener("click", showCart);
@@ -42,6 +48,9 @@
     }));
   }
 
+  /**
+   * Toggles between list view and grid view layouts.
+   */
   function showLayout() {
     id("courses-container").classList.toggle("list-view");
     qsa(".layout-btn").forEach(btn => {
@@ -54,6 +63,10 @@
     qs("main").classList.toggle("shifted");
   }
 
+  /**
+   * Fetches courses based on the search input and updates the display.
+   * If the search bar is empty, fetches all courses.
+   */
   function showCourses() {
     id("courses-container").innerHTML = "";
     let search = id("search").value;
@@ -67,6 +80,10 @@
       });
     }
 
+  /**
+   * Filters the currently displayed course blocks based on selected tags (GenEd, Weekday)
+   * and the time slider range. Toggles the 'hidden' class on unmatched courses.
+   */
   function applyFilters() {
     let genEdSelected = [];
     let weekdaySelected = [];
@@ -98,6 +115,10 @@
     });
   }
 
+  /**
+   * Handles the dual-handle slider logic, ensuring handles don't cross each other
+   * and maintaining a minimum gap. Updates the slider UI.
+   */
   function slide() {
     let startTime = parseInt(id("time-slider1").value);
     let endTime = parseInt(id("time-slider2").value);
@@ -120,6 +141,11 @@
     }
   }
 
+  /**
+   * Creates a DOM element representing a single course block.
+   * @param {Object} data - The data object for a specific course.
+   * @returns {HTMLElement} The constructed article element for the course.
+   */
   function createCourseBlock(data) {
     let block = gen("article");
     addCourseMetadata(block, data);
@@ -251,6 +277,12 @@
     return time
   }
 
+  /**
+   * Converts a time string (e.g., "2:30 PM") into total minutes from midnight.
+   * Handles 12-hour AM/PM conversion.
+   * @param {string} string - The time string to convert.
+   * @returns {number} Time in minutes.
+   */
   function timeStrToMinutes(string) {
     let [time, ampm] = string.split(" ");
     let [hour, minute] = time.split(":");

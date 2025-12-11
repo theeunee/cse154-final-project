@@ -6,6 +6,9 @@
   window.addToCart = addToCart;
   window.removeFromCart = removeFromCart;
 
+  /**
+   * Loads the cart from local storage and fetches details for each item to display.
+   */
   function setCart() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems.forEach(courseNum => {
@@ -17,6 +20,10 @@
     });
   }
 
+  /**
+   * Adds the selected course to local storage "cart" if not already present.
+   * Triggered by button clicks on other pages.
+   */
   function addToCart() {
     let course = this.dataset.course;
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -32,12 +39,20 @@
     }
   }
 
+  /**
+   * Removes the specified course from the local storage "cart" array.
+   * @param {string} course - The course number to remove.
+   */
   function removeFromCart(course) {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems = cartItems.filter(item => item !== course);
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }
 
+  /**
+   * Creates and appends a DOM element for a new item in the cart sidebar.
+   * @param {Object} item - The course information object.
+   */
   function displayNewItem(item) {
     let newItemBlock = gen("article");
     newItemBlock.classList.add("cart-block");
@@ -96,7 +111,7 @@
   }
 
   function handleError(error) {
-    console.error(error)
+    console.error(error);
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }

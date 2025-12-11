@@ -11,6 +11,9 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the homepage, checks for existing login cookies, and sets up listeners.
+   */
   function init() {
     id("login").addEventListener("click", signIn);
     id("show-password").addEventListener("click", showPassword);
@@ -19,12 +22,20 @@
     }
   }
 
+  /**
+   * Handles the sign-in form submission.
+   * Prevents default submission, gathers form data, and sends a POST request.
+   * @param {Event} event - The click event.
+   */
   function signIn(event) {
     event.preventDefault();
     let info = new FormData(id("login-form"));
     postRequest(API_URL, info).then(display);
   }
 
+  /**
+   * Toggles the password input field type between "password" and "text".
+   */
   function showPassword() {
     let password = id("password")
     if (password.type === "password") {
@@ -34,6 +45,9 @@
     }
   }
 
+  /**
+   * Updates the UI to show the logged-in state (hides login form, shows nav bar).
+   */
   function display() {
     id("username").textContent = getCookie("username");
     qs("title").textContent = "Home";

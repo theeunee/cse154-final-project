@@ -12,6 +12,9 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the page, resets states, and sets up event listeners.
+   */
   function init() {
     reset();
     initialize();
@@ -23,6 +26,10 @@
     });
   }
 
+  /**
+   * Clears current tables and refetches data for the cart, registered courses, and history.
+   * Resets the local "wish" sets.
+   */
   async function initialize() {
     id("cart-table").innerHTML = "";
     id("tran-history").innerHTML = "";
@@ -39,6 +46,10 @@
     getRequest(HISTORY_INFO_URL).then(showHistory);
   }
 
+  /**
+   * Displays the transaction history in the history section.
+   * @param {Array<Object>} data - Array of transaction history groups.
+   */
   function showHistory(data) {
     if (!data || data.length === 0) {
       let msg = gen("p");

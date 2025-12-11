@@ -13,6 +13,9 @@
 
   window.addEventListener("load", init);
 
+  /**
+   * Initializes the page by setting up event listeners and fetching initial course data.
+   */
   function init() {
     id("cart-btn").addEventListener("click", showCart);
     getRequest(COURSE_INFO_URL + COURSE)
@@ -27,11 +30,18 @@
       })
   }
 
+  /**
+   * Toggles the visibility of the cart sidebar and shifts the main content.
+   */
   function showCart() {
     id("cart").classList.toggle("open");
     qs("main").classList.toggle("shifted");
   }
 
+  /**
+   * Populates the DOM with the detailed information of the specific course.
+   * @param {Object} info - The object containing course details (name, professor, description, etc.).
+   */
   function showCourseDetail(info) {
     id("course-name").textContent = info.number + " " + info.name + " (" + info.credit + ")";
     id("professor").textContent = info.professor;
@@ -43,6 +53,10 @@
     id("gen-edu").textContent = info.general ? info.general.join(", ") : "None";
   }
 
+  /**
+   * displays the ratings overview section. Handles the case where no ratings exist.
+   * @param {Object|null} result - The ratings object or null if no ratings exist.
+   */
   function showRatingDetail(result) {
     if (result === null) {
       id("ratings-overview").innerHTML = "";
@@ -60,12 +74,21 @@
     }
   }
 
+  /**
+   * Updates the specific rating field (donut chart and percentage) in the DOM.
+   * @param {Object} result - The result object containing rating numbers.
+   * @param {string} field - The specific field to display (e.g., "difficulty", "usefulness").
+   */
   function showRatings(result, field) {
     let percent = result[field]/5 * 100;
     qs("." + field + ".percentage").textContent = Math.round(percent * 10) / 10 + "%";
     qs("." + field + ".donut-ring").style.setProperty("--percent", percent);
   }
 
+  /**
+   * Iterates through the list of reviews and appends them to the review section.
+   * @param {Array<Object>} reviews - Array of review objects.
+   */
   function displayReviews(reviews) {
     for (let i = 0; i < reviews.length; i++) {
       let curr = reviews[i];
@@ -101,6 +124,12 @@
     }
   }
 
+  /**
+   * Helper function to create a DOM element for a specific rating category within a review.
+   * @param {Object} reviews - The review object containing specific scores.
+   * @param {string} field - The category name (e.g., "Workload").
+   * @returns {HTMLElement} The paragraph element containing the field name and score.
+   */
   function createRate(reviews, field) {
     let fieldDOM = gen("p");
     let rate = gen("span");

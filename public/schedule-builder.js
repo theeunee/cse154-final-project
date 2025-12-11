@@ -13,6 +13,10 @@
 
   let coursesInSchedule = [];
 
+  /**
+   * initialize the page by adding eventlisiner to each check box and show things
+   * that are in cart or already registerd.
+   */
   function init() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems.forEach(course => {
@@ -33,6 +37,12 @@
     })
   }
 
+  /**
+   * Fetches course details and appends the course to the schedule display.
+   * @param {string} courseName - The identifier/number of the course.
+   * @param {HTMLElement|string} element - The DOM element (or selector) to append the list item to.
+   * @param {boolean} startChecked - Whether the course checkbox should be checked by default.
+   */
   function fetchAndDisplayCourse(courseName, element, startChecked) {
     getRequest(GET_COURSE_DETAIL + courseName)
       .then(data => {
@@ -59,6 +69,11 @@
     }
   }
 
+  /**
+   * Creates a list item element for the schedule sidebar with a checkbox.
+   * @param {Object} data - The course information object.
+   * @returns {HTMLLIElement} The created list item element.
+   */
   function createScheduleListElement(data) {
     let li = gen("li");
     let checkbox = gen("input");
@@ -74,6 +89,13 @@
     return li;
   }
 
+  /**
+   * Toggles a course's visual blocks on the schedule overlay based on checkbox state.
+   * Handles conflict detection and error messaging.
+   * @param {Object} course - The course object containing time and schedule info.
+   * @param {boolean} isChecked - The state of the checkbox (true if adding, false if removing).
+   * @param {HTMLInputElement} checkboxEl - The checkbox element itself (to uncheck on conflict).
+   */
   function toggleCourseOnSchedule(course, isChecked, checkboxEl) {
     if (isChecked) {
       let conflictingCourse = findConflict(course);
@@ -97,6 +119,11 @@
     }
   }
 
+  /**
+   * Checks if the new course conflicts with any currently scheduled courses.
+   * @param {Object} newCourse - The course object to check for conflicts.
+   * @returns {boolean|Array<string>} False if no conflict, or an array of conflicting course numbers.
+   */
   function findConflict(newCourse) {
     let confictCourses = [];
     for (let course of coursesInSchedule) {
@@ -116,12 +143,21 @@
     }
   }
 
+  /**
+   * Removes the visual blocks associated with a specific course from the schedule.
+   * @param {Object} course - The course object containing the number/ID.
+   */
   function removeCourseBlocks(course) {
     let className = `.block-${course.number.replace(/\s+/g, '')}`;
     let blocks = qsa(className);
     blocks.forEach(block => block.remove());
   }
 
+  /**
+   * Adds visual blocks to the schedule overlay for a specific course.
+   * Assigns a unique color to the course if possible.
+   * @param {Object} course - The course object to add to the visual schedule.
+   */
   function addCourseBlocks(course) {
     let usedColors = coursesInSchedule.map(course => course.assignedColor);
     let assignedColor = "color1";
@@ -142,6 +178,13 @@
     }
   }
 
+  /**
+   * Renders a single time block on the schedule grid.
+   * @param {string} day - The day of the week (e.g., "Mon").
+   * @param {Object} timeRange - Object containing 'start' (minutes from midnight) and 'duration'.
+   * @param {string} courseNumber - The course number to display on the block.
+   * @param {string} color - The CSS class for the background color.
+   */
   function showBlock(day, timeRange, courseNumber, color) {
     let dayIndex = getDayIndex(day);
     let block = gen("div");
@@ -157,11 +200,21 @@
     id("schedule-overlay").appendChild(block);
   }
 
+  /**
+   * Helper to get the index (0-4) of a day string (e.g., "Mon" -> 0).
+   * @param {string} dayString - The day string.
+   * @returns {number} The index of the day.
+   */
   function getDayIndex(dayString) {
     let days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
     return days.findIndex(d => dayString.includes(d));
   }
 
+  /**
+   * Parses a time range string (e.g., "10:30 AM - 11:20 AM") into minute values.
+   * @param {string} timeStr - The time string to parse.
+   * @returns {Object} An object containing 'start' (minutes) and 'duration' (minutes).
+   */
   function parseTimeRange(timeStr) {
     let parts = timeStr.split("-");
     let start = parseToMinutes(parts[0].trim());
@@ -170,6 +223,11 @@
     return { "start": start, "duration": duration };
   }
 
+  /**
+   * Converts a 12-hour time string into minutes from midnight.
+   * @param {string} timeString - The time string (e.g., "1:30 PM").
+   * @returns {number} The time in minutes from 00:00.
+   */
   function parseToMinutes(timeString) {
     if (!timeString) return 0;
     let parts = timeString.split(":");
@@ -182,6 +240,9 @@
     return (hour * 60) + minute;
   }
 
+  /**
+   * Transitions the UI view to the Cart/Register mode.
+   */
   function moveToCart() {
     qs(".content-wrapper").classList.remove("pressed");
     id("to-cart").classList.add("hidden");
@@ -192,6 +253,9 @@
     }, 150);
   }
 
+  /**
+   * Transitions the UI view to the Schedule Builder mode.
+   */
   function moveToScheduleBiulder() {
     qs(".content-wrapper").classList.add("pressed");
     id("to-schedule-builder").classList.add("hidden");
