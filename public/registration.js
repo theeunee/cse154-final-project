@@ -124,7 +124,7 @@
   }
 
   function confirm() {
-    let info = new FormData();
+    let info = new URLSearchParams();
     if (wishToRegister.size === 0) {
       info.append("register", "");
     } else {
@@ -141,8 +141,12 @@
       });
     }
 
+
+    console.log("sending params:", [...info.entries()]);
+
     postRequest(REGISTER_URL, info)
-      .then(data => registration(data.results));
+      .then(registration)
+      .catch(err => console.error(err));
     reset();
     // setTimeout(() => {
     //   id("success").classList.add("hidden");
@@ -150,7 +154,7 @@
   }
 
   function registration(data) {
-    data.forEach(object => makeAction(object));
+    data.results.forEach(object => makeAction(object));
   }
 
   function makeAction(object) {
