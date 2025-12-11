@@ -1,16 +1,12 @@
-/**
- * Name: Lucy, Yorika
- * Date: November 3rd, 2025
- * Section: AB, AC
- * Cart.js for the cart page, allowing the user to register their courses.
- */
+
 "use strict";
 (function() {
   const TRASH_IMG = "images/trash-can.png";
   const DROP_IMG = "images/drop.png";
-  const HISTORY_INFO_URL = "/lurika/user/history";
-  const REGISTERED_INFO_URL = "/lurika/user/course";
   const GET_COURSE_DETAIL = "/lurika/detail/"
+  const REGISTERED_INFO_URL = "/lurika/user/course";
+  const HISTORY_INFO_URL = "/lurika/user/history";
+  const REGISTER_URL = "/lurika/register";
   let wishToRegister = new Set();
   let wishToDrop = new Set();
 
@@ -30,19 +26,16 @@
   async function initialize() {
     id("cart-table").innerHTML = "";
     id("tran-history").innerHTML = "";
-    id("registered-table").innerHTML = "";
+    id("register-table").innerHTML = "";
+    wishToRegister = new Set();
+    wishToDrop = new Set();
+
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems.forEach(course => {
-      getRequest(GET_COURSE_DETAIL + course)
-        .then(data => createRow(data.information, "cart"))
-        .then(row => id("cart-table").appendChild(row));
-    })
+    cartItems.forEach(course => addChanges(course, "cart"))
+
     let info = await getRequest(REGISTERED_INFO_URL);
-    info.register.forEach(course => {
-      getRequest(GET_COURSE_DETAIL + course)
-        .then(data => createRow(data.information, "register"))
-        .then(row => id("registered-table").appendChild(row));
-    })
+    info.register.forEach(course => addChanges(course, "register"));
+
     getRequest(HISTORY_INFO_URL).then(showHistory);
   }
 
@@ -120,27 +113,71 @@
   }
 
   function confirm() {
-    // TODO
+    let info = new FormData();
+    if (wishToRegister.size === 0) {
+      info.append("register", "");
+    } else {
+      wishToRegister.forEach(course => {
+        info.append("register", course);
+      });
+    }
+
+    if (wishToDrop.size === 0) {
+      info.append("drop", "");
+    } else {
+      wishToDrop.forEach(course => {
+        info.append("drop", course);
+      });
+    }
+
+    postRequest(REGISTER_URL, info)
+      .then(data => registration(data.results));
     reset();
-    id("cart-table").innerHTML = "";
-    setTimeout(() => {
-      id("success").classList.add("hidden");
-    }, 2000);
+    // setTimeout(() => {
+    //   id("success").classList.add("hidden");
+    // }, 2000);
+  }
+
+  function registration(data) {
+    data.forEach(object => makeAction(object));
+  }
+
+  function makeAction(object) {
+    if (object.status === "Success") {
+      if (object.action === "Registered") {
+        removeFromDisplay(object.course, "cart");
+        addChanges(object.course, "register");
+      } else if (object.action === "Dropped"){
+        removeFromDisplay(object.course, "register");
+      }
+    } else {
+      let li = gen("li");
+      li.textContent = object.course + ": " + object.reason;
+      id("failed-classes").appendChild(li);
+    }
+  }
+
+  function removeFromDisplay(course, position) {
+    qs(`#${position}-table tr[data-course="${course}"]`).remove();
+    console.log(`#${position}-table tr[data-course="${course}"]`)
+    if (wishToRegister.has(course)) {
+      wishToRegister.delete(course);
+    }
+    if (wishToDrop.has(course)) {
+      wishToDrop.delete(course);
+    }
   }
 
   function reset() {
     id("register-list").innerHTML = "";
     id("drop-list").innerHTML = "";
     id("warning").classList.add("hidden");
-    wishToRegister = new Set();
-    wishToDrop = new Set();
   }
 
-  function removeFromDisplay(course) {
-    qs(`tr[data-course="${course}"]`).remove();
-    if (wishToRegister.includes(course)) {
-      wishToRegister.delete(course);
-    }
+  function addChanges(course, action) {
+    getRequest(GET_COURSE_DETAIL + course)
+      .then(data => createRow(data.information, action))
+      .then(row => id(action + "-table").appendChild(row));
   }
 
   function createRow(data, type) {
@@ -180,7 +217,7 @@
       image.addEventListener("click", () => {
         let course = row.dataset.course;
         removeFromCart(course);
-        removeFromDisplay(course);
+        removeFromDisplay(course, "cart");
       });
     } else {
       image.src = DROP_IMG;

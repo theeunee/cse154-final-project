@@ -34,7 +34,7 @@
 
   function removeFromCart(course) {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
-    cartItems = cartItems.filter(item => item.number !== course);
+    cartItems = cartItems.filter(item => item !== course);
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }
 
