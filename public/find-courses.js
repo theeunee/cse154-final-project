@@ -1,8 +1,8 @@
 /**
  * Name: Lucy, Yorika
- * Date: November 3rd, 2025
  * Section: AB, AC
- * Cart.js for the cart page, allowing the user to register their courses.
+ * This file powers the interactive course search page, including filtering,
+ * time-range selection, and adding courses to a shopping cart.
  */
 "use strict";
 (function() {
@@ -14,7 +14,7 @@
   window.addEventListener("load", init);
 
   /**
-   * Sets up initial view, event listeners for search, filters, and layout toggles.
+   * Initializes the course search page and prepares interactive controls.
    */
   function init() {
     showCourses();
@@ -23,7 +23,7 @@
   }
 
   /**
-   * Helper to bind specific event listeners for UI elements like the slider and search bar.
+   * Configures the search, filter, layout, and time controls for user interaction.
    */
   function initialize() {
     id("search-button").addEventListener("click", showCourses);
@@ -49,7 +49,7 @@
   }
 
   /**
-   * Toggles between list view and grid view layouts.
+   * Switches the course display between different layout styles (e.g., list vs. grid).
    */
   function showLayout() {
     id("courses-container").classList.toggle("list-view");
@@ -59,7 +59,7 @@
   }
 
   /**
-   * Toggles the visibility of the cart sidebar and shifts the main content area.
+   * Shows or hides the course cart and updates the main content layout accordingly.
    */
   function showCart() {
     id("cart").classList.toggle("open");
@@ -67,8 +67,8 @@
   }
 
   /**
-   * Fetches courses based on the search input and updates the display.
-   * If the search bar is empty, fetches all courses.
+   * Loads and displays courses that match the current search query.
+   * If no query is provided, displays all available courses.
    */
   function showCourses() {
     id("courses-container").innerHTML = "";
@@ -83,9 +83,9 @@
       });
     }
 
+
   /**
-   * Filters the currently displayed course blocks based on selected tags (GenEd, Weekday)
-   * and the time slider range. Toggles the 'hidden' class on unmatched courses.
+   * Updates which courses are visible based on the selected filters and time range.
    */
   function applyFilters() {
     let genEdSelected = [];
