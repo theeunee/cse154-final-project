@@ -140,13 +140,15 @@ app.get("/lurika/courses", async function(req, res) {
     let courses = await db.all(baseQuery, variables);
     await db.close();
     if (!courses || courses.length === 0) {
-      res.status(400).type("text").send("No Course Found!");
+      res.status(400).type("text")
+        .send("No Course Found!");
     } else {
       let parsedCourses = courses.map(course => parseCourses(course));
       res.type("json").send({ courses: parsedCourses });
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -159,7 +161,8 @@ app.get("/lurika/detail/:course", async function(req, res) {
     let parsedInfo = parseCourses(info);
     if (!info || !course) {
       await db.close();
-      res.status(400).type("text").send("No such class exists.");
+      res.status(400).type("text")
+        .send("No such class exists.");
     } else {
       let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
       await db.close();
@@ -170,7 +173,8 @@ app.get("/lurika/detail/:course", async function(req, res) {
       }
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -182,18 +186,21 @@ app.get("/lurika/rating/:course", async function(req, res) {
     let courseValid = await db.get(SQL.CHECK_COURSE_EXISTS, [courseWithSpace]);
     if (!courseValid || !course) {
       await db.close();
-      res.status(400).type("text").send("No Course Found!");
+      res.status(400).type("text")
+        .send("No Course Found!");
     } else {
       let ratings = await db.all(SQL.GET_REVIEWS, [courseWithSpace]);
       await db.close();
       if (ratings.length === 0) {
-        res.status(400).type("text").send("No Rating Found!");
+        res.status(400).type("text")
+          .send("No Rating Found!");
       } else {
         res.type("json").send({ ratings: ratings });
       }
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -203,15 +210,18 @@ app.post("/lurika/user/login", async function(req, res) {
   let save = req.body.save;
   try {
     if (!username || !password) {
-      res.status(400).type("text").send("Missing username or password.");
+      res.status(400).type("text")
+        .send("Missing username or password.");
     } else {
       let db = await getDBConnection();
       let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
       await db.close();
       if (!userInfo) {
-        res.status(400).type("text").send("No such username exists.");
+        res.status(400).type("text")
+          .send("No such username exists.");
       } else if (userInfo.password !== password) {
-        res.status(400).type("text").send("Incorrect password.");
+        res.status(400).type("text")
+          .send("Incorrect password.");
       } else {
         delete userInfo.password;
         if (save) {
@@ -223,7 +233,8 @@ app.post("/lurika/user/login", async function(req, res) {
       }
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -231,13 +242,15 @@ app.get("/lurika/user/course", async function(req, res) {
   try {
     let username = req.cookies.username;
     if (!username) {
-      res.status(400).type("text").send("Please login first.");
+      res.status(400).type("text")
+        .send("Please login first.");
     } else {
       let db = await getDBConnection();
       let CourseInfo = await db.get(SQL.GET_USER_COURSE_INFO, [username]);
       await db.close();
       if (!CourseInfo) {
-        res.status(400).type("text").send("No such username exists.");
+        res.status(400).type("text")
+          .send("No such username exists.");
       } else {
         let userCourseInfo = parseUserInfo(CourseInfo);
         delete userCourseInfo.username;
@@ -245,7 +258,8 @@ app.get("/lurika/user/course", async function(req, res) {
       }
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -256,9 +270,11 @@ app.post("/lurika/register", async function(req, res) {
   let date = new Date().toLocaleString("en-US");
   try {
     if (!username) {
-      res.status(400).type("text").send("You must logged in to register.");
+      res.status(400).type("text")
+        .send("You must logged in to register.");
     } else if (cart.length === 0 && drop.length === 0) {
-      res.status(400).type("text").send("No changes made.");
+      res.status(400).type("text")
+        .send("No changes made.");
     } else {
       let db = await getDBConnection();
       let dropResults = [];
@@ -275,7 +291,8 @@ app.post("/lurika/register", async function(req, res) {
       res.type("json").send({ results: results, "transaction-code": code });
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
@@ -283,7 +300,8 @@ app.get("/lurika/user/history", async function(req, res) {
   let username = req.cookies.username;
   try {
     if (!username) {
-      res.status(400).type("text").send("You must be logged in to see transaction history.");
+      res.status(400).type("text")
+        .send("You must be logged in to see transaction history.");
     } else {
       let db = await getDBConnection();
       let rows = await db.all(SQL.GET_TRANSACTION_HISTORY, [username]);
@@ -298,7 +316,8 @@ app.get("/lurika/user/history", async function(req, res) {
       res.type("json").send(rows);
     }
   } catch (err) {
-    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+    res.status(500).type("text")
+      .send("An error occurred on the server. Try again later.");
   }
 });
 
