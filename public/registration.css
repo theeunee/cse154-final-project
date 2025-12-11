@@ -31,9 +31,11 @@ th,
 td {
   border-top: 1.3px solid rgb(213, 213, 213);
   border-bottom: 1.3px solid rgb(213, 213, 213);
-  padding: 10px;
-  padding-top: 15px;
   padding-bottom: 15px;
+  padding-top: 15px;
+  padding-top: 15px;
+  padding-left: 7px;
+  padding-right: 7px;
 }
 
 td:nth-of-type(3) {
@@ -109,8 +111,8 @@ button {
 
 #register-courses {
   width: 38%;
-  margin-left: 40px;
   margin: right;
+  margin-left: 40px;
 }
 
 #cart img {
@@ -206,13 +208,13 @@ button {
   height: 120px;
   overflow-y: auto;
   border: 1px solid rgb(177, 177, 177);
-  /* box-shadow: 0 0 4px rgb(107, 107, 107); */
   overscroll-behavior: contain;
   background-color: #e9e9e9;
 }
 
 #tran-history article {
   display: flex;
+  align-items: start;
   gap: 30px;
 }
 
@@ -223,4 +225,27 @@ button {
 
 #tran-history ul li {
   font-size: 15px;
+  margin: 0;
+  padding: 0;
+  margin: none;
+}
+
+#tran-history ul {
+  margin: 0;
+}
+
+#tran-history h3 {
+  margin: 0;
+}
+
+#tran-history {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 4px;
+}
+
+#tran-history.hidden {
+  display: none;
 }

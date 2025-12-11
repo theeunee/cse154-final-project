@@ -112,12 +112,6 @@ main li a {
   border: 1px solid #556B2F;
 }
 
-#login-page button {
-  height: 30px;
-  border-radius: 20px;
-  padding-left: 10px;
-}
-
 #login-page #save {
   margin-left: 10px;
   cursor: pointer;
@@ -131,6 +125,9 @@ main li a {
 }
 
 #login-page button {
+  height: 30px;
+  border-radius: 20px;
+  padding-left: 10px;
   margin: 20px;
   width: 300px;
   border: 2px solid #556B2F;

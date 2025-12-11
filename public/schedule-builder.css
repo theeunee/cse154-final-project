@@ -116,8 +116,8 @@ input[type="checkbox"] {
   text-align: center;
 }
 
-#time-spacer {
-  flex: none !important;
+div#time-spacer {
+  flex: none;
   width: 70px;
 }
 
