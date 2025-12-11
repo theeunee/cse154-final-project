@@ -27,7 +27,7 @@
       .catch(err => {
         console.error(err)
         // window.open("not-found.html", "_self");
-      })
+      });
   }
 
   /**
@@ -40,13 +40,15 @@
 
   /**
    * Populates the DOM with the detailed information of the specific course.
-   * @param {Object} info - The object containing course details (name, professor, description, etc.).
+   * @param {Object} info - The object containing course details
+   *                        (name, professor, description, etc.).
    */
   function showCourseDetail(info) {
     id("course-name").textContent = info.number + " " + info.name + " (" + info.credit + ")";
     id("professor").textContent = info.professor;
     id("description").textContent = info.description;
-    id("prerequisite").textContent = info.prerequisite === null ? info.prerequisite.join(", ") : "None";
+    id("prerequisite").textContent =
+      info.prerequisite === null ? info.prerequisite.join(", ") : "None";
     id("time").textContent = info.time + " " + info.weekday.join(", ");
     id("location").textContent = info.location;
     id("location").href += info.location.split(" ")[0];
@@ -65,7 +67,7 @@
       message.id = "no-ratings";
       id("ratings-overview").appendChild(message);
     } else {
-      FIELDS.forEach ((field) => { showRatings(result, field.toLowerCase()); });
+      FIELDS.forEach ((field) => {showRatings(result, field.toLowerCase());});
       qs("#average-rating h2").textContent = result.overall;
       id("average-wta").textContent = result.again + "%";
       id("student-reviews").innerHTML = "";
