@@ -9,7 +9,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Registration & Schedule Builder</title>
+  <title>Registration &amp; Schedule Builder</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="registration.css">
   <link rel="stylesheet" href="schedule-builder.css">
@@ -36,8 +36,8 @@
       <h1>Congrats! You have successfully registered!</h1>
     </section>
     <!-- TODO_DATABASE -->
-    <img src="images/arrow-right.png" id="to-schedule-builder">
-    <img src="images/arrow-left.png" id="to-cart" class="hidden">
+    <img src="images/arrow-right.png" alt="Go to schedule builder" id="to-schedule-builder">
+    <img src="images/arrow-left.png" alt="Go back to cart" id="to-cart" class="hidden">
     <button id="register-btn">Register</button>
     <div class="content-wrapper">
       <div class="left-column">
@@ -56,15 +56,6 @@
               </tr>
             </thead>
             <tbody id="cart-table">
-              <!-- <tr data-course="cse154">
-                    <td><input type="checkbox" name="select" class="register"></td>
-                    <td scope="row">CSE 154 </td>
-                    <td>LOW 115</td>
-                    <td>11:00 AM - 12:20 PM</td>
-                    <td>Mon, Tue</td>
-                    <td>5</td>
-                    <td><img src="images/trash-can.png" class="delete"></td>
-                  </tr> -->
             </tbody>
           </table>
         </section>
@@ -82,14 +73,6 @@
               </tr>
             </thead>
             <tbody id="register-table">
-              <!-- <tr data-course="CSE 416">
-                  <td scope="row">CSE 416</td>
-                  <td>LOW 115</td>
-                  <td>11:00 AM - 12:20 PM</td>
-                  <td>Mon, Tue</td>
-                  <td>5</td>
-                  <td><img src="images/drop.png" class="drop"></td>
-                </tr> -->
             </tbody>
             <tfoot>
               <tr>
@@ -179,13 +162,17 @@
       <h1>WARNING</h1>
       <section id="register-section">
         <p>Are you sure to register the following courses?</p>
-        <li id="register-list">
-        </li>
+        <ul>
+          <li id="register-list">
+          </li>
+        </ul>
       </section>
       <section id="drop-section">
         <p>Are you sure to drop following courses?</p>
-        <li id="drop-list">
-        </li>
+        <ul>
+          <li id="drop-list">
+          </li>
+        </ul>
       </section>
       <button id="decline">Decline</button>
       <button id="confirm">Confirm</button>
@@ -209,14 +196,9 @@
       <img src="images/delete-button-in-cart.svg" alt="delete button" id="error-del-btn">
     </section>
   </main>
-  <!-- <footer>
-      <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
-    </footer> -->
+  <footer>
+    <a href="https://www.flaticon.com/free-icons/logout" title="logout icons">Logout icons created by dmitri13 - Flaticon</a>
+  </footer>
 </body>
 
 </html>
-
-<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213. arrow right and left-->
-<!--TODO https://www.freepik.com/icon/arrow-pointing-down_66783 -->
-<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   logouticon-->
-<!--TODO https://www.flaticon.com/free-icon/arrow-point-to-right_32213   trashcanicon-->
