@@ -222,11 +222,8 @@ app.post("/lurika/user/login", async function(req, res) {
           .send("Incorrect password.");
       } else {
         delete userInfo.password;
-        if (save) {
-          res.cookie("username", username, {expires: new Date("December 31, 9999")});
-        } else {
-          res.cookie("username", username);
-        }
+        save ? res.cookie("username", username, { expires: new Date("December 31, 9999") })
+        : res.cookie("username", username);
         res.type("json").send({userInfo});
       }
     }
