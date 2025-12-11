@@ -16,12 +16,12 @@
   function init() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems.forEach(course => {
-      fetchAndDisplayCourse(course, "#inCart ul", false);
+      fetchAndDisplayCourse(course, "#in-cart ul", false);
     })
     getRequest(GET_REGISTER_DETAIL)
       .then(data => {
         let registeredCourses = data.register;
-        let ul = id("inRegister").querySelector("ul");
+        let ul = id("in-register").querySelector("ul");
         registeredCourses.forEach(course => {
             fetchAndDisplayCourse(course, ul, true);
         });
