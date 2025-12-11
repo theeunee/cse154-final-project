@@ -108,7 +108,7 @@ const SQL = {
     WHERE C.course_num = ?
     GROUP BY C.course_num`,
   INSERT_REGISTRATION: "INSERT INTO RegisteredCourses (username, course_num) VALUES (?, ?)",
-  INSERT_TRANSACTION_TABLE:`
+  INSERT_TRANSACTION_TABLE: `
     INSERT INTO Transactions (username, course_num, action, date) VALUES (?, ?, ?, ?)`,
   GET_TRANSACTION_HISTORY: `
     SELECT
@@ -120,179 +120,174 @@ const SQL = {
     ORDER BY MAX(tra_id) DESC;`
 };
 
-app.use(express.urlencoded({extended: true}));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
 
-app.get("/lurika/courses", async function(req,res) {
-	let search = req.query.search;
-	let variables = [];
-	let baseQuery = SQL.SEARCH_COURSES_BASE;
-	if (search) {
-		baseQuery += " AND (C.course_num LIKE ? OR C.course_name LIKE ?)"
-		variables.push(`${search}%`);
-		variables.push(`%${search}%`);
-	}
-	baseQuery += " GROUP BY C.course_num ORDER BY C.course_num;";
-	try {
-		let db = await getDBConnection();
-		let courses = await db.all(baseQuery, variables);
-		await db.close();
-		if (!courses || courses.length === 0) {
-			res.status(400).type("text").send("No Course Found!");
-			// ERROR: It's not returning an error even though no course is found.
-		} else {
-			let parsedCourses = courses.map(course => parseCourses(course));
-			res.type("json").send({ "courses": parsedCourses });
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
-})
-
-app.get("/lurika/detail/:course", async function(req,res) {
-	let course = req.params.course;
-	let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
-	try {
-		let db = await getDBConnection();
-		let info = await db.get(SQL.GET_COURSE_DETAIL, [courseWithSpace]);
-		let parsedInfo = parseCourses(info);
-		if (!info || !course) {
-			await db.close();
-			res.status(400).type("text").send("No such class exists.");
-		} else {
-			let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
-			await db.close();
-			if (!ratings) {
-				res.type("json").send({ "information": parsedInfo, "rating": null });
-			} else {
-				res.type("json").send({ "information": parsedInfo, "rating": ratings });;
-			}
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
+app.get("/lurika/courses", async function(req, res) {
+  let search = req.query.search;
+  let variables = [];
+  let baseQuery = SQL.SEARCH_COURSES_BASE;
+  if (search) {
+    baseQuery += " AND (C.course_num LIKE ? OR C.course_name LIKE ?)";
+    variables.push(`${search}%`);
+    variables.push(`%${search}%`);
+  }
+  baseQuery += " GROUP BY C.course_num ORDER BY C.course_num;";
+  try {
+    let db = await getDBConnection();
+    let courses = await db.all(baseQuery, variables);
+    await db.close();
+    if (!courses || courses.length === 0) {
+      res.status(400).type("text").send("No Course Found!");
+    } else {
+      let parsedCourses = courses.map(course => parseCourses(course));
+      res.type("json").send({ courses: parsedCourses });
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
 });
 
-app.get("/lurika/rating/:course", async function(req,res) {
-	let course = req.params.course;
-	try {
-		let db = await getDBConnection();
-		let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
-		let courseValid = await db.get(SQL.CHECK_COURSE_EXISTS, [courseWithSpace])
-		if (!courseValid || !course) {
-			await db.close();
-			res.status(400).type("text").send("No Course Found!");
-		} else {
-			let ratings = await db.all(SQL.GET_REVIEWS, [courseWithSpace]);
-			await db.close();
-			if (ratings.length === 0) {
-  			res.status(400).type("text").send("No Rating Found!");
-			} else {
-				res.type("json").send({ "ratings": ratings });
-			}
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
+app.get("/lurika/detail/:course", async function(req, res) {
+  let course = req.params.course;
+  let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
+  try {
+    let db = await getDBConnection();
+    let info = await db.get(SQL.GET_COURSE_DETAIL, [courseWithSpace]);
+    let parsedInfo = parseCourses(info);
+    if (!info || !course) {
+      await db.close();
+      res.status(400).type("text").send("No such class exists.");
+    } else {
+      let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
+      await db.close();
+      if (!ratings) {
+        res.type("json").send({ information: parsedInfo, rating: null });
+      } else {
+        res.type("json").send({ information: parsedInfo, rating: ratings });
+      }
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
 });
 
-// for login
-app.post("/lurika/user/login", async function(req,res) {
+app.get("/lurika/rating/:course", async function(req, res) {
+  let course = req.params.course;
+  try {
+    let db = await getDBConnection();
+    let courseWithSpace = course.replace(/([A-Z])([0-9])/g, "$1 $2");
+    let courseValid = await db.get(SQL.CHECK_COURSE_EXISTS, [courseWithSpace]);
+    if (!courseValid || !course) {
+      await db.close();
+      res.status(400).type("text").send("No Course Found!");
+    } else {
+      let ratings = await db.all(SQL.GET_REVIEWS, [courseWithSpace]);
+      await db.close();
+      if (ratings.length === 0) {
+        res.status(400).type("text").send("No Rating Found!");
+      } else {
+        res.type("json").send({ ratings: ratings });
+      }
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
+});
+
+app.post("/lurika/user/login", async function(req, res) {
   let username = req.body.username;
-	let password = req.body.password;
+  let password = req.body.password;
   let save = req.body.save;
   try {
-		if (!username || !password) {
-			res.status(400).type("text").send("Missing username or password.");
-		} else {
-			let db = await getDBConnection();
-			let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
-			await db.close();
-			if (!userInfo) {
-				res.status(400).type("text").send("No such username exists.");
-			} else if (userInfo.password !== password) {
-				res.status(400).type("text").send("Incorrect password.");
-			} else {
-				delete userInfo.password;
-				if (save) {
-					res.cookie("username", username, { expires: new Date("December 31, 9999") });
-				} else {
-					res.cookie("username", username);
-				}
-				res.type("json").send({ userInfo });
-			}
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
+    if (!username || !password) {
+      res.status(400).type("text").send("Missing username or password.");
+    } else {
+      let db = await getDBConnection();
+      let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
+      await db.close();
+      if (!userInfo) {
+        res.status(400).type("text").send("No such username exists.");
+      } else if (userInfo.password !== password) {
+        res.status(400).type("text").send("Incorrect password.");
+      } else {
+        delete userInfo.password;
+        if (save) {
+          res.cookie("username", username, { expires: new Date("December 31, 9999") });
+        } else {
+          res.cookie("username", username);
+        }
+        res.type("json").send({ userInfo });
+      }
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
 });
 
-// for getting past courses and registered courses
-app.get("/lurika/user/course", async function(req,res) {
-	try {
+app.get("/lurika/user/course", async function(req, res) {
+  try {
     let username = req.cookies.username;
-		if (!username) {
-			res.status(400).type("text").send("Please login first.");
-		} else {
+    if (!username) {
+      res.status(400).type("text").send("Please login first.");
+    } else {
       let db = await getDBConnection();
-		  let CourseInfo = await db.get(SQL.GET_USER_COURSE_INFO, [username]);
+      let CourseInfo = await db.get(SQL.GET_USER_COURSE_INFO, [username]);
       await db.close();
       if (!CourseInfo) {
         res.status(400).type("text").send("No such username exists.");
       } else {
-        let userCourseInfo = parseUserInfo(CourseInfo)
+        let userCourseInfo = parseUserInfo(CourseInfo);
         delete userCourseInfo.username;
         res.type("json").send({ register: userCourseInfo.registered, past: userCourseInfo.past });
       }
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
-})
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
+});
 
-app.post("/lurika/register", async function(req,res) {
+app.post("/lurika/register", async function(req, res) {
   let cart = req.body.register;
   let drop = req.body.drop;
   let username = req.cookies.username;
-  let date = new Date().toLocaleString("en-US");;
-	try {
-		if (!username) {
-   		res.status(400).type("text").send("You must logged in to register.");
-  	} else if (cart.length === 0 && drop.length === 0) {
-			res.status(400).type("text").send("No changes made.");
-		} else {
-			let db = await getDBConnection();
-			let dropResults = [];
-    	let registerResults = [];
-			if (drop.length !== 0) {
-				dropResults = await processDrops(db, username, drop, date);
-			}
-			if (cart.length !== 0) {
-				registerResults = await processRegistrations(db, username, cart, date);
-			}
-			await db.close();
+  let date = new Date().toLocaleString("en-US");
+  try {
+    if (!username) {
+      res.status(400).type("text").send("You must logged in to register.");
+    } else if (cart.length === 0 && drop.length === 0) {
+      res.status(400).type("text").send("No changes made.");
+    } else {
+      let db = await getDBConnection();
+      let dropResults = [];
+      let registerResults = [];
+      if (drop.length !== 0) {
+        dropResults = await processDrops(db, username, drop, date);
+      }
+      if (cart.length !== 0) {
+        registerResults = await processRegistrations(db, username, cart, date);
+      }
+      await db.close();
       let code = generateTransactionCode();
-      let results = [...dropResults, ...registerResults]
-			res.type("json")
-        .send({ "results": results, "transaction-code": code});
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
-})
+      let results = [...dropResults, ...registerResults];
+      res.type("json").send({ results: results, "transaction-code": code });
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
+});
 
-//TODO get transaction history endpoint
-app.get("/lurika/user/history", async function(req,res) {
+app.get("/lurika/user/history", async function(req, res) {
   let username = req.cookies.username;
-	try {
-		if (!username) {
-   		res.status(400).type("text").send("You must be logged in to see transaction history.");
-		} else {
-			let db = await getDBConnection();
+  try {
+    if (!username) {
+      res.status(400).type("text").send("You must be logged in to see transaction history.");
+    } else {
+      let db = await getDBConnection();
       let rows = await db.all(SQL.GET_TRANSACTION_HISTORY, [username]);
-			await db.close();
+      await db.close();
       for (let row of rows) {
         if (row.transactions) {
           row.transactions = JSON.parse(row.transactions);
@@ -301,10 +296,10 @@ app.get("/lurika/user/history", async function(req,res) {
         }
       }
       res.type("json").send(rows);
-		}
-	} catch(err) {
-		res.status(500).type("text").send("An error occurred on the server. Try again later.");
-	}
+    }
+  } catch (err) {
+    res.status(500).type("text").send("An error occurred on the server. Try again later.");
+  }
 });
 
 async function processDrops(db, username, dropList, date) {
@@ -315,7 +310,7 @@ async function processDrops(db, username, dropList, date) {
       results.push(fail(dropCourse, `You are not registered for ${dropCourse}`));
     } else {
       await db.run(SQL.DELETE_REGISTERED_COURSE, [username, dropCourse]);
-      results.push({ "course": dropCourse, "status": "Success", "action": "Dropped" });
+      results.push({ course: dropCourse, status: "Success", action: "Dropped" });
     }
   }
   await addTransactionTable(db, results, username, date);
@@ -345,41 +340,41 @@ async function processRegistrations(db, username, cartList, date) {
 }
 
 async function validateAndRegister(db, username, course, pastList, mySchedule) {
-	if (pastList.includes(course)) {
-		return fail(course, `Already taken ${course}`)
+  if (pastList.includes(course)) {
+    return fail(course, `Already taken ${course}`);
   }
   let isRegistered = await db.get(SQL.CHECK_ALREADY_REGISTERED, [username, course]);
   if (isRegistered) {
-		return fail(course, `Already registered ${course}`)
+    return fail(course, `Already registered ${course}`);
   }
   let missingPrqss = await getMissingPrereqs(db, course, pastList);
-	if (missingPrqss.length !== 0) {
-    return fail(course, `Missing prerequisites: ${missingPrqss.join(", ")} for ${course}`)
+  if (missingPrqss.length !== 0) {
+    return fail(course, `Missing prerequisites: ${missingPrqss.join(", ")} for ${course}`);
   }
-  let conflicts = await getTimeConflicts(db, course, mySchedule)
+  let conflicts = await getTimeConflicts(db, course, mySchedule);
   if (conflicts.length !== 0) {
-		return fail(course, `Time conflict with ${conflicts.join(", ")}`)
+    return fail(course, `Time conflict with ${conflicts.join(", ")}`);
   }
 
   await db.run(SQL.INSERT_REGISTRATION, [username, course]);
-	let newCourseInfo = await db.get(SQL.GET_COURSE_IN_CART_TIME, [course]);
-	if (newCourseInfo) {
+  let newCourseInfo = await db.get(SQL.GET_COURSE_IN_CART_TIME, [course]);
+  if (newCourseInfo) {
     mySchedule.push({
-      "course_num": course,
-      "start_time": newCourseInfo.start_time,
-      "end_time": newCourseInfo.end_time,
-      "weekdays": newCourseInfo.weekdays
+      course_num: course,
+      start_time: newCourseInfo.start_time,
+      end_time: newCourseInfo.end_time,
+      weekdays: newCourseInfo.weekdays
     });
-	}
-  return { "course": course, "status": "Success", "action": "Registered" };
+  }
+  return { course: course, status: "Success", action: "Registered" };
 }
 
 function fail(course, reason) {
-	return {
-      "course": course,
-      "status": "Failed",
-      "reason": reason
-    };
+  return {
+    course: course,
+    status: "Failed",
+    reason: reason
+  };
 }
 
 async function getMissingPrereqs(db, course, pastList) {
@@ -416,10 +411,10 @@ function generateTransactionCode() {
 }
 
 function parseCourses(course) {
-	course.weekday = JSON.parse(course.weekday);
-	course.prerequisite = JSON.parse(course.prerequisite);
-	course.general = JSON.parse(course.general);
-	return course;
+  course.weekday = JSON.parse(course.weekday);
+  course.prerequisite = JSON.parse(course.prerequisite);
+  course.general = JSON.parse(course.general);
+  return course;
 }
 
 function parseUserInfo(userCourseInfo) {
@@ -438,18 +433,12 @@ function parseUserInfo(userCourseInfo) {
   return userCourseInfo;
 }
 
-/**
- * Establishes a database connection to the database and returns the database object.
- * Any errors that occur should be caught in the function that calls this one.
- * @returns {sqlite3.Database} - The database object for the connection.
- */
 async function getDBConnection() {
-    const db = await sqlite.open({
-        filename: 'course.db', // replace this with your db file name NOT table name
-        driver: sqlite3.Database
-    });
-
-    return db;
+  const db = await sqlite.open({
+    filename: "course.db",
+    driver: sqlite3.Database
+  });
+  return db;
 }
 
 app.use(express.static("public"));
