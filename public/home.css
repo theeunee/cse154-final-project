@@ -105,18 +105,17 @@ main li a {
   flex-direction: column;
   align-items: left;
   gap: 0px;
+  height: 30px;
+  border-radius: 20px;
+  padding-left: 10px;
+  width: 300px;
+  border: 1px solid #556B2F;
 }
 
-#login-page .info,
 #login-page button {
   height: 30px;
   border-radius: 20px;
-  padding-left: 10px
-}
-
-#login-page .info {
-  width: 300px;
-  border: 1px solid #556B2F;
+  padding-left: 10px;
 }
 
 #login-page #save {

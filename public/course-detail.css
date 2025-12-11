@@ -66,7 +66,7 @@ h2 {
   font-size: 30px;
 }
 
-#star-outer::before {
+#star-outer:before {
   content: "★★★★★";
   color: #d3d3d3;
 }
@@ -79,11 +79,10 @@ h2 {
   width: 50%;
 }
 
-#star-inner::before {
+#star-inner:before {
   content: "★★★★★";
   color: #ffc107;
 }
-
 
 #student-reviews {
   display: flex;
@@ -117,12 +116,12 @@ h2 {
   padding-right: 20px;
 }
 
-.student-info::after {
+.student-info:after {
   content: "";
   flex-basis: 100%;
   height: 3px;
   margin-bottom: 10px;
-  background-color: #ffc107
+  background-color: #ffc107;
 }
 
 .rate {
@@ -156,8 +155,7 @@ h2 {
   top: 0;
   left: 0;
   background-color: rgb(235, 235, 235);
-  background-image: conic-gradient(rgb(156, 239, 195) calc(var(--percent) * 1%),
-      transparent 0);
+  background-image: conic-gradient(rgb(156, 239, 195) calc(var(--percent) * 1%), transparent 0);
   transition: background-image 0.4s ease-out;
 }
 
@@ -168,7 +166,6 @@ h2 {
   width: 80%;
   height: 80%;
   background: #fff;
-  position: absolute;
   border-radius: 50%;
   display: flex;
   flex-flow: column wrap;

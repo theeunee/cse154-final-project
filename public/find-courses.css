@@ -6,10 +6,6 @@
   as blocks and also designs the search bar. The overall theme is blue.
 */
 
-h1 {
-  margin-bottom: 0;
-}
-
 #search-bar img {
   padding: 5px;
   width: 30px;
@@ -45,6 +41,7 @@ input::placeholder {
 }
 
 h1 {
+  margin-bottom: 0;
   margin-right: 30px;
   margin-left: 30px;
   display: inline-block;
@@ -265,7 +262,7 @@ main {
   font-size: 20px;
 }
 
-#star-outer::before {
+#star-outer:before {
   content: "★★★★★";
   color: #d3d3d3;
 }
@@ -278,7 +275,7 @@ main {
   width: 50%;
 }
 
-#star-inner::before {
+#star-inner:before {
   content: "★★★★★";
   color: #ffc107;
 }
@@ -315,7 +312,7 @@ main {
   gap: 10px;
 }
 
-.list-view .course-block article>section {
+.list-view .course-block article > section {
   display: flex;
   justify-content: start;
   gap: 15px;
@@ -328,6 +325,7 @@ main {
 
 .list-view .course-block p {
   font-size: 15px;
+  margin: 3px 0;
 }
 
 .list-view .course-block h2 {
@@ -337,10 +335,6 @@ main {
 
 .list-view .course-block hr {
   display: none;
-}
-
-.list-view .course-block p {
-  margin: 3px 0;
 }
 
 .list-view .course-block #add-cart {
