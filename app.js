@@ -158,12 +158,12 @@ app.get("/lurika/detail/:course", async function(req, res) {
   try {
     let db = await getDBConnection();
     let info = await db.get(SQL.GET_COURSE_DETAIL, [courseWithSpace]);
-    let parsedInfo = parseCourses(info);
     if (!info || !course) {
       await db.close();
       res.status(400).type("text")
         .send("No such class exists.");
     } else {
+      let parsedInfo = parseCourses(info);
       let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
       await db.close();
       if (!ratings) {
