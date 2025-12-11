@@ -310,6 +310,16 @@ app.get("/lurika/user/history", async function(req, res) {
   }
 });
 
+/**
+ * Orchestrates the processing of both dropping and registering courses.
+ * Aggregates results from both operations into a single array.
+ * @param {Array<string>} drop - List of course numbers to drop.
+ * @param {Array<string>} cart - List of course numbers to register.
+ * @param {Object} db - The database connection object.
+ * @param {string} username - The username of the user.
+ * @param {string} date - The current timestamp for the transaction.
+ * @returns {Promise<Array<Object>>} A promise that resolves to an array of result objects.
+ */
 async function processHelper(drop, cart, db, username, date) {
   let dropResults = [];
   let registerResults = [];
@@ -323,6 +333,15 @@ async function processHelper(drop, cart, db, username, date) {
   return results;
 }
 
+/**
+ * Iterates through the drop list, validates ownership, deletes the registration,
+ * and logs the transaction.
+ * @param {Object} db - The database connection object.
+ * @param {string} username - The username of the user.
+ * @param {Array<string>} dropList - List of course numbers to drop.
+ * @param {string} date - The current timestamp.
+ * @returns {Promise<Array<Object>>} A promise that resolves to an array of result objects.
+ */
 async function processDrops(db, username, dropList, date) {
   let results = [];
   for (let dropCourse of dropList) {
@@ -338,6 +357,13 @@ async function processDrops(db, username, dropList, date) {
   return results;
 }
 
+/**
+ * Inserts successful transaction records into the Transactions table.
+ * @param {Object} db - The database connection object.
+ * @param {Array<Object>} results - The array of action results (Success/Failed).
+ * @param {string} username - The username of the user.
+ * @param {string} date - The timestamp of the transaction.
+ */
 async function addTransactionTable(db, results, username, date) {
   for (let result of results) {
     if (result.status === "Success") {
@@ -346,6 +372,15 @@ async function addTransactionTable(db, results, username, date) {
   }
 }
 
+/**
+ * Iterates through the registration list, validates prerequisites and conflicts,
+ * inserts the registration, and logs the transaction.
+ * @param {Object} db - The database connection object.
+ * @param {string} username - The username of the user.
+ * @param {Array<string>} cartList - List of course numbers to register.
+ * @param {string} date - The current timestamp.
+ * @returns {Promise<Array<Object>>} A promise that resolves to an array of result objects.
+ */
 async function processRegistrations(db, username, cartList, date) {
   let results = [];
   let pastCourses = await db.all(SQL.GET_PAST_COURSES, [username]);
@@ -360,6 +395,16 @@ async function processRegistrations(db, username, cartList, date) {
   return results;
 }
 
+/**
+ * Validates a single course registration attempt against prerequisites,
+ * time conflicts, and previous history. If valid, inserts into the database.
+ * @param {Object} db - The database connection object.
+ * @param {string} username - The username of the user.
+ * @param {string} course - The course number to register.
+ * @param {Array<string>} pastList - List of courses the user has already completed.
+ * @param {Array<Object>} mySchedule - The user's current schedule of registered courses.
+ * @returns {Promise<Object>} A result object indicating success or failure with a reason.
+ */
 async function validateAndRegister(db, username, course, pastList, mySchedule) {
   if (pastList.includes(course)) {
     return fail(course, `Already taken ${course}`);
@@ -390,6 +435,12 @@ async function validateAndRegister(db, username, course, pastList, mySchedule) {
   return {course: course, status: "Success", action: "Registered"};
 }
 
+/**
+ * Helper function to construct a failure result object.
+ * @param {string} course - The course number.
+ * @param {string} reason - The reason for failure.
+ * @returns {Object} The failure result object.
+ */
 function fail(course, reason) {
   return {
     course: course,
@@ -398,6 +449,13 @@ function fail(course, reason) {
   };
 }
 
+/**
+ * Checks if the user has completed all prerequisites for a specific course.
+ * @param {Object} db - The database connection object.
+ * @param {string} course - The course number to check.
+ * @param {Array<string>} pastList - List of courses the user has completed.
+ * @returns {Promise<Array<string>>} A promise that resolves to an array of missing prerequisite course numbers.
+ */
 async function getMissingPrereqs(db, course, pastList) {
   let prqss = await db.all(SQL.GET_PREREQUISITES, [course]);
   let missing = [];
@@ -409,6 +467,13 @@ async function getMissingPrereqs(db, course, pastList) {
   return missing;
 }
 
+/**
+ * Checks for time conflicts between a potential new course and the user's current schedule.
+ * @param {Object} db - The database connection object.
+ * @param {string} course - The course number to check.
+ * @param {Array<Object>} mySchedule - The user's current schedule.
+ * @returns {Promise<Array<string>>} A promise that resolves to an array of conflicting course numbers.
+ */
 async function getTimeConflicts(db, course, mySchedule) {
   let courseInCart = await db.get(SQL.GET_COURSE_IN_CART_TIME, [course]);
   let newDays = JSON.parse(courseInCart.weekdays);
@@ -426,6 +491,10 @@ async function getTimeConflicts(db, course, mySchedule) {
   return conflicts;
 }
 
+/**
+ * Generates a random 8-character alphanumeric transaction code.
+ * @returns {string} The generated transaction code.
+ */
 function generateTransactionCode() {
   let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
@@ -435,6 +504,11 @@ function generateTransactionCode() {
   return code;
 }
 
+/**
+ * Parses stringified JSON fields (weekday, prerequisite, general) within a course object.
+ * @param {Object} course - The raw course object from the database.
+ * @returns {Object} The parsed course object.
+ */
 function parseCourses(course) {
   course.weekday = JSON.parse(course.weekday);
   course.prerequisite = JSON.parse(course.prerequisite);
@@ -442,6 +516,12 @@ function parseCourses(course) {
   return course;
 }
 
+/**
+ * Parses stringified JSON fields for user course info (registered and past courses).
+ * Handles empty or malformed data by assigning empty arrays.
+ * @param {Object} userCourseInfo - The raw user course info object from the database.
+ * @returns {Object} The parsed user course info object.
+ */
 function parseUserInfo(userCourseInfo) {
   let registered = JSON.parse(userCourseInfo.registered);
   let past = JSON.parse(userCourseInfo.past);
@@ -458,6 +538,10 @@ function parseUserInfo(userCourseInfo) {
   return userCourseInfo;
 }
 
+/**
+ * Establishes a connection to the SQLite database.
+ * @returns {Promise<Object>} A promise that resolves to the database connection object.
+ */
 async function getDBConnection() {
   const db = await sqlite.open({
     filename: "course.db",
@@ -466,6 +550,11 @@ async function getDBConnection() {
   return db;
 }
 
+/**
+ * Retrieves user credentials and info from the database.
+ * @param {string} username - The username to look up.
+ * @returns {Promise<Object|undefined>} A promise that resolves to the user object or undefined if not found.
+ */
 async function getUserInfo(username) {
   let db = await getDBConnection();
   let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
