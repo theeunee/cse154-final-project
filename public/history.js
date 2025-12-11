@@ -8,38 +8,62 @@
 (function() {
   window.addEventListener("load", init);
   const START_YEAR = 24;
+  const YEAR_NOW = 25;
+  const QUARTER_NOW = "AU";
   const GRAD_YEAR = 27;
-  const HISTORY_URL = "/lurika/user/course";
-  const COURSE_DETAIL_URL = "/lurika/detail";
+  const USER_INFO_URL = "/lurika/user/course";
+  const COURSE_DETAIL_URL = "/lurika/detail/";
+  let currYear = 25;
 
   function init() {
     id("left").addEventListener("click", left);
     id("right").addEventListener("click", right);
     id("cart-btn").addEventListener("click", showCart);
-    getRequest(HISTORY_URL)
-      .then(showHistory)
+    initialize();
+    changeYear();
   }
 
-  async function showHistory(data) {
-    let pastCourses = data.past;
-    for (let pastCourse of pastCourses) {
-      let [quarter, year] = item.quarter.split(" ");
-      let yearSection = id(year);
-      let classContainer = yearSection.qs(`.${quarter} .classes`);
-      let noCoursesMsg = yearSection.qs(`.${quarter} > p`);
-      if (noCoursesMsg) {
-        noCoursesMsg.classList.add("hidden");
-      }
-
-      await generateCourseBlock(pastCourse.course, classContainer);
+  async function initialize() {
+    qsa(".no-course").forEach(item => {
+      item.classList.remove("hidden");
+    })
+    let quarters = qsa(".quarter");
+    for (let i = 0; i < quarters.length; i++) {
+      quarters[i].id = "year-" + (START_YEAR + i);
     }
-    updateCredits();
+    let data = await getRequest(USER_INFO_URL);
+    showHistory(data.past);
+    showRegister(data.register);
   }
 
-  async function generateCourseBlock(courseNumStr, container) {
-    let url = COURSE_DETAIL_URL + "/" + courseNumStr.replaceAll(" ", "");
-    let data = await getRequest(url);
-    let info = data.information;
+  function showHistory(data) {
+    data.forEach(courseData => {
+      let container = getQuarterYear(courseData.quarter);
+      getRequest(COURSE_DETAIL_URL + courseData.course)
+        .then(info => addCourseBlock(info.information, container));
+    });
+    // updateCredits();
+  }
+  function showRegister(data) {
+    data.forEach(courseNum => {
+      let container = id("year-" + YEAR_NOW).querySelector("." + QUARTER_NOW + " .classes");
+      getRequest(COURSE_DETAIL_URL + courseNum)
+        .then(info => addCourseBlock(info.information, container));
+    });
+  }
+
+  function getQuarterYear(item) {
+    let [quarter, year] = item.split(" ");
+    let yearSection = id(`year-${year}`);
+    let classContainer = yearSection.querySelector(`.${quarter} .classes`);
+    let noCoursesMsg = yearSection.querySelector(`.${quarter} .no-course`);
+    if (noCoursesMsg) {
+      noCoursesMsg.classList.add("hidden");
+    }
+    return classContainer;
+  }
+
+  function addCourseBlock(info, container) {
     let article = gen('article');
     let pNum = gen('p');
     pNum.textContent = `${info.number} (${info.credit})`;
@@ -56,35 +80,38 @@
     qs("main").classList.toggle("shifted");
   }
 
-
   function left() {
-    id("right").addEventListener("click", right);
     id("right").classList.add("able");
-
-    let currYear = parseInt(id("year").textContent);
-    changeYear(currYear - 1);
+    currYear--;
+    changeYear();
   }
 
   function right() {
-    id("left").addEventListener("click", left);
     id("left").classList.add("able");
-
-    let currYear = parseInt(id("year").textContent);
-    changeYear(currYear + 1);
+    currYear++;
+    changeYear();
   }
 
-  function changeYear(curr) {
-    qsa(".year").forEach(item => {
-      item.textContent = currYear;
-    })
-    id("year").textContent = currYear;
-    if (id("year").textContent <= START_YEAR) {
+  function changeYear() {
+    qs("span#year").textContent = currYear;
+
+    if (currYear <= START_YEAR) {
       id("left").removeEventListener("click", left);
       id("left").classList.remove("able");
+    } else {
+      id("left").addEventListener("click", left);
     }
-    if (id("year").textContent >= GRAD_YEAR) {
+
+    if (currYear >= GRAD_YEAR) {
       id("right").removeEventListener("click", right);
       id("right").classList.remove("able");
+    } else {
+      id("right").addEventListener("click", right);
     }
+
+    qsa(".quarter").forEach(section => {
+      let year = parseInt(section.id.replace("year-", ""), 10);
+      section.classList.toggle("hidden", year !== currYear);
+    });
   }
 })();

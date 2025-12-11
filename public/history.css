@@ -54,16 +54,8 @@ main {
   right: 80px;
 }
 
-#year-overview {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin: 30px;
-}
-
 .quarter {
-  width: 21%;
-  margin-top: 10px;
+  margin-top: 60px;
   border: solid 3px black;
   border-radius: 20px;
   padding: 10px;
