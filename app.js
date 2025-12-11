@@ -207,7 +207,6 @@ app.get("/lurika/rating/:course", async function(req, res) {
 app.post("/lurika/user/login", async function(req, res) {
   let username = req.body.username;
   let password = req.body.password;
-  let save = req.body.save;
   try {
     if (!username || !password) {
       res.status(400).type("text")
@@ -222,8 +221,11 @@ app.post("/lurika/user/login", async function(req, res) {
           .send("Incorrect password.");
       } else {
         delete userInfo.password;
-        save ? res.cookie("username", username, {expires: new Date("December 31, 9999")}) :
+        if (req.body.save) {
+          res.cookie("username", username, {expires: new Date("December 31, 9999")});
+        } else {
           res.cookie("username", username);
+        }
         res.type("json").send({userInfo});
       }
     }
@@ -232,13 +234,6 @@ app.post("/lurika/user/login", async function(req, res) {
       .send("An error occurred on the server. Try again later.");
   }
 });
-
-async function getUserInfo(username) {
-  let db = await getDBConnection();
-  let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
-  await db.close();
-  return userInfo;
-}
 
 app.get("/lurika/user/course", async function(req, res) {
   try {
@@ -469,6 +464,13 @@ async function getDBConnection() {
     driver: sqlite3.Database
   });
   return db;
+}
+
+async function getUserInfo(username) {
+  let db = await getDBConnection();
+  let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
+  await db.close();
+  return userInfo;
 }
 
 app.use(express.static("public"));
