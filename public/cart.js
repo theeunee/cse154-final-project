@@ -1,7 +1,7 @@
 "use strict";
 (function() {
   const CROSS = "images/delete-button-in-cart.svg";
-  const GET_COURSE_DETAIL = "/lurika/detail/"
+  const GET_COURSE_DETAIL = "/lurika/detail/";
   window.setCart = setCart;
   window.addToCart = addToCart;
   window.removeFromCart = removeFromCart;
@@ -64,5 +64,58 @@
     newItemBlock.appendChild(name);
     newItemBlock.appendChild(time);
     id("cart-container").appendChild(newItemBlock);
+  }
+
+  async function getRequest(url) {
+    try {
+      let res = await fetch(url);
+      await statusCheck(res);
+      let data = await res.json();
+      return data;
+    } catch (error) {
+      handleError(error);
+      throw error;
+    }
+  }
+
+  /**
+   * Helper function to return the response"s result text if successful, otherwise
+   * returns the rejected Promise result with an error status and corresponding text
+   * @param {object} res - response to check for success/error
+   * @return {object} - valid response if response was successful, otherwise rejected
+   *                    Promise result
+   */
+  async function statusCheck(res) {
+    if (!res.ok) {
+      let message = await res.text();
+      let error = new Error(message);
+      error.status = res.status;
+      throw error;
+    }
+    return res;
+  }
+
+  function handleError(error) {
+    console.error(error)
+    id("error").textContent = error.message || "An error occurred.";
+    id("error").classList.remove("hidden");
+  }
+
+  /**
+   * id helper function
+   * @param {String} idName name of id
+   * @return {Object} element with id name
+   */
+  function id(idName) {
+    return document.getElementById(idName);
+  }
+
+  /**
+   * Returns a new DOM element with the given tag name.
+   * @param {string} tagName - The HTML tag name to create
+   * @returns {HTMLElement} - The newly created HTML element
+   */
+  function gen(tagName) {
+    return document.createElement(tagName);
   }
 })();

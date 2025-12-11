@@ -17,4 +17,20 @@
       id("username").textContent = username;
     }
   }
+
+  function getCookie(name) {
+    return document.cookie
+      .split("; ")
+      .find(row => row.startsWith(name + "="))
+      ?.split("=")[1] || null;
+  }
+
+  /**
+   * id helper function
+   * @param {String} idName name of id
+   * @return {Object} element with id name
+   */
+  function id(idName) {
+    return document.getElementById(idName);
+  }
 })();
