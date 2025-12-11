@@ -21,7 +21,8 @@
   margin-top: 10px;
 }
 
-body, nav ul {
+body,
+nav ul {
   margin: 0;
 }
 
@@ -58,7 +59,8 @@ nav {
   align-items: center;
 }
 
-nav, nav a {
+nav,
+nav a {
   color: rgb(255, 254, 252);
 }
 

@@ -17,7 +17,8 @@ table {
   border-bottom: 1.3px solid rgb(213, 213, 213);
 }
 
-table, h1 {
+table,
+h1 {
   margin: 0 auto;
 }
 
@@ -26,7 +27,8 @@ h1 {
   font-size: 25px;
 }
 
-th, td {
+th,
+td {
   border-top: 1.3px solid rgb(213, 213, 213);
   border-bottom: 1.3px solid rgb(213, 213, 213);
   padding: 8px 10px;
@@ -35,7 +37,7 @@ th, td {
   padding-bottom: 15px;
 }
 
-td:nth-of-type(3){
+td:nth-of-type(3) {
   text-align: center;
 }
 
@@ -90,7 +92,8 @@ button {
   display: none;
 }
 
-#cart, #registered-courses {
+#cart,
+#registered-courses {
   display: inline-block;
   font-size: 15px;
   width: 100%;
@@ -105,7 +108,7 @@ button {
   width: 45%;
 }
 
-#registered-courses  {
+#registered-courses {
   width: 38%;
   margin-left: 40px;
 }
@@ -187,7 +190,8 @@ button {
   gap: 0;
 }
 
-.left-column, .right-column {
+.left-column,
+.right-column {
   width: 50%;
   flex-shrink: 0;
   padding: 0 50px;
@@ -225,4 +229,3 @@ button {
 #tran-history ul li {
   font-size: 15px;
 }
-

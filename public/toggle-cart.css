@@ -47,7 +47,7 @@ main.shifted {
   padding-bottom: 50px;
 }
 
-#cart > section {
+#cart>section {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
@@ -63,7 +63,8 @@ main.shifted {
   padding: 20px;
 }
 
-#cart-arrow:hover, .del-btn:hover {
+#cart-arrow:hover,
+.del-btn:hover {
   transform: scale(1.1);
 }
 

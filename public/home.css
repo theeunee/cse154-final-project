@@ -21,15 +21,19 @@ main img {
   z-index: -1;
 }
 
-main, section ul, section {
+main,
+section ul,
+section {
   display: flex;
 }
 
-main, section {
+main,
+section {
   justify-content: center;
 }
 
-main, section ul {
+main,
+section ul {
   gap: 40px;
 }
 
@@ -103,7 +107,8 @@ main li a {
   gap: 0px;
 }
 
-#login-page .info, #login-page button {
+#login-page .info,
+#login-page button {
   height: 30px;
   border-radius: 20px;
   padding-left: 10px

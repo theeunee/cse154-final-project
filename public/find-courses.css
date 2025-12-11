@@ -34,7 +34,8 @@ input {
   border-radius: 10px;
 }
 
-input, .course-block button {
+input,
+.course-block button {
   border: 1px solid black;
 }
 
@@ -124,7 +125,8 @@ h1 {
   flex-wrap: nowrap;
 }
 
-#general-education, #weekday{
+#general-education,
+#weekday {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -147,7 +149,8 @@ h1 {
   background-color: #cfe6c1;
 }
 
-#weekday, h2 {
+#weekday,
+h2 {
   margin-left: 20px;
 }
 
@@ -194,7 +197,8 @@ h1 {
   border-radius: 5px;
 }
 
-#time-slider1, #time-slider2 {
+#time-slider1,
+#time-slider2 {
   position: absolute;
   width: 100%;
   height: 0px;
@@ -250,7 +254,7 @@ main {
   margin-right: 50px;
 }
 
-#time h2{
+#time h2 {
   margin-left: 20px;
   margin-right: 0;
 }
@@ -311,7 +315,7 @@ main {
   gap: 10px;
 }
 
-.list-view .course-block article > section {
+.list-view .course-block article>section {
   display: flex;
   justify-content: start;
   gap: 15px;

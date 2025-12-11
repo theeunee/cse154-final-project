@@ -164,30 +164,39 @@ input[type="checkbox"] {
 .color1 {
   background: #6B8E23;
 }
+
 .color2 {
   background: #8FBC8F;
 }
+
 .color3 {
   background: #2E8B57;
 }
+
 .color4 {
   background: #556B2F;
 }
+
 .color5 {
   background: #4B0082;
 }
+
 .color6 {
   background: #8B0000;
 }
+
 .color7 {
   background: #FF8C00;
 }
+
 .color8 {
   background: #483D8B;
 }
+
 .color9 {
   background: #008B8B;
 }
+
 .color10 {
   background: #800080;
 }
@@ -218,4 +227,3 @@ input[type="checkbox"] {
 #schedule-conflict img:hover {
   transform: scale(1.1);
 }
-
