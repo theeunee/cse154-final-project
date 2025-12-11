@@ -241,3 +241,18 @@ button {
 #tran-history.hidden {
   display: none;
 }
+
+#time-conflict {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgb(255, 215, 215);
+  border: 2px solid rgb(223, 171, 171);
+  padding: 30px;
+  color: rgb(119, 64, 64);
+}
+
+#time-conflict.hidden {
+  display: none;
+}

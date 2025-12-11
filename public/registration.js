@@ -21,9 +21,15 @@
     id("register-btn").addEventListener("click", attemptRegister);
     id("confirm").addEventListener("click", confirm);
     id("decline").addEventListener("click", reset);
-    id("go-back").addEventListener("click", () => {
-      id("no-change").classList.add("hidden");
-    });
+    let btns = qsa(".go-back");
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function() {
+        id("no-change").classList.add("hidden");
+        id("time-conflict").classList.add("hidden");
+        id("failed-classes").innerHTML = "";
+        reset();
+      });
+}
   }
 
   /**
@@ -51,6 +57,7 @@
    * @param {Array<Object>} data - Array of transaction history groups.
    */
   function showHistory(data) {
+    id("tran-history").innerHTML = "";
     if (!data || data.length === 0) {
       let msg = gen("p");
       msg.textContent = "No transaction history.";
@@ -123,13 +130,19 @@
     id("warning").classList.remove("hidden");
   }
 
+  function removeFromCart(course) {
+    let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
+    cartItems = cartItems.filter(item => item !== course);
+    localStorage.setItem("cart", JSON.stringify(cartItems));
+  }
+
   function confirm() {
     let info = new URLSearchParams();
     if (wishToRegister.size === 0) {
       info.append("register", "");
     } else {
       wishToRegister.forEach(course => {
-        info.append("register", course);
+        info.append("register[]", course);
       });
     }
 
@@ -137,10 +150,9 @@
       info.append("drop", "");
     } else {
       wishToDrop.forEach(course => {
-        info.append("drop", course);
+        info.append("drop[]", course);
       });
     }
-
 
     console.log("sending params:", [...info.entries()]);
 
@@ -153,8 +165,28 @@
     // }, 2000);
   }
 
+  function refreshSchedule() {
+    getRequest(GET_REGISTER_DETAIL)
+      .then(data => {
+        let registeredCourses = data.register;
+        let ul = id("in-register").querySelector("ul");
+        registeredCourses.forEach(course => {
+            fetchAndDisplayCourse(course, ul, true);
+        });
+      })
+  }
+
+  function fetchAndDisplayCourse(courseName, element, startChecked) {
+    getRequest(GET_COURSE_DETAIL + courseName)
+      .then(data => {
+          appendCourse(data, element, startChecked);
+      })
+  }
+
   function registration(data) {
     data.results.forEach(object => makeAction(object));
+    getRequest(HISTORY_INFO_URL).then(showHistory);
+    refreshSchedule();
   }
 
   function makeAction(object) {
@@ -169,6 +201,7 @@
       let li = gen("li");
       li.textContent = object.course + ": " + object.reason;
       id("failed-classes").appendChild(li);
+      id("time-conflict").classList.remove("hidden");
     }
   }
 
@@ -187,6 +220,7 @@
     id("register-list").innerHTML = "";
     id("drop-list").innerHTML = "";
     id("warning").classList.add("hidden");
+    getRequest(HISTORY_INFO_URL).then(showHistory);
   }
 
   function addChanges(course, action) {
@@ -257,13 +291,6 @@
     let td = gen("td");
     td.textContent = text;
     return td;
-  }
-
-    function getCookie(name) {
-    return document.cookie
-      .split("; ")
-      .find(row => row.startsWith(name + "="))
-      ?.split("=")[1] || null;
   }
 
   async function getRequest(url) {
@@ -338,5 +365,14 @@
    */
   function gen(tagName) {
     return document.createElement(tagName);
+  }
+
+  /**
+   * Returns all elements matching the given selector.
+   * @param {string} selector - CSS query selector.
+   * @returns {object} - NodeList of DOM objects matching selector.
+   */
+  function qsa(selector) {
+    return document.querySelectorAll(selector);
   }
 })();
