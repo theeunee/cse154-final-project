@@ -120,7 +120,7 @@ const SQL = {
     ORDER BY MAX(tra_id) DESC;`
 };
 
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 app.use(multer().none());
 app.use(cookie());
@@ -144,7 +144,7 @@ app.get("/lurika/courses", async function(req, res) {
         .send("No Course Found!");
     } else {
       let parsedCourses = courses.map(course => parseCourses(course));
-      res.type("json").send({ courses: parsedCourses });
+      res.type("json").send({courses: parsedCourses});
     }
   } catch (err) {
     res.status(500).type("text")
@@ -167,9 +167,9 @@ app.get("/lurika/detail/:course", async function(req, res) {
       let ratings = await db.get(SQL.GET_COURSE_RATINGS_AVG, [courseWithSpace]);
       await db.close();
       if (!ratings) {
-        res.type("json").send({ information: parsedInfo, rating: null });
+        res.type("json").send({information: parsedInfo, rating: null});
       } else {
-        res.type("json").send({ information: parsedInfo, rating: ratings });
+        res.type("json").send({information: parsedInfo, rating: ratings});
       }
     }
   } catch (err) {
@@ -195,7 +195,7 @@ app.get("/lurika/rating/:course", async function(req, res) {
         res.status(400).type("text")
           .send("No Rating Found!");
       } else {
-        res.type("json").send({ ratings: ratings });
+        res.type("json").send({ratings: ratings});
       }
     }
   } catch (err) {
@@ -213,9 +213,7 @@ app.post("/lurika/user/login", async function(req, res) {
       res.status(400).type("text")
         .send("Missing username or password.");
     } else {
-      let db = await getDBConnection();
-      let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
-      await db.close();
+      let userInfo = await getUserInfo(username);
       if (!userInfo) {
         res.status(400).type("text")
           .send("No such username exists.");
@@ -225,11 +223,11 @@ app.post("/lurika/user/login", async function(req, res) {
       } else {
         delete userInfo.password;
         if (save) {
-          res.cookie("username", username, { expires: new Date("December 31, 9999") });
+          res.cookie("username", username, {expires: new Date("December 31, 9999")});
         } else {
           res.cookie("username", username);
         }
-        res.type("json").send({ userInfo });
+        res.type("json").send({userInfo});
       }
     }
   } catch (err) {
@@ -237,6 +235,13 @@ app.post("/lurika/user/login", async function(req, res) {
       .send("An error occurred on the server. Try again later.");
   }
 });
+
+async function getUserInfo(username) {
+  let db = await getDBConnection();
+  let userInfo = await db.get(SQL.GET_USER_INFO, [username]);
+  await db.close();
+  return userInfo;
+}
 
 app.get("/lurika/user/course", async function(req, res) {
   try {
@@ -254,7 +259,7 @@ app.get("/lurika/user/course", async function(req, res) {
       } else {
         let userCourseInfo = parseUserInfo(CourseInfo);
         delete userCourseInfo.username;
-        res.type("json").send({ register: userCourseInfo.registered, past: userCourseInfo.past });
+        res.type("json").send({register: userCourseInfo.registered, past: userCourseInfo.past});
       }
     }
   } catch (err) {
@@ -277,17 +282,9 @@ app.post("/lurika/register", async function(req, res) {
         .send("No changes made.");
     } else {
       let db = await getDBConnection();
-      let dropResults = [];
-      let registerResults = [];
-      if (drop.length !== 0) {
-        dropResults = await processDrops(db, username, drop, date);
-      }
-      if (cart.length !== 0) {
-        registerResults = await processRegistrations(db, username, cart, date);
-      }
-      await db.close();
       let code = generateTransactionCode();
-      let results = [...dropResults, ...registerResults];
+      let results = await processHelper(drop, cart, db, username, date);
+      await db.close();
       res.type("json").send({"results": results, "transaction-code": code});
     }
   } catch (err) {
@@ -320,6 +317,19 @@ app.get("/lurika/user/history", async function(req, res) {
       .send("An error occurred on the server. Try again later.");
   }
 });
+
+async function processHelper(drop, cart, db, username, date) {
+  let dropResults = [];
+  let registerResults = [];
+  if (drop.length !== 0) {
+    dropResults = await processDrops(db, username, drop, date);
+  }
+  if (cart.length !== 0) {
+    registerResults = await processRegistrations(db, username, cart, date);
+  }
+  let results = [...dropResults, ...registerResults];
+  return results;
+}
 
 async function processDrops(db, username, dropList, date) {
   let results = [];
@@ -415,8 +425,9 @@ async function getTimeConflicts(db, course, mySchedule) {
   for (let reg of mySchedule) {
     let regDays = JSON.parse(reg.weekdays);
     let isOverlap = newDays.some(day => regDays.includes(day));
-    if (isOverlap && courseInCart.start_time < reg.end_time
-                  && courseInCart.end_time > reg.start_time) {
+    if (isOverlap &&
+        courseInCart.start_time < reg.end_time &&
+        courseInCart.end_time > reg.start_time) {
       conflicts.push(reg.course_num);
     }
   }
