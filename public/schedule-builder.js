@@ -16,6 +16,8 @@
         .then(data => createScheduleListElement(data.information))
         .then(listItem => qs("#inCart ul").appendChild(listItem));
     })
+    id("to-schedule-builder").addEventListener("click", moveToScheduleBiulder);
+    id("to-cart").addEventListener("click", moveToCart);
   }
 
   function createScheduleListElement(data) {
@@ -99,6 +101,24 @@
     if (isPM && hour !== 12) hour += 12;
     if (isAM && hour === 12) hour = 0;
     return (hour * 60) + minute;
+  }
+
+  function moveToCart() {
+    qs(".content-wrapper").classList.remove("pressed");
+    id("to-cart").classList.add("hidden");
+    id("register-btn").classList.remove("hidden");
+    id("to-schedule-builder").classList.remove("hidden");
+    setTimeout(() => {
+      id("tran-history").classList.remove("hidden");
+    }, 150);
+  }
+
+  function moveToScheduleBiulder() {
+    qs(".content-wrapper").classList.add("pressed");
+    id("to-schedule-builder").classList.add("hidden");
+    id("to-cart").classList.remove("hidden");
+    id("register-btn").classList.add("hidden");
+    id("tran-history").classList.add("hidden");
   }
 })();
 //TODO DATABASE taken course quarter in pastCourses& new table RegisteredCourses
