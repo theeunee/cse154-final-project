@@ -37,7 +37,7 @@
       }
     });
     qsa(".filter button").forEach(button => {
-      button.addEventListener("click", function () {
+      button.addEventListener("click", function() {
         this.classList.toggle("clicked");
         applyFilters();
       });
@@ -73,9 +73,9 @@
   function showCourses() {
     id("courses-container").innerHTML = "";
     let search = id("search").value;
-    let url = !search
-      ? CLASS_INFO_URL
-      : CLASS_INFO_URL + "?search=" + search;
+    let url = !search ?
+      CLASS_INFO_URL :
+      CLASS_INFO_URL + "?search=" + search;
     getRequest(url)
       .then(data => {
         displayCourses(data.courses);
@@ -95,10 +95,10 @@
 
     qsa("#general-education .clicked").forEach(button => {
       genEdSelected.push(button.textContent.trim());
-    })
+    });
     qsa("#weekday .clicked").forEach(button => {
       weekdaySelected.push(button.textContent.trim());
-    })
+    });
     qsa(".course-block").forEach(course => {
       let matchesGenEd =
         genEdSelected.length === 0 ||
@@ -183,10 +183,10 @@
     let title = gen("h2");
     title.textContent = data.number + " ";
     let name = gen("span");
-    name.classList.add("course-name")
+    name.classList.add("course-name");
     name.textContent = data.name;
     let credit = gen("span");
-    credit.classList.add("credit")
+    credit.classList.add("credit");
     credit.textContent = " (" + data.credit + ")";
     title.appendChild(name);
     title.appendChild(credit);
@@ -198,13 +198,13 @@
     let timeLocation = gen("p");
     timeLocation.textContent = "Time & Location: ";
     let weekday = gen("span");
-    weekday.classList.add("weekday")
+    weekday.classList.add("weekday");
     weekday.textContent = data.weekday.join(", ");
     let time = gen("span");
-    time.classList.add("time")
+    time.classList.add("time");
     time.textContent = " " + data.time;
     let location = gen("span");
-    location.classList.add("location")
+    location.classList.add("location");
     location.textContent = " [" + data.location + "]";
     timeLocation.appendChild(weekday);
     timeLocation.appendChild(time);
@@ -265,7 +265,7 @@
     outerStar.appendChild(innerStar);
 
     block.appendChild(outerStar);
-    block.appendChild(ratingRounded)
+    block.appendChild(ratingRounded);
     return block;
   }
 
