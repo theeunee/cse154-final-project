@@ -1,3 +1,10 @@
+/**
+ * Name: Lucy, Yorika
+ * Section: AB, AC
+ * Shared cart utilities for loading, displaying, and updating the course cart
+ * across pages.
+ */
+
 "use strict";
 (function() {
   const CROSS = "images/delete-button-in-cart.svg";
@@ -7,7 +14,7 @@
   window.removeFromCart = removeFromCart;
 
   /**
-   * Loads the cart from local storage and fetches details for each item to display.
+   * Restores saved cart items and displays them in the cart sidebar when the page loads.
    */
   function setCart() {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -121,7 +128,6 @@
    * @param {Error} error - The error object thrown.
    */
   function handleError(error) {
-    console.error(error);
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }

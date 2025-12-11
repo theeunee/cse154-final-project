@@ -1,8 +1,8 @@
 /**
  * Name: Lucy, Yorika
- * Date: November 3rd, 2025
  * Section: AB, AC
- * Cart.js for the cart page, allowing the user to register their courses.
+ * course-detail.js for the course detail page, displaying detailed information
+ * and ratings for a selected course and supporting cart interactions.
  */
 "use strict";
 (function() {
@@ -14,7 +14,8 @@
   window.addEventListener("load", init);
 
   /**
-   * Initializes the page by setting up event listeners and fetching initial course data.
+   * Initializes the course cart page and loads information and ratings
+   * for the selected course.
    */
   function init() {
     id("cart-btn").addEventListener("click", showCart);
@@ -25,8 +26,7 @@
         setCart();
       })
       .catch(err => {
-        console.error(err)
-        // window.open("not-found.html", "_self");
+        window.open("not-found.html", "_self");
       });
   }
 
@@ -182,7 +182,6 @@
    * @param {Error} error - The error object thrown.
    */
   function handleError(error) {
-    console.error(error)
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }

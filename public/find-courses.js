@@ -372,7 +372,6 @@
    * @param {Error} error - The error object thrown.
    */
   function handleError(error) {
-    console.error(error)
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }

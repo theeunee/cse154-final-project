@@ -1,3 +1,9 @@
+/**
+ * Name: Lucy, Yorika
+ * Section: AB, AC
+ * Registration.js for managing course registration changes and building
+ * a visual weekly schedule.
+ */
 
 "use strict";
 (function() {
@@ -17,7 +23,8 @@
   window.addEventListener("load", init);
 
   /**
-   * Initializes the page, resets states, and sets up event listeners.
+   * Sets up the registration page, clears any previous state, and prepares controls
+   * for managing courses and viewing the schedule.
    */
   function init() {
     reset();
@@ -43,8 +50,8 @@
   }
 
   /**
-   * Clears current tables and refetches data for the cart, registered courses, and history.
-   * Resets the local "wish" sets.
+   * Refreshes the registration view by clearing prior selections and loading current
+   * cart, registration, and transaction history information.
    */
   async function initialize() {
     id("cart-table").innerHTML = "";
@@ -94,6 +101,11 @@
     }
   }
 
+  /**
+   * Updates the set of courses marked to register or drop based on a user's selection.
+   * @param {string} wishTo - Which action is being updated ("register" or "drop").
+   * @param {HTMLElement} element - The control element that was interacted with.
+   */
   function toRegisterDrop(wishTo, element) {
     let course = element.closest("tr").dataset.course;
     let isClicked = element.classList.toggle("clicked");
@@ -112,6 +124,10 @@
     }
   }
 
+  /**
+   * Checks whether there are any pending registration or drop requests and either
+   * shows a confirmation warning or indicates that no changes were selected.
+   */
   function attemptRegister() {
     if (wishToRegister.size !== 0 || wishToDrop.size !== 0) {
       warning();
@@ -120,6 +136,9 @@
     }
   }
 
+  /**
+   * Populates and displays the confirmation view listing courses to register and drop.
+   */
   function warning() {
     if (wishToRegister.size === 0) {
       id("register-section").classList.add("hidden");
@@ -144,12 +163,19 @@
     id("warning").classList.remove("hidden");
   }
 
+  /**
+   * Updates the saved cart so that the given course is no longer included.
+   * @param {string} course - The course identifier to remove from the cart.
+   */
   function removeFromCart(course) {
     let cartItems = JSON.parse(localStorage.getItem("cart") || "[]");
     cartItems = cartItems.filter(item => item !== course);
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }
 
+  /**
+   * Submits the selected registration and drop changes and resets the confirmation state.
+   */
   function confirm() {
     let info = new URLSearchParams();
     if (wishToRegister.size === 0) {
@@ -170,10 +196,12 @@
 
     postRequest(REGISTER_URL, info)
       .then(registration)
-      .catch(err => console.error(err));
     reset();
   }
 
+  /**
+   * Reloads and displays the list of currently registered courses in the schedule builder.
+   */
   function refreshSchedule() {
     getRequest(GET_REGISTER_DETAIL)
       .then(data => {
@@ -185,12 +213,21 @@
       })
   }
 
+  /**
+   * Applies the results of a registration request and refreshes related views.
+   * @param {Object} data - The response object describing registration outcomes.
+   */
   function registration(data) {
     data.results.forEach(object => makeAction(object));
     getRequest(HISTORY_INFO_URL).then(showHistory);
     refreshSchedule();
   }
 
+  /**
+   * Applies an individual registration outcome by updating course lists on success
+   * or recording an error when the change fails.
+   * @param {Object} object - A record describing the result for a single course.
+   */
   function makeAction(object) {
     if (object.status === "Success") {
       if (object.action === "Registered") {
@@ -207,9 +244,13 @@
     }
   }
 
+  /**
+   * Removes a course from the appropriate list and clears any pending actions for it.
+   * @param {string} course - The course identifier to remove.
+   * @param {string} position - The list context (for example, "cart" or "register").
+   */
   function removeFromDisplay(course, position) {
     qs(`#${position}-table tr[data-course="${course}"]`).remove();
-    console.log(`#${position}-table tr[data-course="${course}"]`)
     if (wishToRegister.has(course)) {
       wishToRegister.delete(course);
     }
@@ -218,6 +259,10 @@
     }
   }
 
+  /**
+   * Clears pending registration and drop selections, hides the warning dialog,
+   * and reloads the transaction history.
+   */
   function reset() {
     id("register-list").innerHTML = "";
     id("drop-list").innerHTML = "";
@@ -460,12 +505,24 @@
     id("tran-history").classList.add("hidden");
   }
 
+  /**
+   * Looks up course details and adds a row representing the course to either the
+   * cart or registration list.
+   * @param {string} course - The course identifier.
+   * @param {string} action - The list context ("cart" or "register").
+   */
   function addChanges(course, action) {
     getRequest(GET_COURSE_DETAIL + course)
       .then(data => createRow(data.information, action))
       .then(row => id(action + "-table").appendChild(row));
   }
 
+  /**
+   * Builds a row describing a course for display in the cart or registration list.
+   * @param {Object} data - Information about the course.
+   * @param {string} type - Which list the row belongs to ("cart" or "register").
+   * @returns {HTMLTableRowElement} A table row element representing the course.
+   */
   function createRow(data, type) {
     let row = gen("tr");
     row.dataset.course = data.number;
@@ -478,6 +535,10 @@
     return row;
   }
 
+  /**
+   * Adds a selection checkbox cell to a course row so the user can mark it for registration.
+   * @param {HTMLTableRowElement} row - The row to augment with a checkbox.
+   */
   function addCheckboxCell(row) {
     let checkboxCell = gen("td");
     let checkbox = gen("input");
@@ -493,6 +554,12 @@
     row.appendChild(checkboxCell);
   }
 
+  /**
+   * Adds an action control to a course row for deleting a course from the cart
+   * or marking it to drop from the schedule.
+   * @param {HTMLTableRowElement} row - The row to augment with an action control.
+   * @param {string} type - The list context ("cart" or "register").
+   */
   function addActionCell(row, type) {
     let lastRow = gen("td");
     let image = gen("img");
@@ -516,6 +583,12 @@
     row.appendChild(lastRow);
   }
 
+  /**
+   * Appends standard course information cells to a row, such as number, location,
+   * meeting time, days, and credits.
+   * @param {HTMLTableRowElement} row - The row to receive the information cells.
+   * @param {Object} data - The course information used to populate the cells.
+   */
   function addCourseInfoCells(row, data) {
     row.appendChild(makeCell(data.number));
     row.appendChild(makeCell(data.location));
@@ -524,12 +597,23 @@
     row.appendChild(makeCell(data.credit));
   }
 
+  /**
+   * Creates a table cell containing the provided text.
+   * @param {string} text - The text to display in the cell.
+   * @returns {HTMLTableCellElement} A table cell element containing the text.
+   */
   function makeCell(text) {
     let td = gen("td");
     td.textContent = text;
     return td;
   }
 
+  /**
+   * Requests data from the given URL and returns a Promise for the parsed response body.
+   * @param {string} url - The endpoint to request data from.
+   * @returns {Promise<Object>} A Promise that resolves to the parsed response.
+   * @throws {Error} If the request cannot be completed successfully.
+   */
   async function getRequest(url) {
     try {
       let res = await fetch(url);
@@ -542,6 +626,13 @@
     }
   }
 
+  /**
+   * Sends data to the given URL and returns a Promise for the parsed response body.
+   * @param {string} url - The endpoint to send data to.
+   * @param {URLSearchParams|FormData|Object} info - The data to include with the request.
+   * @returns {Promise<Object>} A Promise that resolves to the parsed response.
+   * @throws {Error} If the request cannot be completed successfully.
+   */
   async function postRequest(url, info) {
     try {
       let res = await fetch(url, {method: "POST", body: info});
@@ -571,8 +662,11 @@
     return res;
   }
 
+  /**
+   * Shows a user-facing error message when a request or action fails.
+   * @param {Error} error - The error that was encountered.
+   */
   function handleError(error) {
-    console.error(error)
     id("error").textContent = error.message || "An error occurred.";
     id("error").classList.remove("hidden");
   }
