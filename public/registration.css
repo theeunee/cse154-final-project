@@ -33,7 +33,6 @@ td {
   border-bottom: 1.3px solid rgb(213, 213, 213);
   padding-bottom: 15px;
   padding-top: 15px;
-  padding-top: 15px;
   padding-left: 7px;
   padding-right: 7px;
 }
@@ -210,6 +209,11 @@ button {
   border: 1px solid rgb(177, 177, 177);
   overscroll-behavior: contain;
   background-color: #e9e9e9;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 4px;
 }
 
 #tran-history article {
@@ -221,29 +225,17 @@ button {
 #tran-history h3 {
   font-weight: none;
   font-size: 15px;
+  margin: 0;
 }
 
 #tran-history ul li {
   font-size: 15px;
   margin: 0;
   padding: 0;
-  margin: none;
 }
 
 #tran-history ul {
   margin: 0;
-}
-
-#tran-history h3 {
-  margin: 0;
-}
-
-#tran-history {
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  align-items: start;
-  gap: 4px;
 }
 
 #tran-history.hidden {
