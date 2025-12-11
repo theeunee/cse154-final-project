@@ -10,30 +10,46 @@
   const START_YEAR = 24;
   const GRAD_YEAR = 27;
   const HISTORY_URL = "/lurika/user/course";
+  const COURSE_DETAIL_URL = "/lurika/detail";
 
   function init() {
     id("left").addEventListener("click", left);
     id("right").addEventListener("click", right);
     id("cart-btn").addEventListener("click", showCart);
-    getRequest(HISTORY_URL).then(showHistory);
+    updateYearVisibility();
+    getRequest(HISTORY_URL)
+      .then(showHistory)
   }
 
-  function showHistory(pastCourses) {
-    let classifiedCourses = pastCourses.reduce((groups, item) =>
-      addToQuarterGroup(groups, item), {}
-    );
+  async function showHistory(data) {
+    let pastCourses = data.past;
+    for (let pastCourse of pastCourses) {
+      let [quarter, year] = item.quarter.split(" ");
+      let yearSection = id(year);
+      let classContainer = yearSection.qs(`.${quarter} .classes`);
+      let noCoursesMsg = yearSection.qs(`.${quarter} > p`);
+      if (noCoursesMsg) {
+        noCoursesMsg.classList.add("hidden");
+      }
 
-    for (let course in )
-
-  }
-
-  function addToQuarterGroup(groups, item) {
-    let q = item.quarter;
-    if (!groups[q]) {
-      groups[q] = [];
+      await generateCourseBlock(pastCourse.course, classContainer);
     }
-    groups[q].push(item);
-    return groups;
+    updateCredits();
+  }
+
+  async function generateCourseBlock(courseNumStr, container) {
+    let url = COURSE_DETAIL_URL + "/" + courseNumStr.replaceAll(" ", "");
+    let data = await getRequest(url);
+    let info = data.information;
+    let article = gen('article');
+    let pNum = gen('p');
+    pNum.textContent = `${info.number} (${info.credit})`;
+    let pName = gen('p');
+    pName.textContent = info.name;
+
+    article.appendChild(pNum);
+    article.appendChild(pName);
+    container.appendChild(article);
   }
 
   function showCart() {
