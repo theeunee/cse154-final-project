@@ -1,9 +1,7 @@
 /**
  * Name: Lucy, Yorika
- * Date: November 1st, 2025
  * Section: AB, AC
- * The index.js for the homepage that allows existing users to sign in
- * and access their personal course enrollment account.
+ * This file manages the login flow and initial page state for the Lurika site.
  */
 "use strict";
 (function (){
@@ -11,8 +9,9 @@
 
   window.addEventListener("load", init);
 
+
   /**
-   * Initializes the homepage, checks for existing login cookies, and sets up listeners.
+   * Initializes the login page and sets up event handlers for user interactions.
    */
   function init() {
     id("login").addEventListener("click", signIn);
@@ -23,9 +22,8 @@
   }
 
   /**
-   * Handles the sign-in form submission.
-   * Prevents default submission, gathers form data, and sends a POST request.
-   * @param {Event} event - The click event.
+   * Handles a login attempt by sending the form data to the server.
+   * @param {Event} event - The click event for the login button.
    */
   function signIn(event) {
     event.preventDefault();
@@ -34,7 +32,7 @@
   }
 
   /**
-   * Toggles the password input field type between "password" and "text".
+   * Toggles whether the password input is shown or hidden to the user.
    */
   function showPassword() {
     let password = id("password")
@@ -46,7 +44,7 @@
   }
 
   /**
-   * Updates the UI to show the logged-in state (hides login form, shows nav bar).
+   * Updates the page to reflect that the user is logged in.
    */
   function display() {
     id("username").textContent = getCookie("username");
@@ -56,6 +54,7 @@
     id("login-page").classList.add("hidden");
     id("error").classList.add("hidden");
   }
+
   /**
    * Retrieves the value of a cookie by its name.
    * @param {string} name - The name of the cookie to retrieve.
@@ -69,11 +68,11 @@
   }
 
   /**
-   * Sends data to the given URL using the POST method.
-   * @param {string} url - The URL to send data to.
-   * @param {FormData|string} info - The body of the request (e.g., FormData).
-   * @returns {Promise<Object>} A promise that resolves to the JSON response data.
-   * @throws {Error} Throws an error if the network request fails.
+   * Sends data to a backend endpoint and returns a Promise for the parsed response.
+   * @param {string} url - The endpoint to send the data to.
+   * @param {FormData|string} info - The data to send with the request.
+   * @returns {Promise<Object>} A Promise that resolves to the parsed response data.
+   * @throws {Error} If the request cannot be completed successfully.
    */
   async function postRequest(url, info) {
     try {
@@ -87,12 +86,12 @@
     }
   }
 
+
   /**
-   * Helper function to return the response"s result text if successful, otherwise
-   * returns the rejected Promise result with an error status and corresponding text
-   * @param {object} res - response to check for success/error
-   * @return {object} - valid response if response was successful, otherwise rejected
-   *                    Promise result
+   * Validates a network response and throws an error if the response indicates failure.
+   * @param {Response} res - The response object to validate.
+   * @returns {Response} The same response object if it is successful.
+   * @throws {Error} If the response status is not successful.
    */
   async function statusCheck(res) {
     if (!res.ok) {
@@ -105,8 +104,8 @@
   }
 
   /**
-   * Handles errors during fetch requests by logging them and displaying a user-friendly message.
-   * @param {Error} error - The error object thrown.
+   * Displays a user-facing error message when a request or action fails.
+   * @param {Error} error - The error that was thrown.
    */
   function handleError(error) {
     console.error(error)
@@ -115,18 +114,18 @@
   }
 
   /**
-   * id helper function
-   * @param {String} idName name of id
-   * @return {Object} element with id name
+   * Returns the DOM element with the given id.
+   * @param {string} idName - The id of the element to select.
+   * @returns {HTMLElement|null} The DOM element with the matching id, or null if none exists.
    */
   function id(idName) {
     return document.getElementById(idName);
   }
 
   /**
-   * Returns first element matching selector.
-   * @param {string} selector - CSS query selector.
-   * @returns {object} - DOM object associated selector.
+   * Returns the first DOM element that matches the given CSS selector.
+   * @param {string} selector - The CSS selector to query.
+   * @returns {Element|null} The first matching element, or null if none exist.
    */
   function qs(selector) {
     return document.querySelector(selector);
